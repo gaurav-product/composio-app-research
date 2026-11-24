@@ -1,0 +1,72 @@
+[
+ {
+  "id": 70,
+  "app": "Sentry",
+  "category": "Developer, Infra and Data platforms",
+  "primary_auth": "OAuth2",
+  "access": "self-serve-trial",
+  "api_type": [
+   "REST"
+  ],
+  "api_breadth": "broad",
+  "official_mcp": "official",
+  "verdict": "ready",
+  "main_blocker": "none"
+ },
+ {
+  "id": 78,
+  "app": "Coda",
+  "category": "Productivity and Project Management",
+  "primary_auth": "API key",
+  "access": "self-serve-free",
+  "api_type": [
+   "REST"
+  ],
+  "api_breadth": "broad",
+  "official_mcp": "official",
+  "verdict": "ready-with-friction",
+  "main_blocker": "other: no OAuth for REST API (per-user tokens only); rebrand to Superhuman Docs in progress"
+ },
+ {
+  "id": 88,
+  "app": "Brex",
+  "category": "Finance and Fintech",
+  "primary_auth": "OAuth2",
+  "access": "partner-gated",
+  "api_type": [
+   "REST"
+  ],
+  "api_breadth": "moderate",
+  "official_mcp": "official",
+  "verdict": "ready-with-friction",
+  "main_blocker": "partnership"
+ },
+ {
+  "id": 95,
+  "app": "Reducto",
+  "category": "AI, Research and Media-native",
+  "primary_auth": "API key",
+  "access": "self-serve-free",
+  "api_type": [
+   "REST"
+  ],
+  "api_breadth": "moderate",
+  "official_mcp": "official",
+  "verdict": "ready",
+  "main_blocker": "none"
+ },
+ {
+  "id": 98,
+  "app": "Mermaid CLI",
+  "category": "AI, Research and Media-native",
+  "primary_auth": "None",
+  "access": "self-serve-free",
+  "api_type": [
+   "SDK/CLI only"
+  ],
+  "api_breadth": "narrow",
+  "official_mcp": "official",
+  "verdict": "ready",
+  "main_blocker": "none"
+ }
+]

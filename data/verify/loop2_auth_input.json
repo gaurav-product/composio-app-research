@@ -1,0 +1,112 @@
+[
+ {
+  "id": 15,
+  "app": "Pylon",
+  "primary_auth": "Bearer token",
+  "auth_methods": [
+   "Bearer token",
+   "OAuth2"
+  ],
+  "auth_notes": "REST API uses admin-created bearer API tokens; OAuth is documented only for the hosted MCP server."
+ },
+ {
+  "id": 27,
+  "app": "Telegram",
+  "primary_auth": "Bot token from @BotFather, placed in the request URL",
+  "auth_methods": [
+   "Other"
+  ],
+  "auth_notes": "Each bot gets a unique token from @BotFather used as https://api.telegram.org/bot<token>/METHOD; no OAuth for the Bot API."
+ },
+ {
+  "id": 45,
+  "app": "Magento (Adobe Commerce)",
+  "primary_auth": "Bearer token",
+  "auth_methods": [
+   "OAuth2",
+   "Bearer token",
+   "HMAC signature",
+   "Session/login only"
+  ],
+  "auth_notes": "Integration tokens (OAuth 1.0a consumer key/secret + access token) or admin/customer bearer tokens over HTTPS; SaaS uses Adobe IMS (not covered on the PaaS page)."
+ },
+ {
+  "id": 47,
+  "app": "Ecwid",
+  "primary_auth": "Bearer token",
+  "auth_methods": [
+   "Bearer token"
+  ],
+  "auth_notes": "Custom (private) apps get store access tokens directly; OAuth flow for public App Market apps not confirmed from opened pages."
+ },
+ {
+  "id": 55,
+  "app": "Apify",
+  "primary_auth": "Bearer token",
+  "auth_methods": [
+   "Bearer token",
+   "API key",
+   "OAuth2"
+  ],
+  "auth_notes": "Personal API token as Authorization: Bearer (or ?token= query); OAuth is offered for the hosted MCP server."
+ },
+ {
+  "id": 56,
+  "app": "Firecrawl",
+  "primary_auth": "Bearer token",
+  "auth_methods": [
+   "Bearer token",
+   "OAuth2",
+   "None"
+  ],
+  "auth_notes": "API key (fc-...) as Authorization: Bearer; scrape and search also work keyless with limits; MCP supports OAuth."
+ },
+ {
+  "id": 57,
+  "app": "Bright Data",
+  "primary_auth": "Bearer token",
+  "auth_methods": [
+   "Bearer token",
+   "Basic"
+  ],
+  "auth_notes": "API key as Authorization: Bearer for API Access; native proxy access uses username:password; keys created by admins with permissions and expiry."
+ },
+ {
+  "id": 62,
+  "app": "Vercel",
+  "primary_auth": "Bearer token",
+  "auth_methods": [
+   "Bearer token",
+   "OAuth2"
+  ],
+  "auth_notes": "Access tokens scoped to Full Account, Team or Project with expiry, sent as Authorization: Bearer; OAuth is used by the official MCP."
+ },
+ {
+  "id": 78,
+  "app": "Coda",
+  "primary_auth": "Bearer token",
+  "auth_methods": [
+   "Bearer token"
+  ],
+  "auth_notes": "REST API uses per-user API tokens from account settings, restrictable to read/write and specific docs/tables; no OAuth documented for the REST API (OAuth exists for the MCP)."
+ },
+ {
+  "id": 85,
+  "app": "iPayX",
+  "primary_auth": "Bearer token",
+  "auth_methods": [
+   "None",
+   "Bearer token"
+  ],
+  "auth_notes": "Most MCP tools need no auth (rate-limited per IP); full_forensic_report needs a Bearer API key; how to obtain the key is undocumented."
+ },
+ {
+  "id": 96,
+  "app": "Devin",
+  "primary_auth": "Bearer token",
+  "auth_methods": [
+   "Bearer token"
+  ],
+  "auth_notes": "Service user key or personal access token (cog_ prefix) as Bearer; enterprise keys/PATs need X-Org-Id header; no OAuth documented."
+ }
+]

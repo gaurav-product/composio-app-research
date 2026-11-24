@@ -1,0 +1,58 @@
+[
+ {
+  "id": 47,
+  "app": "Ecwid",
+  "field": "access",
+  "kept": "paid-plan",
+  "verifier_said": "admin-approval",
+  "why": "Ecwid's docs state API access needs a paid plan. A free test-store upgrade on request to support is a workaround, not the documented path. Researcher kept."
+ },
+ {
+  "id": 47,
+  "app": "Ecwid",
+  "field": "main_blocker",
+  "kept": "paid plan",
+  "verifier_said": "app review/approval",
+  "why": "Follows from keeping access = paid-plan."
+ },
+ {
+  "id": 37,
+  "app": "systeme.io",
+  "field": "api_breadth",
+  "kept": "broad (unresolved)",
+  "verifier_said": "moderate",
+  "why": "Neither agent could open the API reference (developer.systeme.io blocks fetching). Sent to the human queue instead of trusting either."
+ },
+ {
+  "id": 84,
+  "app": "Paygent Connect",
+  "field": "identity",
+  "kept": "unresolved",
+  "verifier_said": "unresolved",
+  "why": "No product with this exact name found; could be PAYGENT (Japan) or withpaygent.com. Needs the requester to say which app is meant."
+ },
+ {
+  "id": 27,
+  "app": "Telegram",
+  "field": "primary_auth",
+  "kept": "Bearer token (bot token)",
+  "verifier_said": "API key",
+  "why": "Definitional: bot tokens are labelled 'Bearer token (bot token)' for both Telegram and Discord so they stay comparable. The token is static and issued by @BotFather; either label describes the same thing."
+ },
+ {
+  "id": 78,
+  "app": "Coda",
+  "field": "verdict",
+  "kept": "ready-with-friction",
+  "verifier_said": "ready",
+  "why": "No OAuth for the REST API means every end user must paste a personal token, which is real friction for a multi-customer toolkit."
+ },
+ {
+  "id": 88,
+  "app": "Brex",
+  "field": "api_breadth",
+  "kept": "moderate",
+  "verifier_said": "broad",
+  "why": "Verifier itself marked this arguable; left unchanged."
+ }
+]

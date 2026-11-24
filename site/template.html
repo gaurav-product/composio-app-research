@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>100 apps, one agent: what it takes to make an app agent-callable</title>
+<meta name="description" content="Composio AI Product Ops take-home by Gaurav Kumar Singh: auth, access, API and MCP research across 100 apps, done by an agent pipeline and verified.">
+<style>
+:root{--ink:#16161d;--muted:#5b5b6b;--line:#e4e4ea;--bg:#fbfbfd;--card:#fff;
+--ready:#1f9d6b;--fric:#d9a21b;--out:#d4573b;--no:#8a8a99;--acc:#4b3fd1;--accs:#eeecff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:var(--acc)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+header{padding:40px 0 18px;border-bottom:1px solid var(--line);background:#fff}
+.kicker{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);font-weight:700}
+h1{font-size:30px;line-height:1.2;margin:8px 0 10px;max-width:860px}
+.sub{color:var(--muted);max-width:820px;margin:0}
+.meta{margin-top:14px;font-size:13px;color:var(--muted);display:flex;gap:16px;flex-wrap:wrap}
+nav{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:18px;overflow-x:auto;padding-top:10px;padding-bottom:10px;font-size:13px;font-weight:600}
+nav a{color:var(--muted);text-decoration:none;white-space:nowrap}nav a:hover{color:var(--acc)}
+section{padding:34px 0 8px}
+h2{font-size:21px;margin:0 0 6px}
+.lead{color:var(--muted);margin:0 0 18px;max-width:840px}
+.grid{display:grid;gap:14px}
+.g4{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:1fr 1fr}
+@media(max-width:860px){.g4,.g3,.g2{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.stat{font-size:30px;font-weight:800;line-height:1.1}
+.stat small{font-size:14px;color:var(--muted);font-weight:600}
+.cap{font-size:13px;color:var(--muted);margin-top:4px}
+.find{display:flex;gap:12px;align-items:flex-start}
+.find .n{flex:0 0 28px;height:28px;border-radius:50%;background:var(--accs);color:var(--acc);font-weight:800;display:grid;place-items:center;font-size:13px}
+.find b{display:block;margin-bottom:2px}
+.find p{margin:0;color:var(--muted);font-size:14px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:6px 0 12px}
+.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.bars .row{display:grid;grid-template-columns:230px 1fr 34px;gap:10px;align-items:center;margin:6px 0;font-size:13px}
+@media(max-width:700px){.bars .row{grid-template-columns:120px 1fr 30px}}
+.bar{display:flex;height:20px;border-radius:5px;overflow:hidden;background:#f1f1f5}
+.bar span{display:block;height:100%}
+.pill{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.v-ready{background:#e3f5ed;color:#146b48}.v-ready-with-friction{background:#fbf1d8;color:#7a5a07}
+.v-needs-outreach{background:#fbe4de;color:#8c321e}.v-not-buildable{background:#ececf1;color:#4d4d5c}
+table{width:100%;border-collapse:collapse;font-size:13px;background:#fff}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{position:sticky;top:0;background:#f6f6fa;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);cursor:pointer;user-select:none}
+.tbl{border:1px solid var(--line);border-radius:12px;overflow:auto;max-height:640px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+input,select{font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:#fff}
+input{flex:1;min-width:200px}
+.small{font-size:12px;color:var(--muted)}
+.flow{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch}
+.step{flex:1;min-width:170px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;position:relative}
+.step b{display:block;font-size:14px}.step p{margin:4px 0 0;font-size:13px;color:var(--muted)}
+.step .tag{font-size:11px;font-weight:700;color:var(--acc);text-transform:uppercase;letter-spacing:.06em}
+.step.human{border-color:#f0c9bd;background:#fff8f5}.step.human .tag{color:var(--out)}
+.arrow{align-self:center;color:var(--muted);font-size:18px}
+@media(max-width:860px){.arrow{display:none}}
+.accbar{display:grid;grid-template-columns:150px 1fr 70px;gap:10px;align-items:center;margin:8px 0;font-size:14px}
+.ok{color:var(--ready);font-weight:700}.bad{color:var(--out);font-weight:700}
+details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0}
+summary{cursor:pointer;font-weight:600}
+code{background:#f2f2f6;padding:1px 5px;border-radius:4px;font-size:12.5px}
+footer{padding:30px 0 50px;color:var(--muted);font-size:13px}
+.ev a{display:block;max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="kicker">Composio · AI Product Ops Intern take-home · Gaurav Kumar Singh</div>
+  <h1 id="h1"></h1>
+  <p class="sub" id="sub"></p>
+  <div class="meta"><span id="m1"></span><a href="__REPO__">Source repo + how to run the agent</a><a href="#data">Jump to the 100-app table</a></div>
+</div></header>
+<nav><div class="wrap">
+  <a href="#patterns">Patterns</a><a href="#matrix">Category matrix</a><a href="#wins">Easy wins vs outreach</a>
+  <a href="#agent">The agent</a><a href="#verify">Verification</a><a href="#data">All 100 apps</a><a href="#honest">What beat the agent</a>
+</div></nav>
+
+<main class="wrap">
+<section id="top"><div class="grid g4" id="kpis"></div></section>
+
+<section id="patterns">
+  <h2>The patterns</h2>
+  <p class="lead">What the 100 apps say when you look at them together, not row by row.</p>
+  <div class="grid g2" id="findings"></div>
+</section>
+
+<section id="matrix">
+  <h2>Where access is easy, and where it is gated</h2>
+  <p class="lead">Each bar is one category of 10 apps, split by how a developer gets working credentials.</p>
+  <div class="legend" id="legA"></div>
+  <div class="card bars" id="barsAccess"></div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card"><b>Primary auth a third-party agent would use</b><div class="bars" id="barsAuth" style="margin-top:8px"></div></div>
+    <div class="card"><b>Main blocker</b><div class="bars" id="barsBlock" style="margin-top:8px"></div></div>
+  </div>
+</section>
+
+<section id="wins">
+  <h2>Easy wins vs what needs outreach</h2>
+  <p class="lead">Ready = self-serve credentials and a broad enough API today. Outreach = a sales or partner conversation comes first.</p>
+  <div class="grid g3" id="winsGrid"></div>
+</section>
+
+<section id="agent">
+  <h2>The agent: what it does, and where a human was needed</h2>
+  <p class="lead" id="agentLead"></p>
+  <div class="flow" id="flow"></div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card"><b>Run it yourself</b>
+      <p class="small" style="margin:6px 0">Python, Claude + Composio SDK. Needs <code>ANTHROPIC_API_KEY</code> and <code>COMPOSIO_API_KEY</code>.</p>
+<pre style="background:#16161d;color:#e8e8f0;padding:12px;border-radius:8px;font-size:12.5px;overflow:auto;margin:0">pip install -r requirements.txt
+python agent/research.py            # 100 apps -> data/raw
+python agent/verify.py --per-category 3
+python agent/analyze.py             # loops + numbers -> site/data.json
+python agent/build_site.py          # -> index.html</pre>
+      <p class="small">Repo: <a href="__REPO__">__REPO__</a></p>
+    </div>
+    <div class="card"><b>Where a human was needed</b><ul id="humanList" style="margin:8px 0 0;padding-left:18px;font-size:14px"></ul></div>
+  </div>
+</section>
+
+<section id="verify">
+  <h2>Verification: how I know this is right</h2>
+  <p class="lead" id="verLead"></p>
+  <div class="grid g2">
+    <div class="card"><b>Accuracy by stage</b><div id="accBars" style="margin-top:10px"></div><p class="small" id="accNote"></p></div>
+    <div class="card"><b>First-pass accuracy by field (30-app sample)</b><div id="fieldBars" style="margin-top:10px"></div><p class="small">Most misses were two repeatable mistakes: missing GraphQL APIs, and calling the HTTP header ("Bearer") the auth method. Both were then re-checked across all 100, not only the sample.</p></div>
+  </div>
+  <details open><summary>Every miss the verifier found, and what happened to it</summary><div class="tbl" style="max-height:420px;margin-top:10px"><table id="missTbl"></table></div></details>
+  <details><summary>Holdout sample: misses found after the loops</summary><div class="tbl" style="max-height:360px;margin-top:10px"><table id="holdTbl"></table></div></details>
+  <div class="card" id="humanCheck" style="margin-top:14px"></div>
+  <details><summary>Where the verifier was overruled, and why</summary><div id="keptList" style="margin-top:8px;font-size:14px"></div></details>
+</section>
+
+<section id="data">
+  <h2>All 100 apps</h2>
+  <p class="lead">Click a column to sort. Every row links to the docs behind it.</p>
+  <div class="tools">
+    <input id="q" placeholder="Search app, auth, blocker…">
+    <select id="fCat"><option value="">All categories</option></select>
+    <select id="fVer"><option value="">All verdicts</option></select>
+    <select id="fAcc"><option value="">All access</option></select>
+  </div>
+  <div class="tbl"><table id="mainTbl"></table></div>
+  <p class="small" id="tblCount"></p>
+</section>
+
+<section id="honest">
+  <h2>What beat the agent (said plainly)</h2>
+  <div class="card" id="honestList"></div>
+</section>
+</main>
+<footer><div class="wrap">Built by Gaurav Kumar Singh for Composio's AI Product Ops Intern assignment. Research date: <span id="asof"></span>. Data: <a href="__REPO__">repo</a> (<code>data/final.json</code>).</div></footer>
+
+<script>
+const D = __DATA__;
+const $ = s => document.querySelector(s);
+const pct = (a,b) => Math.round(100*a/b);
+const R = D.rows, N = D.n, C = D.counts;
+const g = (o,k) => o[k]||0;
+const AC = {"self-serve-free":["Self-serve, free","#1f9d6b"],"self-serve-trial":["Self-serve, trial","#7cc9a5"],"paid-plan":["Paid plan","#d9a21b"],"admin-approval":["Vendor approval/review","#e8833a"],"partner-gated":["Partner / sales gate","#d4573b"],"no-public-api":["No public API","#8a8a99"]};
+const VL = {"ready":"Ready","ready-with-friction":"Ready, with friction","needs-outreach":"Needs outreach","not-buildable":"Not buildable"};
+const acc = x => { const r=x.right||0,w=x.wrong||0; return {r,w,u:x.unconfirmed||0,p: r+w? (100*r/(r+w)):0}; };
+const esc = s => String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+const selfServe = g(C.access,"self-serve-free")+g(C.access,"self-serve-trial");
+const ready = g(C.verdict,"ready"), fr = g(C.verdict,"ready-with-friction"), out = g(C.verdict,"needs-outreach");
+const A1 = acc(D.accuracy.first), A2 = acc(D.accuracy.after), AH = acc(D.accuracy.holdout);
+$("#h1").textContent = `${ready} of 100 apps are ready for agent toolkits today and ${fr} more are buildable with friction. The blocker is access, not APIs.`;
+$("#sub").textContent = `An agent pipeline researched auth, credential access, API surface and MCP for 100 apps, cited a docs page for every answer, and was checked by independent verifier agents${(D.human_check||[]).length?' and a human spot-check':''}. ${D.accuracy.holdout_size?`Holdout accuracy after the verification loops: ${AH.p.toFixed(0)}%.`:""}`;
+$("#m1").textContent = `${N} apps · 10 categories · ${D.steps_total} doc lookups by the research agents`;
+$("#asof").textContent = "24 Nov 2026";
+
+const kp = [
+ [`${selfServe}<small>/100</small>`, "apps give self-serve credentials (free or trial)"],
+ [`${g(C.primary_auth,"OAuth2")}<small>/100</small>`, "use OAuth2 as the auth an agent integration needs; API keys are next at "+g(C.primary_auth,"API key")],
+ [`${g(C.official_mcp,"official")}<small>/100</small>`, "already have an MCP server published by the vendor"],
+ [`${AH.p.toFixed(0)}%`, `field accuracy on ${D.accuracy.holdout_size} unseen holdout apps; the 30-app sample went ${A1.p.toFixed(0)}% → ${A2.p.toFixed(1)}% after fixes`]
+];
+$("#kpis").innerHTML = kp.map(k=>`<div class="card"><div class="stat">${k[0]}</div><div class="cap">${k[1]}</div></div>`).join("");
+
+// category stats
+const cats = D.categories;
+const catSelf = c => g(D.by_category[c].access,"self-serve-free")+g(D.by_category[c].access,"self-serve-trial");
+const ranked = [...cats].sort((a,b)=>catSelf(b)-catSelf(a));
+const gatedCats = ranked.slice(-3), openCats = ranked.slice(0,3);
+const approvalApps = R.filter(r=>r.access==="admin-approval").map(r=>r.app);
+const outApps = R.filter(r=>r.verdict==="needs-outreach").map(r=>r.app);
+const blockersNoNone = Object.entries(C.blocker).filter(([k])=>k!=="none").sort((a,b)=>b[1]-a[1]);
+const findings = [
+ ["Access, not the API, decides buildability.", `${N - g(C.access,"no-public-api")} of 100 apps have a documented public API, and ${g(C.api_breadth,"broad")} are broad. What separates the ${ready} "ready" apps from the rest is how a developer gets credentials: ${selfServe} are self-serve, ${g(C.access,"admin-approval")} need a vendor review, ${g(C.access,"partner-gated")} need a sales or partner conversation and ${g(C.access,"paid-plan")} need a paid plan.`],
+ ["OAuth2 dominates; API keys are the long tail.", `${g(C.primary_auth,"OAuth2")} apps use OAuth2 as the auth a multi-customer agent needs (${C.oauth_any} support it somewhere). ${g(C.primary_auth,"API key")} rely on per-account API keys, mostly smaller SaaS and data/scraping tools, where the end user pastes a key. Basic auth is rare (${g(C.primary_auth,"Basic")}).`],
+ ["Dev tools and productivity are open; ads, fintech and enterprise commerce are gated.", `Most self-serve: ${openCats.map(c=>`${c} (${catSelf(c)}/10)`).join(", ")}. Most gated: ${gatedCats.map(c=>`${c} (${catSelf(c)}/10)`).join(", ")}. The gate in ads and messaging is an app review (${approvalApps.slice(0,6).join(", ")}…), in fintech and enterprise tools it is a partnership.`],
+ [`The most common blocker is ${blockersNoNone[0][0]}.`, blockersNoNone.slice(0,4).map(([k,v])=>`${k}: ${v}`).join(" · ")+`. Reviews are slow but self-serve to start, so they are a timeline problem, not a business-development problem. Only ${out} apps truly need outreach first.`],
+ ["MCP is already table stakes for vendors.", `${g(C.official_mcp,"official")} vendors publish their own MCP server; ${g(C.official_mcp,"community-only")} have only community servers and ${g(C.official_mcp,"none-found")} have none. But many official servers are docs-search only, read-only, or limited to marketplace apps (e.g. Slack, Mailchimp), so an official MCP does not mean an agent can act.`],
+ ["Where to spend effort.", `Build now: the ${ready} ready apps. Queue with a review timeline: ${g(C.access,"admin-approval")} approval-gated apps. Send to partnerships: ${outApps.join(", ")}. Skip: ${R.filter(r=>r.verdict==="not-buildable").map(r=>r.app).join(", ")} (no API, and it is a people-search tool).`]
+];
+$("#findings").innerHTML = findings.map((f,i)=>`<div class="card find"><div class="n">${i+1}</div><div><b>${f[0]}</b><p>${f[1]}</p></div></div>`).join("");
+
+// access bars
+$("#legA").innerHTML = Object.values(AC).map(([l,c])=>`<span><i class="sw" style="background:${c}"></i>${l}</span>`).join("");
+$("#barsAccess").innerHTML = ranked.map(c=>{const a=D.by_category[c].access;const t=Object.values(a).reduce((x,y)=>x+y,0);
+ return `<div class="row"><span>${c}</span><div class="bar">${Object.keys(AC).map(k=>a[k]?`<span title="${AC[k][0]}: ${a[k]}" style="width:${100*a[k]/t}%;background:${AC[k][1]}"></span>`:"").join("")}</div><b>${catSelf(c)}/10</b></div>`}).join("") + `<p class="small" style="margin:8px 0 0">Right column: self-serve apps in the category.</p>`;
+const simpleBars = (obj,color) => {const e=Object.entries(obj).sort((a,b)=>b[1]-a[1]);const m=e[0][1];
+ return e.map(([k,v])=>`<div class="row" style="grid-template-columns:150px 1fr 30px"><span>${esc(k)}</span><div class="bar"><span style="width:${100*v/m}%;background:${color}"></span></div><b>${v}</b></div>`).join("")};
+$("#barsAuth").innerHTML = simpleBars(C.primary_auth,"#4b3fd1");
+$("#barsBlock").innerHTML = simpleBars(C.blocker,"#d4573b");
+
+// wins
+const list = (rows) => rows.map(r=>`<span class="pill v-${r.verdict}" style="margin:2px">${esc(r.app)}</span>`).join(" ");
+const readyMcp = R.filter(r=>r.verdict==="ready"&&r.official_mcp==="official");
+$("#winsGrid").innerHTML = `
+ <div class="card"><b>Build now: ${ready} ready</b><p class="small">${readyMcp.length} of them already ship an official MCP to learn from.</p>${list(R.filter(r=>r.verdict==="ready"))}</div>
+ <div class="card"><b>Build, but plan for friction: ${fr}</b><p class="small">Review/approval, paid plan, quotas or a narrow API.</p>${list(R.filter(r=>r.verdict==="ready-with-friction"))}</div>
+ <div class="card"><b>Outreach first: ${out} (+1 not buildable)</b><p class="small">Partner or sales gate before any credentials. Grey = no usable API.</p>${list(R.filter(r=>r.verdict==="needs-outreach"||r.verdict==="not-buildable"))}</div>`;
+
+// agent
+const nChanged = Object.keys(D.change_log).length, nChanges = Object.values(D.change_log).reduce((a,b)=>a+b.length,0);
+$("#agentLead").textContent = `One prompt and one JSON schema drive everything (prompts/researcher.md), so all 100 answers are comparable. Ten research agents ran in parallel, one per category, each opening official docs and pricing pages and citing a URL per field (${D.steps_total} lookups). Independent verifier agents then re-checked a sample without seeing the researcher's reasoning, and their findings fed targeted fixes across all 100 (${nChanges} field changes on ${nChanged} apps).`;
+const steps = [
+ ["1 · Research","Researcher agents","10 in parallel, web search + fetch on official docs, strict schema, a URL per field, self-reported confidence and a needs-human note."],
+ ["2 · Validate","Rules in code","Enum checks, contradictions (e.g. 'SDK only' next to REST), free-text auth normalised. Failures go to the human queue."],
+ ["3 · Verify","Verifier agents","Fresh agents re-check 7 fields on a stratified 30-app sample from primary sources, marking right / wrong / unconfirmed."],
+ ["4 · Fix patterns","Targeted loops","Each repeatable error class the verifier found is re-checked across all 100 apps, not just patched on the sample."],
+ ["5 · Holdout","New sample","A second sample, never used for tuning, is verified after the fixes to measure real accuracy."],
+ ["Human","Spot-check + judgment","Gaurav hand-checks a sample against the docs, reviews every adjudication, and resolves what agents could not open."]
+];
+$("#flow").innerHTML = steps.map((s,i)=>`${i?'<span class="arrow">→</span>':""}<div class="step ${s[0]==="Human"?"human":""}"><span class="tag">${s[0]}</span><b>${s[1]}</b><p>${s[2]}</p></div>`).join("");
+const humans = [
+ `Defining the categories (what counts as "admin-approval" vs "partner-gated", and whether a trial counts as ready). Without strict definitions, agents disagreed with each other on the same facts.`,
+ `Reviewing ${D.misses.length} verifier disagreements. The orchestrator agent proposed a ruling with a written reason for each (in ${D.kept.filter(k=>k.field!=="identity").length} cases it kept the original answer); a human signs off on these.`,
+ `Pages agents could not open: JavaScript-only docs (Intuit, Ramp, Gumroad), robots-blocked docs (systeme.io), and pricing tables that did not render.`,
+ `Identity: "Paygent Connect" matches no single product; the requester needs to say which app they meant.`,
+ `${D.human_queue.length} rows carry a needs-human note from the researcher (mostly "pricing page does not say if the free plan includes the API"). These are listed in the table.`
+];
+$("#humanList").innerHTML = humans.map(h=>`<li>${h}</li>`).join("");
+
+// verification
+$("#verLead").innerHTML = `Accuracy is measured per field (auth, access, API type, breadth, MCP, verdict, blocker). A field counts as right only if a separate verifier agent confirmed it on the vendor's own page. "Unconfirmed" fields (page would not load, or no source states it) are excluded from the percentage and shown separately, not counted as right.`;
+const accRow = (label,a,color) => `<div class="accbar"><span>${label}</span><div class="bar"><span style="width:${a.p}%;background:${color}"></span></div><b>${a.p.toFixed(1)}%</b></div><div class="small" style="margin:-4px 0 8px 160px">${a.r} right · ${a.w} wrong · ${a.u} unconfirmed</div>`;
+$("#accBars").innerHTML = accRow(`First pass (n=${D.accuracy.sample_size} apps)`,A1,"#d9a21b") + accRow("Same sample after loops",A2,"#7cc9a5") + (D.accuracy.holdout_size?accRow(`Fresh holdout (n=${D.accuracy.holdout_size})`,AH,"#1f9d6b"):"");
+$("#accNote").textContent = `"After loops" on the same sample is optimistic by design: those are the errors that were fixed. The holdout is the honest number. It stayed near 90% because it surfaced new error classes (OAuth that exists only for a vendor's MCP server, verdicts that contradicted access, a vendor rebrand). Each was then fixed across all 100 apps, and 4 of the ${AH.w} holdout misses are arguable definitional calls (listed below).`;
+const PF = D.accuracy.per_field_first;
+$("#fieldBars").innerHTML = Object.entries(PF).map(([f,c])=>{const a=acc(c);return `<div class="accbar" style="grid-template-columns:110px 1fr 50px"><span>${f}</span><div class="bar"><span style="width:${a.p}%;background:${a.p>=95?"#1f9d6b":a.p>=85?"#d9a21b":"#d4573b"}"></span></div><b>${a.p.toFixed(0)}%</b></div>`}).join("");
+const fmt = v => Array.isArray(v)? v.join(", ") : esc(v);
+$("#missTbl").innerHTML = `<tr><th>App</th><th>Field</th><th>Agent said</th><th>Verifier said</th><th>Outcome</th><th>Why</th></tr>` + D.misses.map(m=>`<tr><td>${esc(m.app)}</td><td>${m.field}</td><td>${fmt(m.claimed)}</td><td>${fmt(m.should_be)}</td><td class="${m.status==="still wrong"?"bad":"ok"}">${m.status}</td><td>${esc(m.why)}${m.url?` <a href="${esc(m.url)}" target="_blank">source</a>`:""}</td></tr>`).join("");
+$("#holdTbl").innerHTML = D.holdout_misses.length? `<tr><th>App</th><th>Field</th><th>Agent said</th><th>Verifier said</th><th>Why</th></tr>`+D.holdout_misses.map(m=>`<tr><td>${esc(m.app)}</td><td>${m.field}</td><td>${fmt(m.claimed)}</td><td>${fmt(m.should_be)}</td><td>${esc(m.why)}${m.url?` <a href="${esc(m.url)}" target="_blank">source</a>`:""}</td></tr>`).join("") : `<tr><td>No holdout misses.</td></tr>`;
+$("#keptList").innerHTML = D.kept.map(k=>`<p><b>${esc(k.app)} · ${k.field}:</b> kept "${esc(k.kept)}" (verifier: "${esc(k.verifier_said)}"). ${esc(k.why)}</p>`).join("");
+
+// human spot-check
+const HC = D.human_check||[];
+if(HC.length){const ok=HC.filter(h=>h.agent_correct).length;
+ $("#humanCheck").innerHTML=`<b>Human spot-check (Gaurav, by hand): ${ok}/${HC.length} fields matched the docs</b><div class="tbl" style="margin-top:8px;max-height:300px"><table><tr><th>App</th><th>Field</th><th>Agent value</th><th>Matches docs?</th><th>Note</th></tr>${HC.map(h=>`<tr><td>${esc(h.app)}</td><td>${esc(h.field)}</td><td>${fmt(h.agent_value)}</td><td class="${h.agent_correct?"ok":"bad"}">${h.agent_correct?"yes":"no"}</td><td>${esc(h.note||"")}${h.url?` <a href="${esc(h.url)}" target="_blank">source</a>`:""}</td></tr>`).join("")}</table></div>`;}
+else $("#humanCheck").innerHTML=`<b>Human spot-check:</b> <span class="bad">pending</span>, in progress before submission.`;
+
+// table
+const cols = [["id","#"],["app","App"],["category","Category"],["one_liner","What it does"],["primary_auth","Auth"],["access","Access"],["api","API"],["official_mcp","MCP"],["verdict","Verdict"],["main_blocker","Main blocker"],["evidence","Evidence"]];
+cats.forEach(c=>$("#fCat").innerHTML+=`<option>${esc(c)}</option>`);
+Object.keys(VL).forEach(v=>$("#fVer").innerHTML+=`<option value="${v}">${VL[v]}</option>`);
+Object.keys(AC).forEach(v=>$("#fAcc").innerHTML+=`<option value="${v}">${AC[v][0]}</option>`);
+let sortK="id", sortD=1;
+function draw(){
+ const q=$("#q").value.toLowerCase(), fc=$("#fCat").value, fv=$("#fVer").value, fa=$("#fAcc").value;
+ let rows=R.filter(r=>(!fc||r.category===fc)&&(!fv||r.verdict===fv)&&(!fa||r.access===fa)&&(!q||JSON.stringify(r).toLowerCase().includes(q)));
+ rows.sort((a,b)=>{const x=a[sortK],y=b[sortK];return (x>y?1:x<y?-1:0)*sortD});
+ $("#mainTbl").innerHTML = `<tr>${cols.map(c=>`<th data-k="${c[0]}">${c[1]}</th>`).join("")}</tr>` + rows.map(r=>`<tr>
+  <td>${r.id}</td><td><b>${esc(r.app)}</b>${r.needs_human?`<div class="small" title="${esc(r.needs_human)}">⚑ human check</div>`:""}</td><td class="small">${esc(r.category)}</td>
+  <td>${esc(r.one_liner)}</td><td>${esc(r.primary_auth)}<div class="small">${esc((r.auth_methods||[]).join(", "))}</div></td>
+  <td><span class="sw" style="background:${(AC[r.access]||["",""])[1]}"></span>${esc((AC[r.access]||[r.access])[0])}<div class="small">${esc(r.access_notes)}</div></td>
+  <td>${esc((r.api_type||[]).join(", "))}<div class="small">${esc(r.api_breadth)}</div></td>
+  <td>${esc(r.official_mcp)}</td><td><span class="pill v-${r.verdict}">${VL[r.verdict]||r.verdict}</span><div class="small">confidence: ${esc(r.confidence)}</div></td>
+  <td>${esc(r.main_blocker)}</td>
+  <td class="ev">${(r.evidence||[]).slice(0,4).map(e=>`<a href="${esc(e.url)}" target="_blank" title="${esc(e.note)}">${esc(e.field)}: ${esc(e.url.replace(/^https?:\/\//,""))}</a>`).join("")}</td></tr>`).join("");
+ $("#tblCount").textContent = `${rows.length} of ${N} apps shown.`;
+ document.querySelectorAll("#mainTbl th").forEach(th=>th.onclick=()=>{const k=th.dataset.k; if(k==="evidence"||k==="api")return; sortD = sortK===k?-sortD:1; sortK=k; draw();});
+}
+["#q","#fCat","#fVer","#fAcc"].forEach(s=>$(s).addEventListener("input",draw)); draw();
+
+// honesty
+const honest = [
+ `<b>Paygent Connect:</b> could not be identified as one product. Its row is a best guess (NMI-powered payments) and is marked for a human.`,
+ `<b>systeme.io:</b> the API reference blocks automated fetching, so API breadth and free-plan API access are unconfirmed.`,
+ `<b>"Trial counts as ready":</b> Snowflake, Sentry, SE Ranking, SendGrid and others are "ready" under my definition, but a paid plan is needed after the trial. A stricter definition would move them to "ready with friction".`,
+ `<b>Official MCP is generous:</b> I count a vendor-published MCP as official even when it is docs-only or read-only (Mailchimp, Twilio, Discord docs). The notes column says which.`,
+ `<b>Web search ran out mid-verification:</b> the verifiers fell back to fetching vendor pages directly. Coverage held, but a few answers rest on one page instead of two.`,
+ `<b>Sample size:</b> accuracy is measured on samples (30 + holdout), not all 100, so it is an estimate with error bars, not a guarantee.`
+];
+$("#honestList").innerHTML = "<ul style='margin:0;padding-left:18px'>"+honest.map(h=>`<li style="margin:6px 0">${h}</li>`).join("")+"</ul>";
+</script>
+</body>
+</html>

@@ -1,0 +1,433 @@
+[
+  {
+    "id": 31,
+    "app": "Google Ads",
+    "category": "Marketing, Ads, Email and Social",
+    "one_liner": "Google's search, display and video advertising platform with campaign management and reporting",
+    "auth_methods": [
+      "OAuth2",
+      "JWT/Service account"
+    ],
+    "primary_auth": "OAuth2",
+    "auth_notes": "OAuth 2.0 user credentials or service account; API access level is now managed per Google Cloud project (developer tokens sunset 9 Sep 2026 per docs).",
+    "access": "admin-approval",
+    "access_notes": "Enabling the API gives Test access (test accounts only); production needs Explorer access applied for in Cloud Console (usually automated review), Basic needs brand verification, Standard needs a manual ~10-business-day audit.",
+    "api_type": [
+      "REST",
+      "gRPC"
+    ],
+    "api_breadth": "broad",
+    "official_mcp": "official",
+    "mcp_notes": "googleads/google-ads-mcp (https://github.com/googleads/google-ads-mcp), documented at developers.google.com/google-ads/api/docs/developer-toolkit/mcp-server; reads plus limited writes (assets, labels); support status not explicitly stated.",
+    "verdict": "ready-with-friction",
+    "main_blocker": "app review/approval",
+    "evidence": [
+      {
+        "field": "access",
+        "url": "https://developers.google.com/google-ads/api/docs/access-levels",
+        "note": "Test/Explorer/Basic/Standard levels, ops-per-day limits, Explorer application, Standard manual audit, per-project access after developer-token sunset"
+      },
+      {
+        "field": "auth",
+        "url": "https://developers.google.com/google-ads/api/docs/developer-toolkit/mcp-server",
+        "note": "OAuth 2.0 user credentials / service account via ADC"
+      },
+      {
+        "field": "mcp",
+        "url": "https://developers.google.com/google-ads/api/docs/developer-toolkit/mcp-server",
+        "note": "Google-documented MCP server in googleads GitHub org, read + limited write tools"
+      }
+    ],
+    "confidence": "high",
+    "needs_human": "api_type REST/gRPC not confirmed on an opened page in this run; MCP official-support status not explicitly stated.",
+    "steps": 3
+  },
+  {
+    "id": 32,
+    "app": "Meta Ads",
+    "category": "Marketing, Ads, Email and Social",
+    "one_liner": "Facebook and Instagram advertising via Meta's Marketing API",
+    "auth_methods": [
+      "OAuth2"
+    ],
+    "primary_auth": "OAuth2",
+    "auth_notes": "Facebook Login OAuth dialog with scopes such as ads_management and ads_read; system users available for business integrations.",
+    "access": "admin-approval",
+    "access_notes": "Create a Meta Business app; standard access works for your own ad accounts, but managing others' accounts needs App Review for advanced access, Full Marketing API tier needs review plus 500 calls/15 days, and business verification for sensitive data.",
+    "api_type": [
+      "REST"
+    ],
+    "api_breadth": "broad",
+    "official_mcp": "official",
+    "mcp_notes": "Meta-hosted Ads MCP server at https://mcp.facebook.com/ads (reporting, create/edit campaigns, catalogs, signals, A/B tests).",
+    "verdict": "ready-with-friction",
+    "main_blocker": "app review/approval",
+    "evidence": [
+      {
+        "field": "access",
+        "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/get-started/authorization",
+        "note": "Standard vs advanced access, App Review for advanced, Limited vs Full Marketing API tier, 500-call threshold, business verification"
+      },
+      {
+        "field": "auth",
+        "url": "https://developers.facebook.com/documentation/ads-commerce/marketing-api/get-started/authorization",
+        "note": "OAuth dialog with scope=ads_management"
+      },
+      {
+        "field": "mcp",
+        "url": "https://developers.facebook.com/documentation/ads-commerce/ads-ai-connectors/ads-mcp-server/ads-mcp-server-overview",
+        "note": "Meta-hosted Ads MCP server, URL mcp.facebook.com/ads, tool categories"
+      }
+    ],
+    "confidence": "high",
+    "needs_human": "",
+    "steps": 5
+  },
+  {
+    "id": 33,
+    "app": "LinkedIn Ads",
+    "category": "Marketing, Ads, Email and Social",
+    "one_liner": "LinkedIn Campaign Manager advertising and reporting via the Marketing API",
+    "auth_methods": [
+      "OAuth2"
+    ],
+    "primary_auth": "OAuth2",
+    "auth_notes": "3-legged OAuth 2.0 authorization code flow; 60-day access tokens, programmatic refresh tokens only for a limited set of partners.",
+    "access": "admin-approval",
+    "access_notes": "Create a LinkedIn Page and developer app, apply for the Advertising API product (reviewed by LinkedIn) to get Development tier (edit up to 5 ad accounts); Standard tier needs an upgrade request with a demo video and is granted at LinkedIn's discretion.",
+    "api_type": [
+      "REST"
+    ],
+    "api_breadth": "broad",
+    "official_mcp": "community-only",
+    "mcp_notes": "Only third-party servers found (e.g. linkedin-ads-mcp on PyPI, AdPlug, twominutereports); no LinkedIn-published MCP found.",
+    "verdict": "ready-with-friction",
+    "main_blocker": "app review/approval",
+    "evidence": [
+      {
+        "field": "access",
+        "url": "https://learn.microsoft.com/en-us/linkedin/marketing/integrations/marketing-tiers",
+        "note": "Development vs Standard tier limits; LinkedIn reviews applications and selects partners at its discretion"
+      },
+      {
+        "field": "access",
+        "url": "https://learn.microsoft.com/en-us/linkedin/marketing/quick-start",
+        "note": "Create Page + app, apply under Products tab, Standard upgrade needs video"
+      },
+      {
+        "field": "auth",
+        "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authorization-code-flow",
+        "note": "3-legged OAuth 2.0, 60-day tokens, refresh tokens limited to some partners"
+      },
+      {
+        "field": "mcp",
+        "url": "https://pypi.org/project/linkedin-ads-mcp/",
+        "note": "search found only community MCP servers"
+      }
+    ],
+    "confidence": "medium",
+    "needs_human": "Approval odds/time for Advertising API Development tier not documented; MCP search was a single query.",
+    "steps": 6
+  },
+  {
+    "id": 34,
+    "app": "GoHighLevel",
+    "category": "Marketing, Ads, Email and Social",
+    "one_liner": "All-in-one agency CRM, funnels, messaging and marketing automation platform",
+    "auth_methods": [
+      "OAuth2",
+      "Bearer token"
+    ],
+    "primary_auth": "OAuth2",
+    "auth_notes": "Marketplace app OAuth 2.0 with Agency or Location (sub-account) tokens; private integration tokens for single accounts.",
+    "access": "paid-plan",
+    "access_notes": "API access comes with HighLevel subscriptions (Starter $97/mo and up; some agency endpoints need Founder/Agency Pro); create a Marketplace developer account and app to get client ID/secret.",
+    "api_type": [
+      "REST"
+    ],
+    "api_breadth": "broad",
+    "official_mcp": "official",
+    "mcp_notes": "HighLevel-hosted MCP, e.g. https://services.leadconnectorhq.com/mcp/anthropic/v2 (login-based auth, 4 meta-tools over 717 actions in 38 areas).",
+    "verdict": "ready-with-friction",
+    "main_blocker": "paid plan",
+    "evidence": [
+      {
+        "field": "auth",
+        "url": "https://marketplace.gohighlevel.com/docs/Authorization/OAuth2.0.md",
+        "note": "Marketplace developer account, app client keys, Agency vs Location tokens"
+      },
+      {
+        "field": "access",
+        "url": "https://help.gohighlevel.com/support/solutions/articles/48001060529-highlevel-api-documentation",
+        "note": "API available across subscription plans Starter/Unlimited/Founder; some endpoints need Founder"
+      },
+      {
+        "field": "mcp",
+        "url": "https://marketplace.gohighlevel.com/docs/other/mcp.md",
+        "note": "HighLevel's own hosted MCP server URLs, tools, 717 actions"
+      }
+    ],
+    "confidence": "medium",
+    "needs_human": "Unclear whether a free developer/sandbox account or free trial gives API access; pricing page not opened.",
+    "steps": 5
+  },
+  {
+    "id": 35,
+    "app": "Mailchimp",
+    "category": "Marketing, Ads, Email and Social",
+    "one_liner": "Email marketing platform for audiences, campaigns, automations and reporting",
+    "auth_methods": [
+      "API key",
+      "OAuth2"
+    ],
+    "primary_auth": "OAuth2",
+    "auth_notes": "API key via HTTP basic auth (any username, key as password) or OAuth 2 authorization code flow via a Registered App.",
+    "access": "self-serve-free",
+    "access_notes": "Sign up for a Mailchimp account and generate an API key, or register an OAuth app under Registered Apps; docs say capabilities depend on the account's plan.",
+    "api_type": [
+      "REST"
+    ],
+    "api_breadth": "broad",
+    "official_mcp": "official",
+    "mcp_notes": "Mailchimp-hosted docs-search MCP at https://mailchimp.com/developer/_mcp/server; searches documentation only, no account access.",
+    "verdict": "ready",
+    "main_blocker": "none",
+    "evidence": [
+      {
+        "field": "auth",
+        "url": "https://mailchimp.com/developer/marketing/guides/quick-start/",
+        "note": "Basic auth with anystring:apikey"
+      },
+      {
+        "field": "auth",
+        "url": "https://mailchimp.com/developer/marketing/guides/access-user-data-oauth-2/",
+        "note": "OAuth 2 flow and app registration, no approval step mentioned"
+      },
+      {
+        "field": "access",
+        "url": "https://mailchimp.com/developer/marketing/build/get-started/create-an-account.md",
+        "note": "Needs a Mailchimp account; what you can do depends on plan level"
+      },
+      {
+        "field": "mcp",
+        "url": "https://mailchimp.com/developer/marketing/build/ai-tools/mcp-server.md",
+        "note": "Docs-only MCP server on Mailchimp domain, no credentials, no account actions"
+      }
+    ],
+    "confidence": "medium",
+    "needs_human": "Opened pages do not explicitly confirm the Free plan includes Marketing API access; verify on billing plan page. Official MCP is docs-only, not an account-actions server.",
+    "steps": 6
+  },
+  {
+    "id": 36,
+    "app": "Klaviyo",
+    "category": "Marketing, Ads, Email and Social",
+    "one_liner": "Email/SMS marketing automation and customer data platform for ecommerce",
+    "auth_methods": [
+      "API key",
+      "OAuth2"
+    ],
+    "primary_auth": "OAuth2",
+    "auth_notes": "Private API keys (pk_, scoped Read-Only/Full/Custom) or OAuth with scopes, recommended for tech partners; public key for client endpoints.",
+    "access": "self-serve-free",
+    "access_notes": "Sign up for a free Klaviyo (test) account, then create a private API key in Settings > API keys or create an OAuth app.",
+    "api_type": [
+      "REST"
+    ],
+    "api_breadth": "broad",
+    "official_mcp": "official",
+    "mcp_notes": "Klaviyo MCP server (remote-hosted and local), https://developers.klaviyo.com/en/docs/klaviyo_mcp_server",
+    "verdict": "ready",
+    "main_blocker": "none",
+    "evidence": [
+      {
+        "field": "auth",
+        "url": "https://developers.klaviyo.com/en/docs/authenticate_",
+        "note": "Private key, OAuth and public key methods; key creation steps"
+      },
+      {
+        "field": "access",
+        "url": "https://developers.klaviyo.com/en/docs/create-a-test-account",
+        "note": "Free Klaviyo account for testing"
+      },
+      {
+        "field": "mcp",
+        "url": "https://developers.klaviyo.com/en/docs/klaviyo_mcp_server",
+        "note": "Official Klaviyo MCP server, remote and local"
+      }
+    ],
+    "confidence": "high",
+    "needs_human": "",
+    "steps": 5
+  },
+  {
+    "id": 37,
+    "app": "systeme.io",
+    "category": "Marketing, Ads, Email and Social",
+    "one_liner": "All-in-one funnel builder, email marketing, courses and sales platform",
+    "auth_methods": [
+      "API key"
+    ],
+    "primary_auth": "API key",
+    "auth_notes": "Public API keys created in Settings > MCP & API keys (max 3, optional expiry); separate MCP keys valid up to 90 days; OAuth not yet supported.",
+    "access": "self-serve-free",
+    "access_notes": "Create a systeme.io account and generate a public API key under Settings > MCP & API keys; which plans include the API is not stated on the pages opened.",
+    "api_type": [
+      "REST"
+    ],
+    "api_breadth": "broad",
+    "official_mcp": "official",
+    "mcp_notes": "systeme.io MCP server (help.systeme.io/article/9489, developer.systeme.io/docs/mcp-server), MCP-key auth; some funnel/campaign operations unsupported.",
+    "verdict": "ready",
+    "main_blocker": "none",
+    "evidence": [
+      {
+        "field": "auth",
+        "url": "https://help.systeme.io/article/2323-how-to-create-a-public-api-key-on-systeme-io",
+        "note": "API key creation steps and list of API resources (contacts, tags, funnels, courses, products, webhooks, etc.)"
+      },
+      {
+        "field": "access",
+        "url": "https://systeme.io/pricing",
+        "note": "Pricing table has an 'API requests per minute' row for plans but values did not load; free plan exists"
+      },
+      {
+        "field": "mcp",
+        "url": "https://help.systeme.io/article/9489-how-to-use-systeme-ios-mcp",
+        "note": "Official MCP server, MCP keys, capability list and limits"
+      }
+    ],
+    "confidence": "low",
+    "needs_human": "Could not confirm whether the free plan includes API access (pricing table values did not render; developer.systeme.io blocked by robots). If API is paid-only, change access to paid-plan and verdict to ready-with-friction.",
+    "steps": 7
+  },
+  {
+    "id": 38,
+    "app": "Pinterest",
+    "category": "Marketing, Ads, Email and Social",
+    "one_liner": "Visual discovery platform; API for pins, boards, ads and analytics",
+    "auth_methods": [
+      "OAuth2"
+    ],
+    "primary_auth": "OAuth2",
+    "auth_notes": "OAuth 2 authorization code flow with exact-match redirect URIs; 24-hour product-limited test tokens during trial.",
+    "access": "admin-approval",
+    "access_notes": "Create a business account, accept Developer Terms, submit the Connect app request form; Pinterest reviews and approves trial access, after which app ID/secret appear (standard access is a further upgrade).",
+    "api_type": [
+      "REST"
+    ],
+    "api_breadth": "broad",
+    "official_mcp": "official",
+    "mcp_notes": "Pinterest-hosted MCP server announced June 2026 as partner-only alpha, not generally available as of Nov 2026 (per Scalekit blog); public alternatives are community servers.",
+    "verdict": "ready-with-friction",
+    "main_blocker": "app review/approval",
+    "evidence": [
+      {
+        "field": "access",
+        "url": "https://developers.pinterest.com/docs/getting-started/set-up-app/",
+        "note": "Trial access request form, Pinterest review by email, sandbox, limited tokens"
+      },
+      {
+        "field": "auth",
+        "url": "https://developers.pinterest.com/docs/getting-started/set-up-app/",
+        "note": "OAuth 2 flow steps"
+      },
+      {
+        "field": "mcp",
+        "url": "https://www.scalekit.com/blog/pinterest-mcp-vs-api",
+        "note": "Pinterest hosted MCP is partner-only alpha, not GA"
+      }
+    ],
+    "confidence": "medium",
+    "needs_human": "Access tiers page failed to load, so trial-to-standard upgrade requirements unverified; MCP status from a third-party blog, not a Pinterest page.",
+    "steps": 4
+  },
+  {
+    "id": 39,
+    "app": "Threads (Meta)",
+    "category": "Marketing, Ads, Email and Social",
+    "one_liner": "Meta's text-based social network; API for publishing, replies and insights",
+    "auth_methods": [
+      "OAuth2"
+    ],
+    "primary_auth": "OAuth2",
+    "auth_notes": "OAuth 2.0 via Threads Authorization Window; short-lived token exchanged for 60-day long-lived token, refreshable; scopes like threads_basic, threads_content_publish.",
+    "access": "admin-approval",
+    "access_notes": "Create a Meta app with the Threads use case; works immediately for invited Threads Testers, but serving other users requires App Review of each permission and publishing the app.",
+    "api_type": [
+      "REST"
+    ],
+    "api_breadth": "moderate",
+    "official_mcp": "community-only",
+    "mcp_notes": "Only community servers found (e.g. meta-threads-mcp on PyPI, baguskto/threads-mcp); Meta's hosted MCP covers Ads only.",
+    "verdict": "ready-with-friction",
+    "main_blocker": "app review/approval",
+    "evidence": [
+      {
+        "field": "access",
+        "url": "https://developers.facebook.com/docs/threads/get-started",
+        "note": "Threads use case app, testers, App Review for non-role users"
+      },
+      {
+        "field": "auth",
+        "url": "https://developers.facebook.com/docs/threads/get-started",
+        "note": "OAuth 2.0 token lifecycle and permissions list"
+      },
+      {
+        "field": "api",
+        "url": "https://developers.facebook.com/docs/threads/get-started",
+        "note": "Endpoints for publishing, replies, insights"
+      },
+      {
+        "field": "mcp",
+        "url": "https://pypi.org/project/meta-threads-mcp/",
+        "note": "search found only community MCP servers"
+      }
+    ],
+    "confidence": "medium",
+    "needs_human": "",
+    "steps": 2
+  },
+  {
+    "id": 40,
+    "app": "SendGrid",
+    "category": "Marketing, Ads, Email and Social",
+    "one_liner": "Twilio's transactional email API and marketing campaigns platform",
+    "auth_methods": [
+      "API key",
+      "Bearer token"
+    ],
+    "primary_auth": "API key",
+    "auth_notes": "API key sent as Authorization: Bearer header; keys can be restricted with permissions.",
+    "access": "self-serve-trial",
+    "access_notes": "Sign up for a 60-day free trial (100 emails/day via API/SMTP) and create an API key; sending stops after the trial unless you choose a paid plan (new accounts since Mar 2025).",
+    "api_type": [
+      "REST"
+    ],
+    "api_breadth": "broad",
+    "official_mcp": "community-only",
+    "mcp_notes": "Only community servers (Twilio blog community tutorial FINCH285/SendGrid-MCP-Server, Garoth/sendgrid-mcp); no Twilio-hosted SendGrid MCP found.",
+    "verdict": "ready",
+    "main_blocker": "none",
+    "evidence": [
+      {
+        "field": "access",
+        "url": "https://support.sendgrid.com/hc/en-us/articles/35270136965403",
+        "note": "60-day trial, 100 emails/day, sending stops after trial without paid plan"
+      },
+      {
+        "field": "auth",
+        "url": "https://www.twilio.com/docs/sendgrid/api-reference/how-to-use-the-sendgrid-v3-api/authentication",
+        "note": "Bearer API key auth"
+      },
+      {
+        "field": "mcp",
+        "url": "https://www.twilio.com/en-us/blog/developers/community/build-a-sendgrid-mcp-server-for-ai-email-workflows",
+        "note": "Community-contributor tutorial, not an official server"
+      }
+    ],
+    "confidence": "high",
+    "needs_human": "Long-term use beyond 60-day trial needs a paid plan.",
+    "steps": 5
+  }
+]

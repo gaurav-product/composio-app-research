@@ -1,0 +1,445 @@
+[
+  {
+    "id": 21,
+    "app": "Slack",
+    "category": "Communications and Messaging",
+    "one_liner": "Team messaging workspace with channels, DMs, apps and workflows.",
+    "auth_methods": [
+      "OAuth2",
+      "Bearer token"
+    ],
+    "primary_auth": "OAuth2",
+    "auth_notes": "OAuth 2.0 issues bot, user and app tokens governed by scopes; tokens can be rotated and expire.",
+    "access": "self-serve-free",
+    "access_notes": "Create a Slack app in app settings and install it to a workspace to get OAuth tokens; non-Marketplace commercially distributed apps get heavily reduced limits on conversations.history/replies.",
+    "api_type": [
+      "REST",
+      "WebSocket"
+    ],
+    "api_breadth": "broad",
+    "official_mcp": "official",
+    "mcp_notes": "Slack-hosted MCP server at https://mcp.slack.com/mcp (Streamable HTTP, confidential OAuth); only Marketplace-published or internal apps may use it, unlisted apps prohibited.",
+    "verdict": "ready-with-friction",
+    "main_blocker": "rate limits/quotas",
+    "evidence": [
+      {
+        "field": "auth",
+        "url": "https://docs.slack.dev/authentication",
+        "note": "OAuth 2.0, user/bot/app tokens, scopes, token rotation."
+      },
+      {
+        "field": "api",
+        "url": "https://docs.slack.dev/changelog/2025/05/29/rate-limit-changes-for-non-marketplace-apps",
+        "note": "Since 29 May 2025, non-Marketplace commercially distributed apps limited to 1 req/min and 15 objects on conversations.history/replies; Marketplace and internal apps unaffected."
+      },
+      {
+        "field": "mcp",
+        "url": "https://docs.slack.dev/ai/slack-mcp-server/",
+        "note": "Official Slack MCP server endpoint, OAuth requirements, Marketplace/internal-app restriction."
+      }
+    ],
+    "confidence": "high",
+    "needs_human": "Marketplace approval would be needed to lift history/replies rate limits and to use the Slack MCP server for a distributed app.",
+    "steps": 4
+  },
+  {
+    "id": 22,
+    "app": "Twilio",
+    "category": "Communications and Messaging",
+    "one_liner": "Cloud communications APIs for SMS, voice, WhatsApp, email and verification.",
+    "auth_methods": [
+      "Basic",
+      "API key"
+    ],
+    "primary_auth": "API key",
+    "auth_notes": "HTTP Basic auth with API key SID/secret (recommended) or Account SID/Auth Token; no OAuth mentioned.",
+    "access": "self-serve-trial",
+    "access_notes": "Sign up for a free trial (30 days, free units per product, only verified recipients, templated content) and create API keys in the Console; upgrade for production.",
+    "api_type": [
+      "REST"
+    ],
+    "api_breadth": "broad",
+    "official_mcp": "official",
+    "mcp_notes": "Twilio-hosted docs MCP at https://mcp.twilio.com/docs (Public Beta, read-only docs search); also twilio-labs/mcp (Twilio Alpha) covering the public API with Account SID + API key/secret.",
+    "verdict": "ready",
+    "main_blocker": "none",
+    "evidence": [
+      {
+        "field": "auth",
+        "url": "https://www.twilio.com/docs/usage/requests-to-twilio",
+        "note": "HTTP Basic auth using API key SID/secret or Account SID/Auth Token."
+      },
+      {
+        "field": "auth",
+        "url": "https://www.twilio.com/docs/iam/api-keys",
+        "note": "API keys are the preferred way to authenticate to REST APIs; Main key equivalent to Account SID+Auth Token."
+      },
+      {
+        "field": "access",
+        "url": "https://www.twilio.com/docs/usage/trials",
+        "note": "Trial expires 30 days after sign-up; free units; max 5 verified recipients; templated messages only."
+      },
+      {
+        "field": "mcp",
+        "url": "https://www.twilio.com/docs/mcp",
+        "note": "Twilio-hosted docs MCP server, Public Beta, no credentials."
+      },
+      {
+        "field": "mcp",
+        "url": "https://raw.githubusercontent.com/twilio-labs/mcp/main/README.md",
+        "note": "Twilio Alpha MCP server for Twilio public API under twilio-labs org."
+      }
+    ],
+    "confidence": "high",
+    "needs_human": "",
+    "steps": 7
+  },
+  {
+    "id": 23,
+    "app": "Zoho Cliq",
+    "category": "Communications and Messaging",
+    "one_liner": "Zoho's team chat app with channels, bots, meetings and integrations.",
+    "auth_methods": [
+      "OAuth2"
+    ],
+    "primary_auth": "OAuth2",
+    "auth_notes": "Register client in Zoho API Console; scopes like ZohoCliq.Channels.READ; 1-hour access tokens with refresh tokens; data-center-specific domains.",
+    "access": "self-serve-free",
+    "access_notes": "Register a client at api-console.zoho.com to get client ID/secret and run the OAuth flow against a Cliq account; Cliq has a free plan, though API inclusion on Free is not explicitly stated.",
+    "api_type": [
+      "REST"
+    ],
+    "api_breadth": "broad",
+    "official_mcp": "official",
+    "mcp_notes": "Zoho Cliq MCP Server (zoho.com/cliq/mcp-server.html, via Zoho MCP) described by Zoho as its official MCP server.",
+    "verdict": "ready",
+    "main_blocker": "none",
+    "evidence": [
+      {
+        "field": "auth",
+        "url": "https://www.zoho.com/cliq/help/restapi/v3/oauth/",
+        "note": "OAuth 2.0 flow, API Console registration, scope format, token lifetimes; lists API areas (chats, messages, channels, bots, etc.)."
+      },
+      {
+        "field": "access",
+        "url": "https://www.zoho.com/cliq/pricing.html",
+        "note": "Free plan exists with developer platform limits; 14-day trials for paid tiers; API support row for Free unclear."
+      },
+      {
+        "field": "mcp",
+        "url": "https://www.zoho.com/cliq/help/platform/zoho-cliq-mcp.html",
+        "note": "Zoho describes its official Cliq MCP server."
+      }
+    ],
+    "confidence": "medium",
+    "needs_human": "Confirm whether REST API access works on the Cliq Free plan.",
+    "steps": 5
+  },
+  {
+    "id": 24,
+    "app": "Lark (Larksuite)",
+    "category": "Communications and Messaging",
+    "one_liner": "ByteDance collaboration suite: messaging, docs, calendar, Base and workflows.",
+    "auth_methods": [
+      "OAuth2",
+      "Bearer token"
+    ],
+    "primary_auth": "OAuth2",
+    "auth_notes": "App ID/Secret yield tenant_access_token (app identity) or user_access_token (user OAuth); scopes requested per app in Developer Console.",
+    "access": "admin-approval",
+    "access_notes": "Create a custom or store app in the Lark Developer Console; scopes needing review take effect only after tenant admin approval (custom apps) or Lark platform + tenant admin review (store apps); test enterprises allow no-review testing.",
+    "api_type": [
+      "REST",
+      "WebSocket"
+    ],
+    "api_breadth": "broad",
+    "official_mcp": "official",
+    "mcp_notes": "@larksuiteoapi/lark-mcp (github larksuite/lark-openapi-mcp), documented on open.larksuite.com; uses App ID/Secret plus user_access_token.",
+    "verdict": "ready-with-friction",
+    "main_blocker": "app review/approval",
+    "evidence": [
+      {
+        "field": "access",
+        "url": "https://open.larksuite.com/document/server-docs/getting-started/overview-of-app-scopes.md",
+        "note": "Scope request flow; admin review for custom apps; platform listing review plus admin review for store apps; token types."
+      },
+      {
+        "field": "auth",
+        "url": "https://open.larksuite.com/document/server-docs/getting-started/overview-of-app-scopes.md",
+        "note": "tenant_access_token and user_access_token usage."
+      },
+      {
+        "field": "mcp",
+        "url": "https://open.larksuite.com/document/uAjLw4CM/ukTMukTMukTM/mcp_integration/mcp_installation.md",
+        "note": "Lark OpenAPI MCP package @larksuiteoapi/lark-mcp and its credentials."
+      },
+      {
+        "field": "access",
+        "url": "https://www.larksuite.com/en_us/plans",
+        "note": "Free starter tier referenced; per-plan API limits not shown."
+      }
+    ],
+    "confidence": "medium",
+    "needs_human": "Check whether a multi-tenant agent integration needs a Lark App Directory (store) listing and how long review takes; API limits per plan not shown.",
+    "steps": 6
+  },
+  {
+    "id": 25,
+    "app": "Pumble",
+    "category": "Communications and Messaging",
+    "one_liner": "Team chat app by CAKE.com with channels, DMs, calls and integrations.",
+    "auth_methods": [
+      "OAuth2",
+      "API key"
+    ],
+    "primary_auth": "OAuth2",
+    "auth_notes": "Apps use OAuth2 returning user and bot tokens with comma-separated user/bot scopes (no refresh needed); simpler per-user API keys via the API addon.",
+    "access": "self-serve-free",
+    "access_notes": "Install the API addon and generate a key (available on all plans), or create an app via the Pumble SDK/CLI to get client ID/secret for OAuth.",
+    "api_type": [
+      "REST",
+      "SDK/CLI only"
+    ],
+    "api_breadth": "moderate",
+    "official_mcp": "official",
+    "mcp_notes": "Pumble MCP server at https://mcp.pumble.com/mcp documented in Pumble Help Center; needs user/bot token plus app key headers.",
+    "verdict": "ready",
+    "main_blocker": "none",
+    "evidence": [
+      {
+        "field": "access",
+        "url": "https://pumble.com/help/integrations/automation-workflow-integrations/api-keys-integration/",
+        "note": "API keys available on all plans; actions: send/reply/delete messages, reactions, create channels, list messages/channels; 1000 req/min per user."
+      },
+      {
+        "field": "auth",
+        "url": "https://cake-com.github.io/pumble-node-sdk/authorization.html",
+        "note": "OAuth2 flow for Pumble apps with user and bot tokens and scopes."
+      },
+      {
+        "field": "mcp",
+        "url": "https://pumble.com/help/integrations/automation-workflow-integrations/how-to-use-the-pumble-mcp-server/",
+        "note": "Pumble MCP server URL and auth headers."
+      }
+    ],
+    "confidence": "medium",
+    "needs_human": "Full endpoint list is in a Swagger doc not opened; MCP plan availability not stated.",
+    "steps": 6
+  },
+  {
+    "id": 26,
+    "app": "Discord",
+    "category": "Communications and Messaging",
+    "one_liner": "Community chat platform with servers, channels, voice and bots.",
+    "auth_methods": [
+      "OAuth2",
+      "Bearer token"
+    ],
+    "primary_auth": "OAuth2",
+    "auth_notes": "Bot token for most API routes and Gateway; OAuth2 bot flow adds bots to guilds; some scopes (rpc, voice, dm_channels.read) need Discord approval.",
+    "access": "self-serve-free",
+    "access_notes": "Create an application in the Developer Portal to get a bot token and OAuth client; privileged intents (incl. Message Content) need review once the app reaches 10,000+ unique users.",
+    "api_type": [
+      "REST",
+      "WebSocket"
+    ],
+    "api_breadth": "broad",
+    "official_mcp": "community-only",
+    "mcp_notes": "Only community servers found (e.g. SaseQ/discord-mcp); no Discord-published MCP found.",
+    "verdict": "ready-with-friction",
+    "main_blocker": "app review/approval",
+    "evidence": [
+      {
+        "field": "auth",
+        "url": "https://docs.discord.com/developers/topics/oauth2",
+        "note": "Bot tokens, OAuth2 scopes, approval-only scopes."
+      },
+      {
+        "field": "access",
+        "url": "https://docs.discord.com/developers/gateway/getting-started-with-privileged-intent-review",
+        "note": "Privileged intent review required above 10,000 unique users; Presences, Members, Message Content are privileged."
+      },
+      {
+        "field": "mcp",
+        "url": "https://dev.to/grove_chatforest/discord-mcp-servers-five-community-servers-no-official-one-and-a-fragmented-landscape-131i",
+        "note": "Search result listing community-only Discord MCP servers (not opened)."
+      }
+    ],
+    "confidence": "high",
+    "needs_human": "",
+    "steps": 5
+  },
+  {
+    "id": 27,
+    "app": "Telegram",
+    "category": "Communications and Messaging",
+    "one_liner": "Cloud messaging app; Bot API lets bots send, receive and manage chats.",
+    "auth_methods": [
+      "Other"
+    ],
+    "primary_auth": "Bot token from @BotFather, placed in the request URL",
+    "auth_notes": "Each bot gets a unique token from @BotFather used as https://api.telegram.org/bot<token>/METHOD; no OAuth for the Bot API.",
+    "access": "self-serve-free",
+    "access_notes": "Create a bot with @BotFather to get a token instantly; Bot API messaging is free (paid broadcasts only above ~30 msg/s).",
+    "api_type": [
+      "REST"
+    ],
+    "api_breadth": "broad",
+    "official_mcp": "community-only",
+    "mcp_notes": "Only community servers found (e.g. telegram-mcp-kit, telegram-bot-mcp-server); none published by Telegram.",
+    "verdict": "ready",
+    "main_blocker": "none",
+    "evidence": [
+      {
+        "field": "auth",
+        "url": "https://core.telegram.org/bots/api",
+        "note": "Bot token from @BotFather in request URL; capability areas incl. messaging, chat management, payments, business."
+      },
+      {
+        "field": "access",
+        "url": "https://core.telegram.org/bots/faq",
+        "note": "Bots message users at no cost; limits ~1 msg/s per chat, 20/min in groups, ~30/s broadcast."
+      },
+      {
+        "field": "mcp",
+        "url": "https://pypi.org/project/telegram-mcp-kit/",
+        "note": "Search result for community MCP (not opened); no official server found in search."
+      }
+    ],
+    "confidence": "high",
+    "needs_human": "",
+    "steps": 3
+  },
+  {
+    "id": 28,
+    "app": "WhatsApp Business",
+    "category": "Communications and Messaging",
+    "one_liner": "Meta's WhatsApp Business Platform Cloud API for business messaging and templates.",
+    "auth_methods": [
+      "OAuth2",
+      "Bearer token"
+    ],
+    "primary_auth": "OAuth2",
+    "auth_notes": "Bearer access tokens (system user tokens with whatsapp_business_messaging/management, business_management); tech providers onboard clients via Embedded Signup (Facebook Login for Business).",
+    "access": "admin-approval",
+    "access_notes": "Create a Meta app with the WhatsApp use case for a test number and tokens; to act for other businesses you must complete Business Verification and App Review for advanced access as a Tech Provider.",
+    "api_type": [
+      "REST"
+    ],
+    "api_breadth": "broad",
+    "official_mcp": "official",
+    "mcp_notes": "Meta's WhatsApp Business Tools MCP (announced 15 Sep 2026; docs at developers.facebook.com/documentation/mcp) for setup/testing, not production sending at scale.",
+    "verdict": "ready-with-friction",
+    "main_blocker": "app review/approval",
+    "evidence": [
+      {
+        "field": "access",
+        "url": "https://developers.facebook.com/docs/whatsapp/cloud-api/get-started",
+        "note": "Meta app creation, test number, temporary token, system user token permissions."
+      },
+      {
+        "field": "access",
+        "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/get-started-for-tech-providers",
+        "note": "Tech providers need Business Verification and App Review for advanced access to whatsapp_business_messaging/management."
+      },
+      {
+        "field": "mcp",
+        "url": "https://developers.facebook.com/blog/post/2026/09/15/whatsapp-business-messaging-mcp-ai-agent/",
+        "note": "Meta-published WhatsApp Business Tools MCP, Facebook Login for Business auth, dev/testing focus."
+      }
+    ],
+    "confidence": "high",
+    "needs_human": "Per-message pricing not checked.",
+    "steps": 6
+  },
+  {
+    "id": 29,
+    "app": "Aircall",
+    "category": "Communications and Messaging",
+    "one_liner": "Cloud phone system for sales and support teams with CRM integrations.",
+    "auth_methods": [
+      "OAuth2",
+      "Basic"
+    ],
+    "primary_auth": "Basic",
+    "auth_notes": "Per-account API ID + API token used as HTTP Basic; OAuth client credentials only via the Tech Partner program.",
+    "access": "self-serve-trial",
+    "access_notes": "An Aircall admin generates an API ID/token in Dashboard > Integrations > API keys on a paid or free-test account (no free plan); OAuth for a multi-tenant integration requires applying to the Tech Partner program.",
+    "api_type": [
+      "REST"
+    ],
+    "api_breadth": "moderate",
+    "official_mcp": "none-found",
+    "mcp_notes": "Aircall MCP FAQ states it does not currently offer an MCP server; only third-party servers exist.",
+    "verdict": "ready-with-friction",
+    "main_blocker": "paid plan",
+    "evidence": [
+      {
+        "field": "auth",
+        "url": "https://developer.aircall.io/docs/oauth",
+        "note": "OAuth credentials obtained by applying to the Tech Partner program."
+      },
+      {
+        "field": "auth",
+        "url": "https://developer.aircall.io/docs/basic-authentication",
+        "note": "API ID and API token generated in the Dashboard, used like username/password."
+      },
+      {
+        "field": "access",
+        "url": "https://aircall.io/pricing/",
+        "note": "All plans include API access; no free plan, 'free access to test the platform' offered."
+      },
+      {
+        "field": "mcp",
+        "url": "https://developer.aircall.io/docs/mcp-faqs",
+        "note": "Aircall says it does not offer an MCP server yet."
+      }
+    ],
+    "confidence": "medium",
+    "needs_human": "Confirm length/terms of Aircall's free test access and Tech Partner program requirements if OAuth is wanted.",
+    "steps": 6
+  },
+  {
+    "id": 30,
+    "app": "Vonage",
+    "category": "Communications and Messaging",
+    "one_liner": "Communications APIs for SMS, voice, video, messaging and verification.",
+    "auth_methods": [
+      "Basic",
+      "API key",
+      "JWT/Service account"
+    ],
+    "primary_auth": "API key",
+    "auth_notes": "API key/secret via HTTP Basic for many APIs; RS256 JWT signed with an application private key for Voice, Messages and client SDKs.",
+    "access": "self-serve-trial",
+    "access_notes": "Sign up with a verified email for a free trial account (payment method optional) and copy API key/secret from Dashboard > API Settings; some features need verification and payment setup.",
+    "api_type": [
+      "REST"
+    ],
+    "api_breadth": "broad",
+    "official_mcp": "official",
+    "mcp_notes": "Vonage Documentation MCP Server and Server API Bindings (Tooling) MCP Server, documented at developer.vonage.com/en/mcp-server/overview.",
+    "verdict": "ready",
+    "main_blocker": "none",
+    "evidence": [
+      {
+        "field": "auth",
+        "url": "https://developer.vonage.com/en/getting-started/concepts/authentication",
+        "note": "Basic auth with API key/secret; JWT with application private key."
+      },
+      {
+        "field": "access",
+        "url": "https://developer.vonage.com/en/dashboard/getting-started",
+        "note": "Free trial account, payment method optional; API key/secret in API Settings."
+      },
+      {
+        "field": "mcp",
+        "url": "https://developer.vonage.com/en/mcp-server/conceptual-guides/introduction-to-vonage-mcp",
+        "note": "Vonage publishes Documentation and Tooling MCP servers."
+      }
+    ],
+    "confidence": "medium",
+    "needs_human": "Trial credit amount and trial restrictions (e.g. whitelisted numbers) not stated on the page opened.",
+    "steps": 5
+  }
+]

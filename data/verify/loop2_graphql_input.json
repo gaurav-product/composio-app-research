@@ -1,0 +1,656 @@
+[
+ {
+  "id": 1,
+  "app": "Salesforce",
+  "api_type": [
+   "REST",
+   "SOAP"
+  ]
+ },
+ {
+  "id": 2,
+  "app": "HubSpot",
+  "api_type": [
+   "REST"
+  ]
+ },
+ {
+  "id": 3,
+  "app": "Pipedrive",
+  "api_type": [
+   "REST"
+  ]
+ },
+ {
+  "id": 4,
+  "app": "Attio",
+  "api_type": [
+   "REST"
+  ]
+ },
+ {
+  "id": 6,
+  "app": "Podio",
+  "api_type": [
+   "REST"
+  ]
+ },
+ {
+  "id": 7,
+  "app": "Zoho CRM",
+  "api_type": [
+   "REST"
+  ]
+ },
+ {
+  "id": 8,
+  "app": "Close",
+  "api_type": [
+   "REST"
+  ]
+ },
+ {
+  "id": 9,
+  "app": "Copper",
+  "api_type": [
+   "REST"
+  ]
+ },
+ {
+  "id": 10,
+  "app": "DealCloud",
+  "api_type": [
+   "REST"
+  ]
+ },
+ {
+  "id": 11,
+  "app": "Zendesk",
+  "api_type": [
+   "REST"
+  ]
+ },
+ {
+  "id": 12,
+  "app": "Intercom",
+  "api_type": [
+   "REST"
+  ]
+ },
+ {
+  "id": 13,
+  "app": "Freshdesk",
+  "api_type": [
+   "REST"
+  ]
+ },
+ {
+  "id": 14,
+  "app": "Front",
+  "api_type": [
+   "REST"
+  ]
+ },
+ {
+  "id": 15,
+  "app": "Pylon",
+  "api_type": [
+   "REST"
+  ]
+ },
+ {
+  "id": 16,
+  "app": "LiveAgent",
+  "api_type": [
+   "REST"
+  ]
+ },
+ {
+  "id": 18,
+  "app": "Help Scout",
+  "api_type": [
+   "REST"
+  ]
+ },
+ {
+  "id": 19,
+  "app": "Gorgias",
+  "api_type": [
+   "REST"
+  ]
+ },
+ {
+  "id": 20,
+  "app": "Gladly",
+  "api_type": [
+   "REST"
+  ]
+ },
+ {
+  "id": 21,
+  "app": "Slack",
+  "api_type": [
+   "REST",
+   "WebSocket"
+  ]
+ },
+ {
+  "id": 22,
+  "app": "Twilio",
+  "api_type": [
+   "REST"
+  ]
+ },
+ {
+  "id": 23,
+  "app": "Zoho Cliq",
+  "api_type": [
+   "REST"
+  ]
+ },
+ {
+  "id": 24,
+  "app": "Lark (Larksuite)",
+  "api_type": [
+   "REST",
+   "WebSocket"
+  ]
+ },
+ {
+  "id": 25,
+  "app": "Pumble",
+  "api_type": [
+   "REST",
+   "SDK/CLI only"
+  ]
+ },
+ {
+  "id": 26,
+  "app": "Discord",
+  "api_type": [
+   "REST",
+   "WebSocket"
+  ]
+ },
+ {
+  "id": 27,
+  "app": "Telegram",
+  "api_type": [
+   "REST"
+  ]
+ },
+ {
+  "id": 28,
+  "app": "WhatsApp Business",
+  "api_type": [
+   "REST"
+  ]
+ },
+ {
+  "id": 29,
+  "app": "Aircall",
+  "api_type": [
+   "REST"
+  ]
+ },
+ {
+  "id": 30,
+  "app": "Vonage",
+  "api_type": [
+   "REST"
+  ]
+ },
+ {
+  "id": 31,
+  "app": "Google Ads",
+  "api_type": [
+   "REST",
+   "gRPC"
+  ]
+ },
+ {
+  "id": 32,
+  "app": "Meta Ads",
+  "api_type": [
+   "REST"
+  ]
+ },
+ {
+  "id": 33,
+  "app": "LinkedIn Ads",
+  "api_type": [
+   "REST"
+  ]
+ },
+ {
+  "id": 34,
+  "app": "GoHighLevel",
+  "api_type": [
+   "REST"
+  ]
+ },
+ {
+  "id": 35,
+  "app": "Mailchimp",
+  "api_type": [
+   "REST"
+  ]
+ },
+ {
+  "id": 36,
+  "app": "Klaviyo",
+  "api_type": [
+   "REST"
+  ]
+ },
+ {
+  "id": 37,
+  "app": "systeme.io",
+  "api_type": [
+   "REST"
+  ]
+ },
+ {
+  "id": 38,
+  "app": "Pinterest",
+  "api_type": [
+   "REST"
+  ]
+ },
+ {
+  "id": 39,
+  "app": "Threads (Meta)",
+  "api_type": [
+   "REST"
+  ]
+ },
+ {
+  "id": 40,
+  "app": "SendGrid",
+  "api_type": [
+   "REST"
+  ]
+ },
+ {
+  "id": 42,
+  "app": "WooCommerce",
+  "api_type": [
+   "REST"
+  ]
+ },
+ {
+  "id": 44,
+  "app": "Salesforce Commerce Cloud",
+  "api_type": [
+   "REST"
+  ]
+ },
+ {
+  "id": 46,
+  "app": "Squarespace",
+  "api_type": [
+   "REST"
+  ]
+ },
+ {
+  "id": 47,
+  "app": "Ecwid",
+  "api_type": [
+   "REST"
+  ]
+ },
+ {
+  "id": 48,
+  "app": "Gumroad",
+  "api_type": [
+   "REST"
+  ]
+ },
+ {
+  "id": 49,
+  "app": "Amazon Selling Partner",
+  "api_type": [
+   "REST"
+  ]
+ },
+ {
+  "id": 50,
+  "app": "fanbasis",
+  "api_type": [
+   "REST"
+  ]
+ },
+ {
+  "id": 51,
+  "app": "DataForSEO",
+  "api_type": [
+   "REST"
+  ]
+ },
+ {
+  "id": 52,
+  "app": "SE Ranking",
+  "api_type": [
+   "REST"
+  ]
+ },
+ {
+  "id": 53,
+  "app": "Ahrefs",
+  "api_type": [
+   "REST"
+  ]
+ },
+ {
+  "id": 54,
+  "app": "MrScraper",
+  "api_type": [
+   "REST"
+  ]
+ },
+ {
+  "id": 55,
+  "app": "Apify",
+  "api_type": [
+   "REST"
+  ]
+ },
+ {
+  "id": 56,
+  "app": "Firecrawl",
+  "api_type": [
+   "REST"
+  ]
+ },
+ {
+  "id": 57,
+  "app": "Bright Data",
+  "api_type": [
+   "REST"
+  ]
+ },
+ {
+  "id": 58,
+  "app": "Sherlock",
+  "api_type": [
+   "SDK/CLI only"
+  ]
+ },
+ {
+  "id": 59,
+  "app": "Waterfall.io",
+  "api_type": [
+   "REST"
+  ]
+ },
+ {
+  "id": 60,
+  "app": "Clay",
+  "api_type": [
+   "REST"
+  ]
+ },
+ {
+  "id": 62,
+  "app": "Vercel",
+  "api_type": [
+   "REST",
+   "SDK/CLI only"
+  ]
+ },
+ {
+  "id": 63,
+  "app": "Netlify",
+  "api_type": [
+   "REST"
+  ]
+ },
+ {
+  "id": 64,
+  "app": "Cloudflare",
+  "api_type": [
+   "REST"
+  ]
+ },
+ {
+  "id": 65,
+  "app": "Supabase",
+  "api_type": [
+   "REST"
+  ]
+ },
+ {
+  "id": 66,
+  "app": "Neo4j",
+  "api_type": [
+   "REST"
+  ]
+ },
+ {
+  "id": 67,
+  "app": "Snowflake",
+  "api_type": [
+   "REST",
+   "SDK/CLI only"
+  ]
+ },
+ {
+  "id": 68,
+  "app": "MongoDB Atlas",
+  "api_type": [
+   "REST"
+  ]
+ },
+ {
+  "id": 69,
+  "app": "Datadog",
+  "api_type": [
+   "REST"
+  ]
+ },
+ {
+  "id": 70,
+  "app": "Sentry",
+  "api_type": [
+   "REST"
+  ]
+ },
+ {
+  "id": 71,
+  "app": "Notion",
+  "api_type": [
+   "REST"
+  ]
+ },
+ {
+  "id": 72,
+  "app": "Airtable",
+  "api_type": [
+   "REST"
+  ]
+ },
+ {
+  "id": 74,
+  "app": "Jira",
+  "api_type": [
+   "REST"
+  ]
+ },
+ {
+  "id": 75,
+  "app": "Asana",
+  "api_type": [
+   "REST"
+  ]
+ },
+ {
+  "id": 77,
+  "app": "ClickUp",
+  "api_type": [
+   "REST"
+  ]
+ },
+ {
+  "id": 78,
+  "app": "Coda",
+  "api_type": [
+   "REST"
+  ]
+ },
+ {
+  "id": 79,
+  "app": "Smartsheet",
+  "api_type": [
+   "REST"
+  ]
+ },
+ {
+  "id": 80,
+  "app": "Harvest",
+  "api_type": [
+   "REST"
+  ]
+ },
+ {
+  "id": 81,
+  "app": "Stripe",
+  "api_type": [
+   "REST"
+  ]
+ },
+ {
+  "id": 82,
+  "app": "Plaid",
+  "api_type": [
+   "REST"
+  ]
+ },
+ {
+  "id": 83,
+  "app": "Binance",
+  "api_type": [
+   "REST",
+   "WebSocket"
+  ]
+ },
+ {
+  "id": 84,
+  "app": "Paygent Connect",
+  "api_type": [
+   "REST"
+  ]
+ },
+ {
+  "id": 85,
+  "app": "iPayX",
+  "api_type": [
+   "REST"
+  ]
+ },
+ {
+  "id": 86,
+  "app": "QuickBooks",
+  "api_type": [
+   "REST"
+  ]
+ },
+ {
+  "id": 87,
+  "app": "Xero",
+  "api_type": [
+   "REST"
+  ]
+ },
+ {
+  "id": 88,
+  "app": "Brex",
+  "api_type": [
+   "REST"
+  ]
+ },
+ {
+  "id": 89,
+  "app": "Ramp",
+  "api_type": [
+   "REST"
+  ]
+ },
+ {
+  "id": 90,
+  "app": "PitchBook",
+  "api_type": [
+   "REST"
+  ]
+ },
+ {
+  "id": 91,
+  "app": "NotebookLM",
+  "api_type": [
+   "REST"
+  ]
+ },
+ {
+  "id": 92,
+  "app": "Otter AI",
+  "api_type": [
+   "REST"
+  ]
+ },
+ {
+  "id": 93,
+  "app": "Fathom",
+  "api_type": [
+   "REST"
+  ]
+ },
+ {
+  "id": 94,
+  "app": "Consensus",
+  "api_type": [
+   "REST"
+  ]
+ },
+ {
+  "id": 95,
+  "app": "Reducto",
+  "api_type": [
+   "REST"
+  ]
+ },
+ {
+  "id": 96,
+  "app": "Devin",
+  "api_type": [
+   "REST"
+  ]
+ },
+ {
+  "id": 97,
+  "app": "higgsfield",
+  "api_type": [
+   "REST",
+   "SDK/CLI only"
+  ]
+ },
+ {
+  "id": 98,
+  "app": "Mermaid CLI",
+  "api_type": [
+   "SDK/CLI only"
+  ]
+ },
+ {
+  "id": 99,
+  "app": "YouTube Transcript",
+  "api_type": [
+   "REST"
+  ]
+ },
+ {
+  "id": 100,
+  "app": "Grain",
+  "api_type": [
+   "REST"
+  ]
+ }
+]

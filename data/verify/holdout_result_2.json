@@ -1,0 +1,77 @@
+[
+ {
+  "id": 35,
+  "app": "Mailchimp",
+  "checks": {
+   "primary_auth": {"claimed": "OAuth2", "correct": true, "should_be": "OAuth2", "url": "https://mailchimp.com/developer/marketing/guides/access-user-data-oauth-2/", "why": "Official guide: third-party apps register for client ID/secret and use OAuth2 authorization-code flow to act on behalf of other Mailchimp users; API keys are for your own account."},
+   "access": {"claimed": "self-serve-free", "correct": true, "should_be": "self-serve-free", "url": "https://mailchimp.com/pricing/marketing/compare-plans/", "why": "Any Mailchimp account (Free plan exists) can register an OAuth app / generate API keys; compare-plans page shows no API restriction by plan (only Transactional add-on is demo-only on Free/Essentials)."},
+   "api_type": {"claimed": ["REST"], "correct": true, "should_be": ["REST"], "url": "https://mailchimp.com/developer/", "why": "Marketing API and Transactional API are both REST/JSON; no GraphQL offered."},
+   "api_breadth": {"claimed": "broad", "correct": true, "should_be": "broad", "url": "https://mailchimp.com/developer/", "why": "Marketing API covers audiences, contacts, campaigns, content, segments, reports, ecommerce, webhooks with full CRUD."},
+   "official_mcp": {"claimed": "official", "correct": true, "should_be": "official", "url": "https://mcp.mailchimp.com/.well-known/oauth-protected-resource/mcp", "why": "Vendor-hosted endpoint https://mcp.mailchimp.com/mcp returns 401 with OAuth protected-resource metadata pointing to oauth.mailchimp.com and Mailchimp scopes (Intuit infrastructure headers). Not found in the developer docs index/llms.txt, so documentation is thin, but the server is clearly run by the vendor."},
+   "verdict": {"claimed": "ready", "correct": true, "should_be": "ready", "url": "https://mailchimp.com/developer/marketing/guides/access-user-data-oauth-2/", "why": "Free self-serve OAuth credentials and a broad REST API."},
+   "main_blocker": {"claimed": "none", "correct": true, "should_be": "none", "url": "https://mailchimp.com/developer/marketing/guides/access-user-data-oauth-2/", "why": "No approval or paid plan needed for the Marketing API."}
+  },
+  "evidence_urls_ok": true,
+  "notes": "MCP confirmed by probing the live vendor endpoint, not by a docs page; developer docs don't yet document it."
+ },
+ {
+  "id": 50,
+  "app": "fanbasis",
+  "checks": {
+   "primary_auth": {"claimed": "API key", "correct": null, "should_be": "unknown", "url": "https://commas.com/payments", "why": "No public API docs found (docs.fanbasis.com, apidocs.fanbasis.com, api.fanbasis.com all redirect to fanbasis.com, which redirects to commas.com). Auth method could not be confirmed."},
+   "access": {"claimed": "partner-gated", "correct": null, "should_be": "unknown (possibly partner-gated/enterprise)", "url": "https://commas.com/enterprises", "why": "FanBasis rebranded to Commas on 14 Jul 2026. APIs are marketed under 'Enterprise & APIs' with a dedicated implementation engineer and an 'Open account' CTA; the payments page mentions a full sandbox. No page states how developers obtain keys, so partner-gated vs self-serve cannot be confirmed."},
+   "api_type": {"claimed": ["REST"], "correct": true, "should_be": ["REST"], "url": "https://commas.com/payments", "why": "Payments page: 'REST API, SDKs for Node, Python, PHP and Ruby, a full sandbox'."},
+   "api_breadth": {"claimed": "unknown", "correct": null, "should_be": "unknown", "url": "https://commas.com/payments", "why": "'unknown' is not a valid enum value; no endpoint reference is publicly reachable, so breadth cannot be judged. Marketing mentions checkouts, payouts, refunds."},
+   "official_mcp": {"claimed": "none-found", "correct": false, "should_be": "official", "url": "https://commas.com/", "why": "Vendor homepage lists 'MCP beta: Run Commas from your AI assistant. Create checkout links, issue refunds and pull your numbers in plain English.' The vendor itself offers an MCP (beta)."},
+   "verdict": {"claimed": "needs-outreach", "correct": null, "should_be": "needs-outreach (unconfirmed)", "url": "https://commas.com/enterprises", "why": "Plausible given enterprise-oriented API positioning and no public docs, but no source confirms that API access requires a sales conversation."},
+   "main_blocker": {"claimed": "partnership", "correct": null, "should_be": "unknown", "url": "https://commas.com/enterprises", "why": "Cannot confirm; the real immediate blocker is that no public API documentation is reachable."}
+  },
+  "evidence_urls_ok": false,
+  "notes": "FanBasis is now Commas (commas.com/fanbasis-is-now-commas, 14 Jul 2026). Research should be redone under the Commas name; fanbasis docs URLs no longer resolve. WebSearch quota exhausted, so a docs subdomain under commas.com may exist but was not found by direct probing (docs/developers/apidocs.commas.com do not resolve)."
+ },
+ {
+  "id": 58,
+  "app": "Sherlock",
+  "checks": {
+   "primary_auth": {"claimed": "None", "correct": true, "should_be": "None", "url": "https://github.com/sherlock-project/sherlock", "why": "Open-source CLI that queries public profile URLs; no authentication."},
+   "access": {"claimed": "no-public-api", "correct": true, "should_be": "no-public-api", "url": "https://github.com/sherlock-project/sherlock", "why": "Local CLI tool (pipx/Docker/dnf); no hosted or documented web API."},
+   "api_type": {"claimed": ["SDK/CLI only"], "correct": true, "should_be": ["SDK/CLI only"], "url": "https://github.com/sherlock-project/sherlock", "why": "README documents only the command-line interface."},
+   "api_breadth": {"claimed": "narrow", "correct": true, "should_be": "narrow", "url": "https://github.com/sherlock-project/sherlock", "why": "Single capability (username lookup across ~400 sites) with output options; narrow is reasonable for a CLI-only tool."},
+   "official_mcp": {"claimed": "community-only", "correct": null, "should_be": "unknown (no official MCP)", "url": "https://github.com/sherlock-project/sherlock", "why": "The official repo does not mention MCP, so 'official' is ruled out; existence of a community MCP could not be checked (search quota exhausted)."},
+   "verdict": {"claimed": "not-buildable", "correct": true, "should_be": "not-buildable", "url": "https://github.com/sherlock-project/sherlock", "why": "No usable public API; an integration would have to bundle and run the CLI locally."},
+   "main_blocker": {"claimed": "no public API", "correct": true, "should_be": "no public API", "url": "https://github.com/sherlock-project/sherlock", "why": "Consistent with CLI-only tool."}
+  },
+  "evidence_urls_ok": true,
+  "notes": "Could arguably be wrapped as a local tool, but under the definitions there is no public API."
+ },
+ {
+  "id": 60,
+  "app": "Clay",
+  "checks": {
+   "primary_auth": {"claimed": "OAuth2", "correct": false, "should_be": "API key", "url": "https://university.clay.com/docs/clay-api-cli", "why": "Clay's Public API uses workspace API keys (created in 'API and CLI' > API keys or via `clay api-keys create`); the docs don't mention OAuth for the API. OAuth2 (auth code + PKCE, DCR) exists only for the hosted MCP server (connect-to-clay-mcp). An agent toolkit on the API would use per-customer API keys; if built on MCP, OAuth2 applies, so this is arguable."},
+   "access": {"claimed": "self-serve-free", "correct": true, "should_be": "self-serve-free", "url": "https://university.clay.com/docs/clay-api-cli", "why": "Docs: developer platform available on all plans incl. Free, trial and Legacy; Free limited to 100 search results per 30 days."},
+   "api_type": {"claimed": ["REST"], "correct": null, "should_be": "unknown (likely REST)", "url": "https://university.clay.com/docs/clay-api-cli", "why": "Docs describe a Public API and CLI but don't state REST vs GraphQL; no endpoint reference found."},
+   "api_breadth": {"claimed": "moderate", "correct": true, "should_be": "moderate", "url": "https://university.clay.com/docs/clay-api-cli", "why": "Search, functions/enrichment, workflows (beta), audiences, sequencer edit/analytics; tables are read-only and campaign launch/pause stays in the app - core objects with gaps."},
+   "official_mcp": {"claimed": "official", "correct": true, "should_be": "official", "url": "https://university.clay.com/docs/connect-to-clay-mcp", "why": "Clay hosts the MCP server at https://api.clay.com/v3/mcp with OAuth 2.0 + PKCE."},
+   "verdict": {"claimed": "ready", "correct": true, "should_be": "ready", "url": "https://university.clay.com/docs/clay-api-cli", "why": "Free self-serve keys and a moderate API; note free-tier quotas (100 search results/30 days) and workspace admin must allow MCP clients, which could justify ready-with-friction."},
+   "main_blocker": {"claimed": "none", "correct": true, "should_be": "none", "url": "https://university.clay.com/docs/clay-api-cli", "why": "No approval or paid plan required; quotas scale with plan."}
+  },
+  "evidence_urls_ok": true,
+  "notes": "Webhooks and HTTP API integrations are Growth+ only (clay.com/pricing), but those are inbound/outbound table features, not the developer API."
+ },
+ {
+  "id": 63,
+  "app": "Netlify",
+  "checks": {
+   "primary_auth": {"claimed": "OAuth2", "correct": true, "should_be": "OAuth2", "url": "https://docs.netlify.com/api/get-started/", "why": "Docs: OAuth2 applications (client key/secret, app.netlify.com/authorize) for public integrations where other users authorize your app; PATs for personal scripts."},
+   "access": {"claimed": "self-serve-free", "correct": true, "should_be": "self-serve-free", "url": "https://docs.netlify.com/api/get-started/", "why": "Any Netlify user (free plan available) can create PATs or register OAuth apps in user settings."},
+   "api_type": {"claimed": ["REST"], "correct": true, "should_be": ["REST"], "url": "https://open-api.netlify.com", "why": "REST API at api.netlify.com/api/v1 with OpenAPI spec."},
+   "api_breadth": {"claimed": "broad", "correct": true, "should_be": "broad", "url": "https://docs.netlify.com/api/get-started/", "why": "Sites, deploys (incl. rollback), env vars, files, forms/submissions, hooks, snippets, etc."},
+   "official_mcp": {"claimed": "official", "correct": true, "should_be": "official", "url": "https://docs.netlify.com/welcome/build-with-ai/netlify-mcp-server/", "why": "Netlify publishes github.com/netlify/netlify-mcp and hosts https://mcp.netlify.com/mcp."},
+   "verdict": {"claimed": "ready", "correct": true, "should_be": "ready", "url": "https://docs.netlify.com/api/get-started/", "why": "Free self-serve OAuth credentials and broad REST API."},
+   "main_blocker": {"claimed": "none", "correct": true, "should_be": "none", "url": "https://docs.netlify.com/api/get-started/", "why": "Rate limits (500 req/min, deploys 3/min and 100/day) exist but are not a real blocker."}
+  },
+  "evidence_urls_ok": true,
+  "notes": ""
+ }
+]

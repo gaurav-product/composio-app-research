@@ -1,0 +1,92 @@
+[
+  {
+    "id": 21,
+    "app": "Slack",
+    "checks": {
+      "primary_auth": {"claimed": "OAuth2", "correct": true, "should_be": "OAuth2", "url": "https://docs.slack.dev/ai/slack-mcp-server/", "why": "Slack apps (and the Slack MCP server) are backed by registered Slack apps installed via OAuth; bot/user tokens come from the OAuth v2 flow."},
+      "access": {"claimed": "self-serve-free", "correct": true, "should_be": "self-serve-free", "url": "https://docs.slack.dev/changelog/2025/05/29/rate-limit-changes-for-non-marketplace-apps", "why": "Any developer can create an app in a free workspace; internal apps keep full limits. Marketplace approval only matters for commercial distribution limits."},
+      "api_type": {"claimed": ["REST", "WebSocket"], "correct": true, "should_be": ["REST", "WebSocket"], "url": "https://docs.slack.dev/apis/web-api/rate-limits", "why": "HTTP Web API (RPC-style, conventionally REST) plus Socket Mode WebSocket for events. No official GraphQL."},
+      "api_breadth": {"claimed": "broad", "correct": true, "should_be": "broad", "url": "https://docs.slack.dev/apis/web-api/rate-limits", "why": "Web API covers conversations, messages, users, files, reactions, canvases, lists, etc., read and write."},
+      "official_mcp": {"claimed": "official", "correct": true, "should_be": "official", "url": "https://docs.slack.dev/ai/slack-mcp-server/", "why": "Slack documents and hosts the MCP server at https://mcp.slack.com/mcp. Note: only Marketplace or internal apps may use it; unlisted apps are prohibited."},
+      "verdict": {"claimed": "ready-with-friction", "correct": true, "should_be": "ready-with-friction", "url": "https://docs.slack.dev/changelog/2025/05/29/rate-limit-changes-for-non-marketplace-apps", "why": "Buildable today, but new unlisted commercially distributed apps get conversations.history/replies cut to 1 req/min and 15 objects; Marketplace approval lifts it and is also required to use the MCP server."},
+      "main_blocker": {"claimed": "rate limits/quotas", "correct": true, "should_be": "rate limits/quotas", "url": "https://docs.slack.dev/changelog/2025/05/29/rate-limit-changes-for-non-marketplace-apps", "why": "Strict quota on history/replies for non-Marketplace apps is the binding constraint; 'app review/approval' (Marketplace) is the remedy and an arguable alternative label."}
+    },
+    "evidence_urls_ok": true,
+    "notes": "Slack MCP server restricted to Marketplace-published or internal apps; worth recording in mcp_notes."
+  },
+  {
+    "id": 24,
+    "app": "Lark (Larksuite)",
+    "checks": {
+      "primary_auth": {"claimed": "OAuth2", "correct": true, "should_be": "OAuth2", "url": "https://cdn.jsdelivr.net/npm/@larksuiteoapi/lark-mcp@0.5.1/README.md", "why": "App ID/secret yields tenant_access_token; user_access_token via browser OAuth. For a third-party multi-tenant agent, OAuth user tokens are the fit."},
+      "access": {"claimed": "admin-approval", "correct": false, "should_be": "self-serve-free", "url": "https://open.larksuite.com/document/server-docs/getting-started/overview-of-app-scopes.md", "why": "Arguable. Anyone can create an app in the Developer Console and get App ID/secret; custom-app permission review is by the developer's own tenant admin, and store apps can be tested in a test enterprise without review. Vendor (Lark Open Platform) review applies only when listing a store app for other tenants, which is production friction, not a credential gate."},
+      "api_type": {"claimed": ["REST", "WebSocket"], "correct": true, "should_be": ["REST", "WebSocket"], "url": "https://open.larksuite.com/document/server-docs/getting-started/overview-of-app-scopes.md", "why": "Server REST APIs plus long-connection (WebSocket) event subscription supported in official SDKs."},
+      "api_breadth": {"claimed": "broad", "correct": true, "should_be": "broad", "url": "https://open.larksuite.com/document/server-docs/getting-started/overview-of-app-scopes.md", "why": "Open Platform covers messaging, docs, base, calendar, contacts, approval, etc."},
+      "official_mcp": {"claimed": "official", "correct": true, "should_be": "official", "url": "https://cdn.jsdelivr.net/npm/@larksuiteoapi/lark-mcp@0.5.1/README.md", "why": "@larksuiteoapi/lark-mcp describes itself as the Feishu/Lark official OpenAPI MCP, published under the vendor's npm scope."},
+      "verdict": {"claimed": "ready-with-friction", "correct": true, "should_be": "ready-with-friction", "url": "https://open.larksuite.com/document/server-docs/getting-started/overview-of-app-scopes.md", "why": "Buildable today; production distribution requires Lark listing review plus per-tenant admin approval, and advanced permissions are usually rejected."},
+      "main_blocker": {"claimed": "app review/approval", "correct": true, "should_be": "app review/approval", "url": "https://open.larksuite.com/document/server-docs/getting-started/overview-of-app-scopes.md", "why": "Store-app listing review by Lark Open Platform and tenant admin review on install."}
+    },
+    "evidence_urls_ok": true,
+    "notes": "Access miscategorised: review is a production/distribution step, not a gate on obtaining working credentials."
+  },
+  {
+    "id": 26,
+    "app": "Discord",
+    "checks": {
+      "primary_auth": {"claimed": "OAuth2", "correct": false, "should_be": "Bearer token", "url": "https://docs.discord.com/developers/reference", "why": "Agent actions (send messages, manage channels) run as a bot using a static bot token (Authorization: Bot TOKEN). OAuth2 Bearer tokens are mainly for user identity scopes and to install the bot into guilds; they cannot post messages as the user."},
+      "access": {"claimed": "self-serve-free", "correct": true, "should_be": "self-serve-free", "url": "https://docs.discord.com/developers/gateway/getting-started-with-privileged-intent-review", "why": "Free Developer Portal app + bot token; privileged intents toggle freely below 10,000 unique users."},
+      "api_type": {"claimed": ["REST", "WebSocket"], "correct": true, "should_be": ["REST", "WebSocket"], "url": "https://docs.discord.com/developers/reference", "why": "HTTP REST API plus Gateway WebSocket."},
+      "api_breadth": {"claimed": "broad", "correct": true, "should_be": "broad", "url": "https://docs.discord.com/developers/reference", "why": "Guilds, channels, messages, members, roles, webhooks, interactions all readable/writable for bots."},
+      "official_mcp": {"claimed": "community-only", "correct": true, "should_be": "community-only", "url": "https://docs.discord.com/mcp", "why": "Discord's own MCP at docs.discord.com/mcp is a documentation-search server only (no API actions); action MCP servers are community-built."},
+      "verdict": {"claimed": "ready-with-friction", "correct": true, "should_be": "ready-with-friction", "url": "https://docs.discord.com/developers/gateway/getting-started-with-privileged-intent-review", "why": "Buildable today; privileged intent (e.g. message content) review is required once an app exceeds 10,000 unique users, a real production hurdle for a shared bot. Arguably 'ready' for small/per-user bots."},
+      "main_blocker": {"claimed": "app review/approval", "correct": true, "should_be": "app review/approval", "url": "https://docs.discord.com/developers/gateway/getting-started-with-privileged-intent-review", "why": "Privileged intent review at scale (threshold now 10,000 unique users, replacing the old 100-server rule)."}
+    },
+    "evidence_urls_ok": true,
+    "notes": "Threshold for privileged intent review is now user-based (10,000 unique users), not 100 servers; update any notes citing 100 servers."
+  },
+  {
+    "id": 31,
+    "app": "Google Ads",
+    "checks": {
+      "primary_auth": {"claimed": "OAuth2", "correct": true, "should_be": "OAuth2", "url": "https://developers.google.com/google-ads/api/docs/api-policy/access-levels", "why": "OAuth2 user credentials plus project-level access level (developer tokens now sunset in favour of Cloud project access levels)."},
+      "access": {"claimed": "admin-approval", "correct": true, "should_be": "admin-approval", "url": "https://developers.google.com/google-ads/api/docs/api-policy/access-levels", "why": "Test access (test accounts only) is automatic; production needs Explorer/Basic (application, brand verification) or Standard (manual audit ~10 business days)."},
+      "api_type": {"claimed": ["REST", "gRPC"], "correct": true, "should_be": ["REST", "gRPC"], "url": "https://developers.google.com/google-ads/api/docs/developer-toolkit/mcp-server", "why": "Google Ads API is offered over gRPC and REST."},
+      "api_breadth": {"claimed": "broad", "correct": true, "should_be": "broad", "url": "https://developers.google.com/google-ads/api/docs/api-policy/access-levels", "why": "Full campaign/ad group/ad/budget/bid/reporting read and mutate."},
+      "official_mcp": {"claimed": "official", "correct": true, "should_be": "official", "url": "https://developers.google.com/google-ads/api/docs/developer-toolkit/mcp-server", "why": "Google documents googleads/google-ads-mcp; read plus partial mutate (assets, labels, video upload), no campaign/ad/budget changes."},
+      "verdict": {"claimed": "ready-with-friction", "correct": true, "should_be": "ready-with-friction", "url": "https://developers.google.com/google-ads/api/docs/api-policy/access-levels", "why": "Buildable against test accounts now; production requires access-level approval."},
+      "main_blocker": {"claimed": "app review/approval", "correct": true, "should_be": "app review/approval", "url": "https://developers.google.com/google-ads/api/docs/api-policy/access-levels", "why": "Explorer/Basic/Standard access applications."}
+    },
+    "evidence_urls_ok": true,
+    "notes": "Docs now say developer tokens are sunset and access levels are per Google Cloud project; Explorer level (2,880 prod ops/day) is a lighter, often automated tier."
+  },
+  {
+    "id": 37,
+    "app": "systeme.io",
+    "checks": {
+      "primary_auth": {"claimed": "API key", "correct": null, "should_be": "", "url": "https://developer.systeme.io/", "why": "Developer docs are robots-blocked to the fetch tool; pricing footer links a 'Public API' article about creating an API key, consistent with API key auth, but the auth scheme itself was not read on a primary page."},
+      "access": {"claimed": "self-serve-free", "correct": null, "should_be": "", "url": "https://systeme.io/pricing", "why": "Pricing page has an 'API requests per minute' row whose per-plan values did not render, so free-plan API access could not be confirmed. The official MCP is stated to be included on all plans including Free."},
+      "api_type": {"claimed": ["REST"], "correct": null, "should_be": "", "url": "https://developer.systeme.io/", "why": "Developer reference blocked (robots_disallowed); could not confirm."},
+      "api_breadth": {"claimed": "broad", "correct": false, "should_be": "moderate", "url": "https://systeme.io/mcp", "why": "Arguable and not fully confirmable (reference blocked). The public API is known to centre on contacts, tags, fields, course enrollments, communities and webhooks, with no write access to funnels/pages, emails or automations; that is 'core objects but gaps' = moderate. Human should confirm against developer.systeme.io."},
+      "official_mcp": {"claimed": "official", "correct": true, "should_be": "official", "url": "https://systeme.io/mcp", "why": "systeme.io hosts a built-in MCP server (MCP key from account settings) covering funnels, contacts, courses, products, newsletters, automations; included on all plans incl. Free."},
+      "verdict": {"claimed": "ready", "correct": null, "should_be": "", "url": "https://systeme.io/mcp", "why": "Depends on free-plan API access and breadth, neither confirmable from a primary page here. Free-plan MCP suggests a no-cost path, so 'ready' is plausible."},
+      "main_blocker": {"claimed": "none", "correct": null, "should_be": "", "url": "https://systeme.io/pricing", "why": "Per-plan API rate limits not visible on pricing page; cannot confirm absence of a plan or quota blocker."}
+    },
+    "evidence_urls_ok": false,
+    "notes": "developer.systeme.io blocks automated fetching; help-center articles render as 'Loading'. Needs human check of API plan availability and endpoint coverage. Web search budget was exhausted mid-run, limiting alternative sources."
+  },
+  {
+    "id": 40,
+    "app": "SendGrid",
+    "checks": {
+      "primary_auth": {"claimed": "API key", "correct": true, "should_be": "API key", "url": "https://www.twilio.com/en-us/products/email-api/pricing", "why": "SendGrid v3 API uses API keys sent as Bearer tokens; standard and documented (not re-fetched separately due to search budget)."},
+      "access": {"claimed": "self-serve-trial", "correct": true, "should_be": "self-serve-trial", "url": "https://www.twilio.com/en-us/products/email-api/pricing", "why": "Free Trial: $0 for 60 days, 100 emails/day, no credit card; paid plans from $19.95/mo. No permanent free tier stated."},
+      "api_type": {"claimed": ["REST"], "correct": true, "should_be": ["REST"], "url": "https://www.twilio.com/en-us/sendgrid", "why": "v3 Web API is REST (SMTP relay also exists but is not an API type in the enum)."},
+      "api_breadth": {"claimed": "broad", "correct": true, "should_be": "broad", "url": "https://www.twilio.com/en-us/sendgrid", "why": "Mail send, templates, marketing contacts/lists/segments, single sends, stats, suppressions, senders, API keys, subusers."},
+      "official_mcp": {"claimed": "community-only", "correct": true, "should_be": "community-only", "url": "https://github.com/twilio-labs/mcp", "why": "Twilio Labs/Alpha MCP exposes Twilio's public API and does not mention SendGrid; no SendGrid-published MCP found. Could not run a fresh search for community servers (budget exhausted), so community existence rests on prior knowledge."},
+      "verdict": {"claimed": "ready", "correct": true, "should_be": "ready", "url": "https://www.twilio.com/en-us/products/email-api/pricing", "why": "Definition allows trial credentials + broad API = ready."},
+      "main_blocker": {"claimed": "none", "correct": true, "should_be": "none", "url": "https://www.twilio.com/en-us/products/email-api/pricing", "why": "Trial is self-serve; ongoing use beyond 60 days needs a paid plan, which a stricter reading could flag as 'paid plan'."}
+    },
+    "evidence_urls_ok": true,
+    "notes": "Post-trial behaviour (whether sending stops) not stated on pricing page; long-term use effectively needs a paid plan."
+  }
+]

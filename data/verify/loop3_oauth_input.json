@@ -1,0 +1,650 @@
+[
+ {
+  "id": 1,
+  "app": "Salesforce",
+  "primary_auth": "OAuth2",
+  "auth_methods": [
+   "OAuth2",
+   "JWT/Service account"
+  ],
+  "auth_notes": "OAuth via an External Client App created in the org; hosted MCP uses OAuth with PKCE and mcp_api + refresh_token scopes.",
+  "mcp_notes": "Salesforce Hosted MCP Servers, GA 29 Apr 2026, enabled in Setup > API Catalog > MCP Servers; announced for Enterprise Edition and above (Developer Edition availability not confirmed)."
+ },
+ {
+  "id": 2,
+  "app": "HubSpot",
+  "primary_auth": "OAuth2",
+  "auth_methods": [
+   "OAuth2",
+   "Bearer token",
+   "API key"
+  ],
+  "auth_notes": "Public apps use OAuth (set up in a developer account); private apps use a static access token; developer API key only for webhooks/timeline events.",
+  "mcp_notes": "Remote HubSpot MCP server at https://mcp.hubspot.com (OAuth), GA 13 Apr 2026 for all HubSpot accounts."
+ },
+ {
+  "id": 3,
+  "app": "Pipedrive",
+  "primary_auth": "OAuth2",
+  "auth_methods": [
+   "OAuth2",
+   "API key"
+  ],
+  "auth_notes": "OAuth 2.0 for public/private Marketplace apps with scopes; per-user API token for simple integrations.",
+  "mcp_notes": "Pipedrive native MCP server (OAuth), available on all plans with plan token limits; https://www.pipedrive.com/en/features/mcp-server"
+ },
+ {
+  "id": 4,
+  "app": "Attio",
+  "primary_auth": "OAuth2",
+  "auth_methods": [
+   "OAuth2",
+   "API key",
+   "Bearer token"
+  ],
+  "auth_notes": "OAuth 2.0 for multi-workspace apps (workspace or user-level tokens, PKCE for user level); single-workspace API keys; scopes per endpoint.",
+  "mcp_notes": "https://mcp.attio.com/mcp (OAuth); pricing FAQ says every plan includes the Attio MCP server."
+ },
+ {
+  "id": 6,
+  "app": "Podio",
+  "primary_auth": "OAuth2",
+  "auth_methods": [
+   "OAuth2"
+  ],
+  "auth_notes": "OAuth2 server-side, client-side, username/password and app-authentication flows; client ID/secret from 'Get an API key'.",
+  "mcp_notes": "No Podio MCP server found on vendor pages."
+ },
+ {
+  "id": 7,
+  "app": "Zoho CRM",
+  "primary_auth": "OAuth2",
+  "auth_methods": [
+   "OAuth2"
+  ],
+  "auth_notes": "OAuth 2.0 with scoped one-hour access tokens and long-lived refresh tokens; client ID/secret from a registered client.",
+  "mcp_notes": "Zoho CRM pre-built MCP servers (Data Insights, Data Operations, Module Customization, Workflow & Process Automation), OAuth; https://www.zoho.com/crm/developer/docs/mcp/overview.html"
+ },
+ {
+  "id": 8,
+  "app": "Close",
+  "primary_auth": "OAuth2",
+  "auth_methods": [
+   "API key",
+   "Basic",
+   "OAuth2"
+  ],
+  "auth_notes": "API keys via HTTP Basic (key as username) scoped to user+org; OAuth available for apps (registration details not reviewed).",
+  "mcp_notes": "https://mcp.close.com/mcp, OAuth 2.0 with Dynamic Client Registration or API key + Close-Scope header."
+ },
+ {
+  "id": 9,
+  "app": "Copper",
+  "primary_auth": "OAuth2",
+  "auth_methods": [
+   "API key",
+   "OAuth2"
+  ],
+  "auth_notes": "User API key sent in header with the user's email; OAuth2 preferred for partner integrations but client ID/secret issued by emailing partners@copper.com.",
+  "mcp_notes": "Only third-party MCP servers found (Composio, Zapier, Apideck, etc.)."
+ },
+ {
+  "id": 11,
+  "app": "Zendesk",
+  "primary_auth": "OAuth2",
+  "auth_methods": [
+   "OAuth2",
+   "API key",
+   "Basic"
+  ],
+  "auth_notes": "OAuth bearer tokens are per Zendesk instance; distributing to many customers needs a global OAuth client; API tokens (email/token basic auth) are deprecated.",
+  "mcp_notes": "Zendesk support docs say Zendesk can act as an MCP server via 'Zendesk Bridge' for external AI agents (details not opened); Zendesk also ships an MCP client (Suite Growth+ / Support Team+). Many community servers exist (e.g. reminia/zendesk-mcp-server)."
+ },
+ {
+  "id": 12,
+  "app": "Intercom",
+  "primary_auth": "OAuth2",
+  "auth_methods": [
+   "OAuth2",
+   "Bearer token"
+  ],
+  "auth_notes": "Private apps get a workspace access token; public apps accessing other workspaces must use OAuth.",
+  "mcp_notes": "Intercom-hosted remote MCP at https://mcp.intercom.com/mcp (EU: https://mcp.eu.intercom.com/mcp), OAuth or bearer token; mostly read tools plus notes/articles writes."
+ },
+ {
+  "id": 14,
+  "app": "Front",
+  "primary_auth": "OAuth2",
+  "auth_methods": [
+   "OAuth2",
+   "Bearer token"
+  ],
+  "auth_notes": "Core API takes bearer tokens from settings-generated API tokens or OAuth; public App Store integrations must use OAuth.",
+  "mcp_notes": "Front-hosted MCP at https://mcp.frontapp.com/mcp, OAuth 2.1 (no dynamic client registration; needs client id/secret), scopes read/write/send."
+ },
+ {
+  "id": 18,
+  "app": "Help Scout",
+  "primary_auth": "OAuth2",
+  "auth_methods": [
+   "OAuth2"
+  ],
+  "auth_notes": "OAuth 2.0 authorization code for multi-user integrations, client credentials for internal ones; app created under Your Profile > My apps.",
+  "mcp_notes": "Help Scout's MCP server, generally available to all customers, per-user credentials, read-only for now (setup: docs.helpscout.com article 1779)."
+ },
+ {
+  "id": 19,
+  "app": "Gorgias",
+  "primary_auth": "OAuth2",
+  "auth_methods": [
+   "API key",
+   "Basic",
+   "OAuth2"
+  ],
+  "auth_notes": "Private apps use email + API key basic auth (Settings > REST API); public apps must use OAuth2 with client credentials from the partner account.",
+  "mcp_notes": "First-party Gorgias MCP in open beta, all plans, no extra cost; some writes gated during beta; URL/auth not given in announcement."
+ },
+ {
+  "id": 21,
+  "app": "Slack",
+  "primary_auth": "OAuth2",
+  "auth_methods": [
+   "OAuth2",
+   "Bearer token"
+  ],
+  "auth_notes": "OAuth 2.0 issues bot, user and app tokens governed by scopes; tokens can be rotated and expire.",
+  "mcp_notes": "Slack-hosted MCP server at https://mcp.slack.com/mcp (Streamable HTTP, confidential OAuth); only Marketplace-published or internal apps may use it, unlisted apps prohibited."
+ },
+ {
+  "id": 23,
+  "app": "Zoho Cliq",
+  "primary_auth": "OAuth2",
+  "auth_methods": [
+   "OAuth2"
+  ],
+  "auth_notes": "Register client in Zoho API Console; scopes like ZohoCliq.Channels.READ; 1-hour access tokens with refresh tokens; data-center-specific domains.",
+  "mcp_notes": "Zoho Cliq MCP Server (zoho.com/cliq/mcp-server.html, via Zoho MCP) described by Zoho as its official MCP server."
+ },
+ {
+  "id": 24,
+  "app": "Lark (Larksuite)",
+  "primary_auth": "OAuth2",
+  "auth_methods": [
+   "OAuth2",
+   "Bearer token"
+  ],
+  "auth_notes": "App ID/Secret yield tenant_access_token (app identity) or user_access_token (user OAuth); scopes requested per app in Developer Console.",
+  "mcp_notes": "@larksuiteoapi/lark-mcp (github larksuite/lark-openapi-mcp), documented on open.larksuite.com; uses App ID/Secret plus user_access_token."
+ },
+ {
+  "id": 25,
+  "app": "Pumble",
+  "primary_auth": "OAuth2",
+  "auth_methods": [
+   "OAuth2",
+   "API key"
+  ],
+  "auth_notes": "Apps use OAuth2 returning user and bot tokens with comma-separated user/bot scopes (no refresh needed); simpler per-user API keys via the API addon.",
+  "mcp_notes": "Pumble MCP server at https://mcp.pumble.com/mcp documented in Pumble Help Center; needs user/bot token plus app key headers."
+ },
+ {
+  "id": 28,
+  "app": "WhatsApp Business",
+  "primary_auth": "OAuth2",
+  "auth_methods": [
+   "OAuth2",
+   "Bearer token"
+  ],
+  "auth_notes": "Bearer access tokens (system user tokens with whatsapp_business_messaging/management, business_management); tech providers onboard clients via Embedded Signup (Facebook Login for Business).",
+  "mcp_notes": "Meta's WhatsApp Business Tools MCP (announced 15 Sep 2026; docs at developers.facebook.com/documentation/mcp) for setup/testing, not production sending at scale."
+ },
+ {
+  "id": 31,
+  "app": "Google Ads",
+  "primary_auth": "OAuth2",
+  "auth_methods": [
+   "OAuth2",
+   "JWT/Service account"
+  ],
+  "auth_notes": "OAuth 2.0 user credentials or service account; API access level is now managed per Google Cloud project (developer tokens sunset 9 Sep 2026 per docs).",
+  "mcp_notes": "googleads/google-ads-mcp (https://github.com/googleads/google-ads-mcp), documented at developers.google.com/google-ads/api/docs/developer-toolkit/mcp-server; reads plus limited writes (assets, labels); support status not explicitly stated."
+ },
+ {
+  "id": 32,
+  "app": "Meta Ads",
+  "primary_auth": "OAuth2",
+  "auth_methods": [
+   "OAuth2"
+  ],
+  "auth_notes": "Facebook Login OAuth dialog with scopes such as ads_management and ads_read; system users available for business integrations.",
+  "mcp_notes": "Meta-hosted Ads MCP server at https://mcp.facebook.com/ads (reporting, create/edit campaigns, catalogs, signals, A/B tests)."
+ },
+ {
+  "id": 33,
+  "app": "LinkedIn Ads",
+  "primary_auth": "OAuth2",
+  "auth_methods": [
+   "OAuth2"
+  ],
+  "auth_notes": "3-legged OAuth 2.0 authorization code flow; 60-day access tokens, programmatic refresh tokens only for a limited set of partners.",
+  "mcp_notes": "Only third-party servers found (e.g. linkedin-ads-mcp on PyPI, AdPlug, twominutereports); no LinkedIn-published MCP found."
+ },
+ {
+  "id": 34,
+  "app": "GoHighLevel",
+  "primary_auth": "OAuth2",
+  "auth_methods": [
+   "OAuth2",
+   "Bearer token"
+  ],
+  "auth_notes": "Marketplace app OAuth 2.0 with Agency or Location (sub-account) tokens; private integration tokens for single accounts.",
+  "mcp_notes": "HighLevel-hosted MCP, e.g. https://services.leadconnectorhq.com/mcp/anthropic/v2 (login-based auth, 4 meta-tools over 717 actions in 38 areas)."
+ },
+ {
+  "id": 35,
+  "app": "Mailchimp",
+  "primary_auth": "OAuth2",
+  "auth_methods": [
+   "API key",
+   "OAuth2"
+  ],
+  "auth_notes": "API key via HTTP basic auth (any username, key as password) or OAuth 2 authorization code flow via a Registered App.",
+  "mcp_notes": "Mailchimp-hosted docs-search MCP at https://mailchimp.com/developer/_mcp/server; searches documentation only, no account access."
+ },
+ {
+  "id": 36,
+  "app": "Klaviyo",
+  "primary_auth": "OAuth2",
+  "auth_methods": [
+   "API key",
+   "OAuth2"
+  ],
+  "auth_notes": "Private API keys (pk_, scoped Read-Only/Full/Custom) or OAuth with scopes, recommended for tech partners; public key for client endpoints.",
+  "mcp_notes": "Klaviyo MCP server (remote-hosted and local), https://developers.klaviyo.com/en/docs/klaviyo_mcp_server"
+ },
+ {
+  "id": 38,
+  "app": "Pinterest",
+  "primary_auth": "OAuth2",
+  "auth_methods": [
+   "OAuth2"
+  ],
+  "auth_notes": "OAuth 2 authorization code flow with exact-match redirect URIs; 24-hour product-limited test tokens during trial.",
+  "mcp_notes": "Pinterest-hosted MCP server announced June 2026 as partner-only alpha, not generally available as of Nov 2026 (per Scalekit blog); public alternatives are community servers."
+ },
+ {
+  "id": 39,
+  "app": "Threads (Meta)",
+  "primary_auth": "OAuth2",
+  "auth_methods": [
+   "OAuth2"
+  ],
+  "auth_notes": "OAuth 2.0 via Threads Authorization Window; short-lived token exchanged for 60-day long-lived token, refreshable; scopes like threads_basic, threads_content_publish.",
+  "mcp_notes": "Only community servers found (e.g. meta-threads-mcp on PyPI, baguskto/threads-mcp); Meta's hosted MCP covers Ads only."
+ },
+ {
+  "id": 41,
+  "app": "Shopify",
+  "primary_auth": "OAuth2",
+  "auth_methods": [
+   "OAuth2",
+   "Bearer token"
+  ],
+  "auth_notes": "Authorization code grant (or token exchange/client credentials) yields an access token sent in X-Shopify-Access-Token; access scopes are requested at install; admin-created custom apps can no longer be created.",
+  "mcp_notes": "Shopify publishes Dev MCP (@shopify/dev-mcp, part of Shopify/shopify-ai-toolkit; docs/schemas, no auth) plus store-hosted Storefront Catalog/Cart/Checkout/Customer Accounts MCP servers (/api/ucp/mcp)."
+ },
+ {
+  "id": 43,
+  "app": "BigCommerce",
+  "primary_auth": "OAuth2",
+  "auth_methods": [
+   "OAuth2",
+   "API key",
+   "JWT/Service account"
+  ],
+  "auth_notes": "App-level OAuth grant code flow issues a per-store access token used as X-Auth-Token; store-level API accounts give static tokens; Storefront GraphQL uses JWT bearer; legacy basic auth no longer issued.",
+  "mcp_notes": "BigCommerce Store Management MCP (early access/beta, https://api.bigcommerce.com/mcp, OAuth 2.1+PKCE), Storefront MCP (GA), WebMCP and a Docs MCP server."
+ },
+ {
+  "id": 44,
+  "app": "Salesforce Commerce Cloud",
+  "primary_auth": "OAuth2",
+  "auth_methods": [
+   "OAuth2",
+   "JWT/Service account"
+  ],
+  "auth_notes": "SCAPI Admin APIs use an Account Manager API client with OAuth2 client_credentials returning a JWT bearer token scoped to one realm/instance; Shopper APIs use SLAS.",
+  "mcp_notes": "Salesforce B2C DX MCP server @salesforce/b2c-dx-mcp (SalesforceCommerceCloud/b2c-developer-tooling): docs, ~600 SCAPI operations, deploys; needs B2C credentials for connected tasks."
+ },
+ {
+  "id": 46,
+  "app": "Squarespace",
+  "primary_auth": "OAuth2",
+  "auth_methods": [
+   "OAuth2",
+   "API key"
+  ],
+  "auth_notes": "OAuth 2.0 clients must be reviewed and approved by Squarespace; per-site API keys are an alternative but need Commerce Advanced plan.",
+  "mcp_notes": "Only third-party listings found (glama.ai, Zapier MCP, StackOne); no Squarespace-published server."
+ },
+ {
+  "id": 47,
+  "app": "Ecwid",
+  "primary_auth": "OAuth2",
+  "auth_methods": [
+   "Bearer token"
+  ],
+  "auth_notes": "Custom (private) apps get store access tokens directly; OAuth flow for public App Market apps not confirmed from opened pages.",
+  "mcp_notes": "Only third-party MCPs found (Zapier MCP, viaSocket, Vinkius); none by Ecwid/Lightspeed."
+ },
+ {
+  "id": 48,
+  "app": "Gumroad",
+  "primary_auth": "OAuth2",
+  "auth_methods": [
+   "OAuth2",
+   "Bearer token"
+  ],
+  "auth_notes": "Create an application in settings; OAuth2 authorization code flow with scopes (e.g. edit_products); tokens don't expire until revoked; self token via 'Generate access token'.",
+  "mcp_notes": "Gumroad-hosted remote MCP at https://gumroad.com/claude/v1/mcp (products, sales, payouts; OAuth sign-in); also community gumroad-mcp packages."
+ },
+ {
+  "id": 49,
+  "app": "Amazon Selling Partner",
+  "primary_auth": "OAuth2",
+  "auth_methods": [
+   "OAuth2"
+  ],
+  "auth_notes": "Public apps use Login with Amazon OAuth 2.0 with refresh tokens renewed annually; private apps self-authorize in the SPP console (max 10 authorizations).",
+  "mcp_notes": "Amazon publishes @amazon-sp-api-release/sp-api-dev-mcp (SP-API Dev Assistant and Workflow Builder) in amzn/selling-partner-api-samples; developer tooling."
+ },
+ {
+  "id": 61,
+  "app": "GitHub",
+  "primary_auth": "OAuth2",
+  "auth_methods": [
+   "OAuth2",
+   "Bearer token",
+   "JWT/Service account",
+   "Basic"
+  ],
+  "auth_notes": "Fine-grained PATs, GitHub App tokens (recommended for acting on behalf of users or orgs) and OAuth app tokens; username/password not supported.",
+  "mcp_notes": "github/github-mcp-server (https://github.com/github/github-mcp-server), open source, owned by GitHub"
+ },
+ {
+  "id": 62,
+  "app": "Vercel",
+  "primary_auth": "OAuth2",
+  "auth_methods": [
+   "Bearer token",
+   "OAuth2"
+  ],
+  "auth_notes": "Access tokens scoped to Full Account, Team or Project with expiry, sent as Authorization: Bearer; OAuth is used by the official MCP.",
+  "mcp_notes": "Vercel MCP, remote with OAuth at https://mcp.vercel.com; available on all plans; new clients need CIMD or Vercel client review"
+ },
+ {
+  "id": 63,
+  "app": "Netlify",
+  "primary_auth": "OAuth2",
+  "auth_methods": [
+   "Bearer token",
+   "OAuth2"
+  ],
+  "auth_notes": "PATs for scripts; OAuth2 apps (client key/secret, authorize at app.netlify.com/authorize) required for public integrations; SAML SSO teams need opt-in.",
+  "mcp_notes": "Netlify MCP, remote at https://mcp.netlify.com/mcp or local @netlify/mcp (github.com/netlify/netlify-mcp)"
+ },
+ {
+  "id": 64,
+  "app": "Cloudflare",
+  "primary_auth": "OAuth2",
+  "auth_methods": [
+   "Bearer token",
+   "OAuth2",
+   "API key"
+  ],
+  "auth_notes": "Scoped API tokens (user or account); legacy Global API key; OAuth clients with scopes matching token permissions, PKCE for public clients.",
+  "mcp_notes": "Cloudflare API MCP server https://mcp.cloudflare.com/mcp (OAuth or API token) plus product servers (docs, browser, containers, etc.)"
+ },
+ {
+  "id": 65,
+  "app": "Supabase",
+  "primary_auth": "OAuth2",
+  "auth_methods": [
+   "Bearer token",
+   "OAuth2"
+  ],
+  "auth_notes": "Management API uses scoped PATs or OAuth2 apps (short-lived, user-approved scopes); project data APIs use project keys.",
+  "mcp_notes": "Hosted Supabase MCP at https://mcp.supabase.com/mcp (github.com/supabase/mcp), browser OAuth via dynamic client registration"
+ },
+ {
+  "id": 66,
+  "app": "Neo4j",
+  "primary_auth": "OAuth2",
+  "auth_methods": [
+   "OAuth2",
+   "Basic"
+  ],
+  "auth_notes": "Aura API uses OAuth2 client credentials (client ID/secret via Basic to /oauth/token) for 1-hour bearer tokens; database access uses DB credentials.",
+  "mcp_notes": "Neo4j MCP documented at https://neo4j.com/docs/mcp/current/ (schema, Cypher read/write); also neo4j-contrib/mcp-neo4j Labs servers"
+ },
+ {
+  "id": 67,
+  "app": "Snowflake",
+  "primary_auth": "OAuth2",
+  "auth_methods": [
+   "OAuth2",
+   "JWT/Service account",
+   "Bearer token",
+   "Other"
+  ],
+  "auth_notes": "REST APIs accept OAuth, key-pair JWT, programmatic access tokens and workload identity federation, all as Bearer; tokens are per account.",
+  "mcp_notes": "Snowflake-managed MCP server per account at /api/v2/databases/{db}/schemas/{schema}/mcp-servers/{name}; SQL, Cortex Search/Analyst tools; OAuth or PAT"
+ },
+ {
+  "id": 68,
+  "app": "MongoDB Atlas",
+  "primary_auth": "OAuth2",
+  "auth_methods": [
+   "OAuth2",
+   "API key"
+  ],
+  "auth_notes": "Admin API via service account access tokens (OAuth 2.0) or API keys with HTTP Digest; creation needs Organization/Project Owner roles; optional IP access list.",
+  "mcp_notes": "MongoDB MCP Server (github.com/mongodb-js/mongodb-mcp-server) local, plus Atlas Managed MCP at https://mcp.mongodb.com"
+ },
+ {
+  "id": 70,
+  "app": "Sentry",
+  "primary_auth": "OAuth2",
+  "auth_methods": [
+   "Bearer token",
+   "OAuth2",
+   "API key"
+  ],
+  "auth_notes": "User auth tokens with scopes, internal-integration tokens, OAuth2 auth code (PKCE, device flow); legacy API keys disabled for new accounts; DSN auth very limited.",
+  "mcp_notes": "Sentry-hosted MCP at https://mcp.sentry.dev/mcp (OAuth), plus local via Sentry CLI"
+ },
+ {
+  "id": 71,
+  "app": "Notion",
+  "primary_auth": "OAuth2",
+  "auth_methods": [
+   "OAuth2",
+   "Bearer token"
+  ],
+  "auth_notes": "Public connections use OAuth 2.0 with refresh tokens; internal connection tokens and personal access tokens are static Bearer tokens; pages must be shared with the connection.",
+  "mcp_notes": "Notion hosts its own remote MCP server with one-click OAuth (Notion blog); also open-source makenotion/notion-mcp-server. Exact hosted URL not confirmed on an opened page."
+ },
+ {
+  "id": 72,
+  "app": "Airtable",
+  "primary_auth": "OAuth2",
+  "auth_methods": [
+   "OAuth2",
+   "Bearer token"
+  ],
+  "auth_notes": "Personal access tokens or OAuth access tokens sent as Bearer; scopes and base access chosen per token; legacy API keys ended Feb 2024.",
+  "mcp_notes": "https://mcp.airtable.com/mcp (OAuth with DCR or PAT), available on all plans"
+ },
+ {
+  "id": 73,
+  "app": "Linear",
+  "primary_auth": "OAuth2",
+  "auth_methods": [
+   "OAuth2",
+   "API key"
+  ],
+  "auth_notes": "OAuth2 authorization code (PKCE supported) or client credentials; actor=user or actor=app; scopes like read, write, issues:create; personal API keys for own use.",
+  "mcp_notes": "https://mcp.linear.app/mcp (OAuth 2.1 with DCR or Bearer API key); read-only variant /mcp/readonly"
+ },
+ {
+  "id": 74,
+  "app": "Jira",
+  "primary_auth": "OAuth2",
+  "auth_methods": [
+   "OAuth2",
+   "Basic",
+   "JWT/Service account"
+  ],
+  "auth_notes": "OAuth 2.0 (3LO) with granular scopes, offline_access for rotating refresh tokens, cloudid lookup; Basic auth with email+API token for scripts; Connect apps use JWT.",
+  "mcp_notes": "Atlassian Rovo MCP server https://mcp.atlassian.com/v2/mcp (OAuth 2.1 or API token); some tools consume Rovo credits"
+ },
+ {
+  "id": 75,
+  "app": "Asana",
+  "primary_auth": "OAuth2",
+  "auth_methods": [
+   "OAuth2",
+   "Bearer token"
+  ],
+  "auth_notes": "OAuth for multi-user apps (OIDC also available); PATs act as the creating user; service accounts are Enterprise-only.",
+  "mcp_notes": "https://mcp.asana.com/v2/mcp (OAuth, manual app registration as 'MCP app', no DCR; MCP tokens do not work on the REST API)"
+ },
+ {
+  "id": 76,
+  "app": "Monday.com",
+  "primary_auth": "OAuth2",
+  "auth_methods": [
+   "OAuth2",
+   "API key"
+  ],
+  "auth_notes": "Personal V2 API tokens per user; OAuth apps with scopes (legacy non-expiring tokens, newer OAuth 2.1 flow with refresh tokens).",
+  "mcp_notes": "https://mcp.monday.com/mcp hosted Platform MCP (API token, own OAuth app, or DCR); calls count toward daily API limit"
+ },
+ {
+  "id": 77,
+  "app": "ClickUp",
+  "primary_auth": "OAuth2",
+  "auth_methods": [
+   "OAuth2",
+   "API key"
+  ],
+  "auth_notes": "OAuth 2.0 authorization code (tokens currently non-expiring), user picks Workspaces; personal pk_ tokens for own use.",
+  "mcp_notes": "ClickUp official MCP server, OAuth 2.1 + PKCE only, available on all plans (URL in separate setup article, not opened)"
+ },
+ {
+  "id": 79,
+  "app": "Smartsheet",
+  "primary_auth": "OAuth2",
+  "auth_methods": [
+   "OAuth2",
+   "Bearer token"
+  ],
+  "auth_notes": "Three-legged OAuth 2.0 for user-consent apps; API access tokens as Bearer for machine-to-machine; separate tokens for Gov and EU regions.",
+  "mcp_notes": "Smartsheet MCP server (developers.smartsheet.com/ai-mcp/smartsheet/mcp-server); requires Business, Enterprise or Advanced Work Management"
+ },
+ {
+  "id": 80,
+  "app": "Harvest",
+  "primary_auth": "OAuth2",
+  "auth_methods": [
+   "OAuth2",
+   "Bearer token"
+  ],
+  "auth_notes": "OAuth2 authorization code (or implicit) with Harvest/Forecast product scopes; PATs require Harvest-Account-Id header.",
+  "mcp_notes": "https://api.harvestapp.com/mcp remote MCP with OAuth (Harvest help center)"
+ },
+ {
+  "id": 86,
+  "app": "QuickBooks",
+  "primary_auth": "OAuth2",
+  "auth_methods": [
+   "OAuth2"
+  ],
+  "auth_notes": "OAuth 2.0 auth code with client ID/secret per app; rotating refresh tokens (~100 days); per-company realm ID; no per-user API keys.",
+  "mcp_notes": "github.com/intuit/quickbooks-online-mcp-server (local stdio, 29 entities CRUD + 11 reports); README credits it as based on Intuit's server, publisher wording ambiguous."
+ },
+ {
+  "id": 87,
+  "app": "Xero",
+  "primary_auth": "OAuth2",
+  "auth_methods": [
+   "OAuth2"
+  ],
+  "auth_notes": "OAuth 2.0 authorization code (incl. PKCE) per tenant; custom connections (client credentials) for a single org.",
+  "mcp_notes": "XeroAPI/xero-mcp-server (npm @xeroapi/xero-mcp-server); Xero also offers a Remote MCP server (demo org only on Starter)."
+ },
+ {
+  "id": 88,
+  "app": "Brex",
+  "primary_auth": "OAuth2",
+  "auth_methods": [
+   "Bearer token",
+   "OAuth2"
+  ],
+  "auth_notes": "Admin-created scoped user tokens (Bearer, expire after 90 days unused); partner OAuth client ID/secret issued by Brex developer support.",
+  "mcp_notes": "https://api.brex.com/mcp (OAuth with DCR or admin API token; admin must enable 'Brex in AI assistants' beta)."
+ },
+ {
+  "id": 89,
+  "app": "Ramp",
+  "primary_auth": "OAuth2",
+  "auth_methods": [
+   "OAuth2"
+  ],
+  "auth_notes": "OAuth 2.0 developer apps with scopes; client credentials grant for own business, authorization code for connected apps.",
+  "mcp_notes": "Remote https://mcp.ramp.com/mcp (OAuth, 30-day connections) and open-source ramp-public/ramp_mcp."
+ },
+ {
+  "id": 91,
+  "app": "NotebookLM",
+  "primary_auth": "OAuth2",
+  "auth_methods": [
+   "OAuth2"
+  ],
+  "auth_notes": "Google Cloud OAuth Bearer token (e.g. gcloud auth print-access-token); user needs an assigned NotebookLM Enterprise license and the Cloud NotebookLM User IAM role.",
+  "mcp_notes": "No MCP mentioned in the NotebookLM Enterprise API docs; consumer NotebookLM has no public API."
+ },
+ {
+  "id": 92,
+  "app": "Otter AI",
+  "primary_auth": "OAuth2",
+  "auth_methods": [
+   "OAuth2",
+   "API key"
+  ],
+  "auth_notes": "Official MCP uses OAuth 2.1 browser consent (read-only); the Public API uses a Bearer API key from workspace Developer settings and has no OAuth.",
+  "mcp_notes": "https://mcp.otter.ai/mcp (Otter.ai listed as developer); tools get_user_info, search, fetch"
+ },
+ {
+  "id": 93,
+  "app": "Fathom",
+  "primary_auth": "OAuth2",
+  "auth_methods": [
+   "API key",
+   "OAuth2"
+  ],
+  "auth_notes": "Per-user API key in X-Api-Key header for own data; OAuth apps for integrations other Fathom users install (HTTPS redirect URIs, separate production app).",
+  "mcp_notes": "https://api.fathom.ai/mcp, documented at developers.fathom.ai/mcp-docs"
+ },
+ {
+  "id": 100,
+  "app": "Grain",
+  "primary_auth": "OAuth2",
+  "auth_methods": [
+   "OAuth2",
+   "Bearer token"
+  ],
+  "auth_notes": "OAuth2 per-user tokens for integrations; Personal Access Token on all plans; Workspace Access Token needs Business/Enterprise admin; Public-Api-Version header required.",
+  "mcp_notes": "Grain MCP server documented at https://developers.grain.com/mcp (OAuth or PAT)"
+ }
+]

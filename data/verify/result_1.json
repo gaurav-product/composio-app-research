@@ -1,0 +1,92 @@
+[
+  {
+    "id": 1,
+    "app": "Salesforce",
+    "checks": {
+      "primary_auth": {"claimed": "OAuth2", "correct": true, "should_be": "OAuth2", "url": "https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/hosted-mcp-servers-overview.html", "why": "OAuth 2.0 (connected/external client apps, PKCE) is the standard third-party integration path; hosted MCP also uses per-user OAuth 2.0 with PKCE."},
+      "access": {"claimed": "self-serve-free", "correct": true, "should_be": "self-serve-free", "url": "https://developer.salesforce.com/docs/platform/graphql/guide/intro-graphql-api.html", "why": "Free Developer Edition orgs are self-serve; Salesforce docs list Developer Edition among editions with API access."},
+      "api_type": {"claimed": "REST, SOAP", "correct": false, "should_be": "REST, SOAP, GraphQL", "url": "https://developer.salesforce.com/docs/platform/graphql/guide/intro-graphql-api.html", "why": "Salesforce officially offers a GraphQL API (available in Enterprise, Performance, Unlimited and Developer Editions), so the set is missing GraphQL."},
+      "api_breadth": {"claimed": "broad", "correct": true, "should_be": "broad", "url": "https://developer.salesforce.com/docs/platform/graphql/guide/", "why": "REST/SOAP/GraphQL give full CRUD across standard and custom objects."},
+      "official_mcp": {"claimed": "official", "correct": true, "should_be": "official", "url": "https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/hosted-mcp-servers-overview.html", "why": "Salesforce documents and hosts 'Salesforce Hosted MCP Servers' (repo forcedotcom/mcp-hosted). GA vs beta status not stated on the page."},
+      "verdict": {"claimed": "ready", "correct": true, "should_be": "ready", "url": "https://developer.salesforce.com/docs/platform/graphql/guide/intro-graphql-api.html", "why": "Free Developer Edition plus broad documented API meets 'ready'."},
+      "main_blocker": {"claimed": "none", "correct": true, "should_be": "none", "url": "https://developer.salesforce.com/docs/platform/graphql/guide/intro-graphql-api.html", "why": "No gating for building/testing on a Developer Edition org."}
+    },
+    "evidence_urls_ok": true,
+    "notes": "Only error is api_type missing GraphQL. Hosted MCP page shows no GA/beta label ('Changelog coming soon')."
+  },
+  {
+    "id": 2,
+    "app": "HubSpot",
+    "checks": {
+      "primary_auth": {"claimed": "OAuth2", "correct": true, "should_be": "OAuth2", "url": "https://developers.hubspot.com/docs/build-with-ai/remote-mcp-server", "why": "Public apps use OAuth2 (private app tokens exist for single-account use); remote MCP also uses OAuth."},
+      "access": {"claimed": "self-serve-free", "correct": true, "should_be": "self-serve-free", "url": "https://developers.hubspot.com/docs/getting-started/what-to-build", "why": "Free developer account and free test accounts are self-serve."},
+      "api_type": {"claimed": "REST", "correct": false, "should_be": "REST, GraphQL", "url": "https://developers.hubspot.com/docs/cms/start-building/features/data-driven-content/graphql/query-hubspot-data-using-graphql", "why": "HubSpot officially documents a GraphQL endpoint (POST /collector/graphql, scopes collector.graphql_query.execute) usable from integrations, not only CMS pages. Strict set comparison makes REST-only wrong, though GraphQL is secondary/read-oriented."},
+      "api_breadth": {"claimed": "broad", "correct": true, "should_be": "broad", "url": "https://developers.hubspot.com/docs/getting-started/what-to-build", "why": "CRM objects, engagements, marketing, CMS, etc. are readable and writable."},
+      "official_mcp": {"claimed": "official", "correct": true, "should_be": "official", "url": "https://developers.hubspot.com/docs/build-with-ai/remote-mcp-server", "why": "HubSpot hosts a remote MCP server at https://mcp.hubspot.com (changelog announces it as generally available)."},
+      "verdict": {"claimed": "ready", "correct": true, "should_be": "ready", "url": "https://developers.hubspot.com/docs/getting-started/what-to-build", "why": "Free self-serve credentials and broad API."},
+      "main_blocker": {"claimed": "none", "correct": true, "should_be": "none", "url": "https://developers.hubspot.com/docs/getting-started/what-to-build", "why": "Marketplace listing review is optional and not required to build/use an app."}
+    },
+    "evidence_urls_ok": true,
+    "notes": "api_type marked wrong on strict-set rule because of the documented GraphQL (collector) endpoint; arguable since it is read-only and CMS-oriented."
+  },
+  {
+    "id": 9,
+    "app": "Copper",
+    "checks": {
+      "primary_auth": {"claimed": "OAuth2", "correct": true, "should_be": "OAuth2", "url": "https://developer.copper.com/introduction/authentication.html", "why": "Docs state OAuth 2.0 is the preferred method for partner integrations; API key + user email headers exist for individual use."},
+      "access": {"claimed": "admin-approval", "correct": false, "should_be": "partner-gated", "url": "https://developer.copper.com/introduction/oauth/index.html", "why": "OAuth client_id/secret are only issued by emailing partners@copper.com with app name, purpose and callback URL; no documented review process. That is contacting the partner team rather than an app-review step. Note the API-key path is self-serve on the 14-day free trial (no free plan: https://copper.com/try-copper). Arguable, hence false."},
+      "api_type": {"claimed": "REST", "correct": true, "should_be": "REST", "url": "https://developer.copper.com/", "why": "Developer API is REST/JSON only."},
+      "api_breadth": {"claimed": "moderate", "correct": false, "should_be": "broad", "url": "https://developer.copper.com/", "why": "Leads, People, Companies, Opportunities, Projects, Tasks, Activities, custom fields, related items, files and webhooks all have create/update/delete (several with bulk). Only account/users, tags, field layouts are read-only. Most core objects are readable and writable = broad."},
+      "official_mcp": {"claimed": "none-found", "correct": false, "should_be": "community-only", "url": "https://mcpservers.org/servers/cotlet-dev-integrations-copper-crm-api-mcp-server", "why": "No vendor MCP found, but community/third-party Copper MCP servers exist (mcpservers.org, glama.ai, plus Zapier/Composio/Apideck hosted ones), so 'community-only' applies."},
+      "verdict": {"claimed": "ready-with-friction", "correct": true, "should_be": "ready-with-friction", "url": "https://developer.copper.com/introduction/authentication.html", "why": "Buildable today via API key on a trial account; multi-tenant OAuth needs vendor contact."},
+      "main_blocker": {"claimed": "app review/approval", "correct": false, "should_be": "partnership", "url": "https://developer.copper.com/introduction/oauth/index.html", "why": "The hurdle is emailing partners@copper.com to get OAuth credentials, not a documented app review. Arguable."}
+    },
+    "evidence_urls_ok": true,
+    "notes": "Pricing page does not clearly show which plans include 'API & Embedded integration SDK'; plan gating of the API key path unconfirmed."
+  },
+  {
+    "id": 13,
+    "app": "Freshdesk",
+    "checks": {
+      "primary_auth": {"claimed": "API key", "correct": true, "should_be": "API key", "url": "https://support.freshdesk.com/support/solutions/articles/50000012670", "why": "Freshdesk API v2 authenticates with a per-agent API key (basic auth); MCP also supports API key only."},
+      "access": {"claimed": "self-serve-trial", "correct": true, "should_be": "self-serve-trial", "url": "https://www.freshworks.com/freshdesk/pricing/", "why": "Pricing page lists only paid plans (Growth/Pro/Enterprise) and a 14-day self-serve trial; no free plan shown."},
+      "api_type": {"claimed": "REST", "correct": true, "should_be": "REST", "url": "https://developers.freshdesk.com/api/", "why": "REST API v2."},
+      "api_breadth": {"claimed": "broad", "correct": true, "should_be": "broad", "url": "https://developers.freshdesk.com/api/", "why": "Tickets, contacts, companies, agents, groups, solutions, etc. have full CRUD."},
+      "official_mcp": {"claimed": "official", "correct": true, "should_be": "official", "url": "https://support.freshdesk.com/support/solutions/articles/50000012670", "why": "Freshworks hosts an MCP server at https://<subdomain>.freshdesk.com/mcp for Growth, Pro and Enterprise plans."},
+      "verdict": {"claimed": "ready", "correct": true, "should_be": "ready", "url": "https://www.freshworks.com/freshdesk/pricing/", "why": "Trial credentials + broad API meet 'ready'."},
+      "main_blocker": {"claimed": "none", "correct": true, "should_be": "none", "url": "https://www.freshworks.com/freshdesk/pricing/", "why": "No gating beyond the trial."}
+    },
+    "evidence_urls_ok": true,
+    "notes": "MCP actions are a paid add-on ($15/1000) on the pricing page; MCP rate limits 25/50/100 actions per minute by plan."
+  },
+  {
+    "id": 15,
+    "app": "Pylon",
+    "checks": {
+      "primary_auth": {"claimed": "Bearer token", "correct": true, "should_be": "Bearer token", "url": "https://docs.usepylon.com/pylon-docs/developer/api/authentication", "why": "REST API uses 'Authorization: Bearer <token>'; admin-created, non-expiring, role-scoped tokens. OAuth exists only for the MCP server."},
+      "access": {"claimed": "partner-gated", "correct": true, "should_be": "partner-gated", "url": "https://www.usepylon.com/pricing", "why": "No self-serve signup; prospects book a demo/talk to sales and a sales rep sets up a trial org. Paid plans are annual contracts."},
+      "api_type": {"claimed": "REST", "correct": true, "should_be": "REST", "url": "https://docs.usepylon.com/pylon-docs/developer/api/api-reference", "why": "REST API reference."},
+      "api_breadth": {"claimed": "unknown", "correct": false, "should_be": "broad", "url": "https://docs.usepylon.com/pylon-docs/developer/api/api-reference", "why": "'unknown' is not a valid value. API reference has 23 resource groups (Accounts, Contacts, Issues with create/update/merge, Messages, Knowledge Base, Tasks & Projects, Custom Objects, Users, Teams, Tags, etc.), i.e. core objects readable and writable."},
+      "official_mcp": {"claimed": "official", "correct": true, "should_be": "official", "url": "https://docs.usepylon.com/pylon-docs/integrations/pylon-mcp.md", "why": "Pylon hosts MCP at https://mcp.usepylon.com (EU: mcp.eu.usepylon.com) with OAuth or API token."},
+      "verdict": {"claimed": "needs-outreach", "correct": true, "should_be": "needs-outreach", "url": "https://www.usepylon.com/pricing", "why": "Getting any account requires a sales conversation."},
+      "main_blocker": {"claimed": "other: sales-led signup, no self-serve account or trial", "correct": true, "should_be": "other: sales-led signup, no self-serve account or trial", "url": "https://www.usepylon.com/pricing", "why": "Accurate; a free trial exists but only via a sales rep. 'partnership' would also be defensible."}
+    },
+    "evidence_urls_ok": true,
+    "notes": "API (REST, scoped tokens, webhooks) listed on all paid tiers; only Sandbox environment is Enterprise-only."
+  },
+  {
+    "id": 19,
+    "app": "Gorgias",
+    "checks": {
+      "primary_auth": {"claimed": "OAuth2", "correct": true, "should_be": "OAuth2", "url": "https://developers.gorgias.com/reference/authentication", "why": "'Using OAuth2 is mandatory for public apps'; private apps use email + API key."},
+      "access": {"claimed": "admin-approval", "correct": true, "should_be": "admin-approval", "url": "https://developers.gorgias.com/docs/1-register-on-developer-portal.md", "why": "Public OAuth apps need Developer Portal registration, a draft app approved to get a sandbox (via techpartners@gorgias.com), and Gorgias review before publishing. Private API keys on a trial account are self-serve."},
+      "api_type": {"claimed": "REST", "correct": true, "should_be": "REST", "url": "https://developers.gorgias.com/reference/authentication", "why": "REST API reference."},
+      "api_breadth": {"claimed": "broad", "correct": true, "should_be": "broad", "url": "https://developers.gorgias.com/docs", "why": "Tickets, messages, customers, users, integrations, widgets, macros, tags etc. with create/update."},
+      "official_mcp": {"claimed": "official", "correct": null, "should_be": "", "url": "https://developers.gorgias.com/llms.txt", "why": "Could not confirm: the developer docs index (llms.txt) and changelog contain no MCP page; help-center/marketing pages failed to load. Neither confirmed nor refuted."},
+      "verdict": {"claimed": "ready-with-friction", "correct": true, "should_be": "ready-with-friction", "url": "https://developers.gorgias.com/", "why": "Buildable now via private app API key; public OAuth app requires review."},
+      "main_blocker": {"claimed": "app review/approval", "correct": true, "should_be": "app review/approval", "url": "https://developers.gorgias.com/", "why": "Public apps are reviewed by Gorgias before publishing; sandbox needs draft-app approval."}
+    },
+    "evidence_urls_ok": true,
+    "notes": "Pricing page did not state trial terms clearly ('Sign up free' button only). Official MCP claim needs human check."
+  }
+]

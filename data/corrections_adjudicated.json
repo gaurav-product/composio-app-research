@@ -1,0 +1,19 @@
+[
+ {"id": 1,  "field": "api_type", "value": ["REST", "SOAP", "GraphQL"], "source": "verifier", "why": "Salesforce documents a GraphQL API."},
+ {"id": 2,  "field": "api_type", "value": ["REST", "GraphQL"], "source": "verifier", "why": "HubSpot documents a GraphQL endpoint (CMS-focused, so arguable; kept for set accuracy)."},
+ {"id": 9,  "field": "access", "value": "partner-gated", "source": "verifier", "why": "OAuth credentials only by emailing partners@copper.com; no self-serve OAuth app registration."},
+ {"id": 9,  "field": "main_blocker", "value": "partnership", "source": "verifier", "why": "Follows from the access correction."},
+ {"id": 9,  "field": "verdict", "value": "needs-outreach", "source": "adjudicator", "why": "Definition: partner-gated access means outreach for a multi-customer OAuth integration (per-user API keys still work on the trial)."},
+ {"id": 9,  "field": "api_breadth", "value": "broad", "source": "verifier", "why": "CRUD across leads, people, companies, opportunities, projects, tasks, activities."},
+ {"id": 9,  "field": "official_mcp", "value": "community-only", "source": "verifier", "why": "Third-party Copper MCP servers exist; none from Copper."},
+ {"id": 15, "field": "api_breadth", "value": "broad", "source": "verifier", "why": "'unknown' was not an allowed value; reference has 23 resource groups with write endpoints."},
+ {"id": 24, "field": "access", "value": "self-serve-free", "source": "verifier", "why": "App ID/secret are created self-serve in the Developer Console; the review is by the customer's own tenant admin. Verdict ready-with-friction stays."},
+ {"id": 26, "field": "primary_auth", "value": "Bearer token", "source": "verifier", "why": "Agent actions run as a bot with a static bot token (Authorization: Bot TOKEN); OAuth2 is for install/identity."},
+ {"id": 47, "field": "primary_auth", "value": "OAuth2", "source": "verifier", "why": "Multi-store public apps obtain tokens through OAuth; Bearer is only the header."},
+ {"id": 47, "field": "api_breadth", "value": "broad", "source": "verifier", "why": "Products, orders, customers, categories, discounts, shipping, payments all covered."},
+ {"id": 62, "field": "api_type", "value": ["REST"], "source": "verifier", "why": "'SDK/CLI only' contradicts having a REST API."},
+ {"id": 64, "field": "api_type", "value": ["REST", "GraphQL"], "source": "verifier", "why": "Cloudflare GraphQL Analytics API."},
+ {"id": 67, "field": "api_type", "value": ["REST"], "source": "verifier", "why": "SQL API and REST resource APIs; SDKs are wrappers."},
+ {"id": 96, "field": "primary_auth", "value": "API key", "source": "verifier", "why": "Service-user API key sent as Bearer."},
+ {"id": 97, "field": "api_type", "value": ["REST"], "source": "verifier", "why": "SDKs wrap the REST API."}
+]

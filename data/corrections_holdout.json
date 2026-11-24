@@ -1,0 +1,8 @@
+[
+ {"id": 70, "field": "main_blocker", "value": "paid plan", "why": "API is not on Sentry's free Developer plan; only the 14-day trial or Team+."},
+ {"id": 88, "field": "verdict", "value": "needs-outreach", "why": "Partner OAuth credentials only via Brex developer support; claimed verdict contradicted access=partner-gated. The same consistency rule was then checked on all 100 (only Otter AI also differs, kept: its official MCP works on standard accounts)."},
+ {"id": 60, "field": "primary_auth", "value": "API key", "why": "Clay's public API uses workspace API keys; OAuth is only for the hosted MCP."},
+ {"id": 10, "field": "primary_auth", "value": "API key", "why": "DealCloud REST uses each user's API key + client_id exchanged for a short token; no third-party OAuth consent flow."},
+ {"id": 98, "field": "official_mcp", "value": "none-found", "why": "mcp.mermaid.ai belongs to Mermaid Chart's hosted service, not the open-source CLI."},
+ {"id": 50, "field": "official_mcp", "value": "official", "why": "Vendor homepage advertises an MCP beta. Note: fanbasis rebranded to Commas on 14 Jul 2026; public API docs not reachable."}
+]

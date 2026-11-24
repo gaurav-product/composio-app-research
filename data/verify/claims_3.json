@@ -1,0 +1,86 @@
+[
+ {
+  "id": 42,
+  "app": "WooCommerce",
+  "category": "Ecommerce",
+  "primary_auth": "API key",
+  "access": "self-serve-free",
+  "api_type": [
+   "REST"
+  ],
+  "api_breadth": "broad",
+  "official_mcp": "official",
+  "verdict": "ready",
+  "main_blocker": "none"
+ },
+ {
+  "id": 47,
+  "app": "Ecwid",
+  "category": "Ecommerce",
+  "primary_auth": "Bearer token",
+  "access": "paid-plan",
+  "api_type": [
+   "REST"
+  ],
+  "api_breadth": "moderate",
+  "official_mcp": "community-only",
+  "verdict": "ready-with-friction",
+  "main_blocker": "paid plan"
+ },
+ {
+  "id": 49,
+  "app": "Amazon Selling Partner",
+  "category": "Ecommerce",
+  "primary_auth": "OAuth2",
+  "access": "admin-approval",
+  "api_type": [
+   "REST"
+  ],
+  "api_breadth": "broad",
+  "official_mcp": "official",
+  "verdict": "ready-with-friction",
+  "main_blocker": "app review/approval"
+ },
+ {
+  "id": 51,
+  "app": "DataForSEO",
+  "category": "Data, SEO and Scraping",
+  "primary_auth": "Basic",
+  "access": "self-serve-free",
+  "api_type": [
+   "REST"
+  ],
+  "api_breadth": "broad",
+  "official_mcp": "official",
+  "verdict": "ready",
+  "main_blocker": "none"
+ },
+ {
+  "id": 52,
+  "app": "SE Ranking",
+  "category": "Data, SEO and Scraping",
+  "primary_auth": "API key",
+  "access": "self-serve-trial",
+  "api_type": [
+   "REST"
+  ],
+  "api_breadth": "broad",
+  "official_mcp": "official",
+  "verdict": "ready",
+  "main_blocker": "none"
+ },
+ {
+  "id": 57,
+  "app": "Bright Data",
+  "category": "Data, SEO and Scraping",
+  "primary_auth": "Bearer token",
+  "access": "self-serve-free",
+  "api_type": [
+   "REST"
+  ],
+  "api_breadth": "broad",
+  "official_mcp": "official",
+  "verdict": "ready",
+  "main_blocker": "none"
+ }
+]

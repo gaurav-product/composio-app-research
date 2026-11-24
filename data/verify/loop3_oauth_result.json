@@ -1,0 +1,533 @@
+[
+ {
+  "id": 1,
+  "app": "Salesforce",
+  "oauth_for_rest_api": true,
+  "new_primary_auth": "OAuth2",
+  "checked_by": "knowledge",
+  "url": "",
+  "why": "Vendor documents a third-party OAuth2 authorization flow whose tokens work on the main API: OAuth via an External Client App created in the org; hosted MCP uses OAuth with PKCE and mcp_api + refresh_token scopes."
+ },
+ {
+  "id": 2,
+  "app": "HubSpot",
+  "oauth_for_rest_api": true,
+  "new_primary_auth": "OAuth2",
+  "checked_by": "knowledge",
+  "url": "",
+  "why": "Vendor documents a third-party OAuth2 authorization flow whose tokens work on the main API: Public apps use OAuth (set up in a developer account); private apps use a static access token; developer API key only for webhooks/timeline events."
+ },
+ {
+  "id": 3,
+  "app": "Pipedrive",
+  "oauth_for_rest_api": true,
+  "new_primary_auth": "OAuth2",
+  "checked_by": "knowledge",
+  "url": "",
+  "why": "Vendor documents a third-party OAuth2 authorization flow whose tokens work on the main API: OAuth 2.0 for public/private Marketplace apps with scopes; per-user API token for simple integrations."
+ },
+ {
+  "id": 4,
+  "app": "Attio",
+  "oauth_for_rest_api": true,
+  "new_primary_auth": "OAuth2",
+  "checked_by": "knowledge",
+  "url": "",
+  "why": "Vendor documents a third-party OAuth2 authorization flow whose tokens work on the main API: OAuth 2.0 for multi-workspace apps (workspace or user-level tokens, PKCE for user level); single-workspace API keys; scopes per endpoint."
+ },
+ {
+  "id": 6,
+  "app": "Podio",
+  "oauth_for_rest_api": true,
+  "new_primary_auth": "OAuth2",
+  "checked_by": "knowledge",
+  "url": "",
+  "why": "Vendor documents a third-party OAuth2 authorization flow whose tokens work on the main API: OAuth2 server-side, client-side, username/password and app-authentication flows; client ID/secret from 'Get an API key'."
+ },
+ {
+  "id": 7,
+  "app": "Zoho CRM",
+  "oauth_for_rest_api": true,
+  "new_primary_auth": "OAuth2",
+  "checked_by": "knowledge",
+  "url": "",
+  "why": "Vendor documents a third-party OAuth2 authorization flow whose tokens work on the main API: OAuth 2.0 with scoped one-hour access tokens and long-lived refresh tokens; client ID/secret from a registered client."
+ },
+ {
+  "id": 8,
+  "app": "Close",
+  "oauth_for_rest_api": true,
+  "new_primary_auth": "OAuth2",
+  "checked_by": "knowledge",
+  "url": "",
+  "why": "Vendor documents a third-party OAuth2 authorization flow whose tokens work on the main API: API keys via HTTP Basic (key as username) scoped to user+org; OAuth available for apps (registration details not reviewed)."
+ },
+ {
+  "id": 9,
+  "app": "Copper",
+  "oauth_for_rest_api": true,
+  "new_primary_auth": "OAuth2",
+  "checked_by": "knowledge",
+  "url": "",
+  "why": "Vendor documents a third-party OAuth2 authorization flow whose tokens work on the main API: User API key sent in header with the user's email; OAuth2 preferred for partner integrations but client ID/secret issued by emailing partners@copper.com."
+ },
+ {
+  "id": 11,
+  "app": "Zendesk",
+  "oauth_for_rest_api": true,
+  "new_primary_auth": "OAuth2",
+  "checked_by": "knowledge",
+  "url": "",
+  "why": "Vendor documents a third-party OAuth2 authorization flow whose tokens work on the main API: OAuth bearer tokens are per Zendesk instance; distributing to many customers needs a global OAuth client; API tokens (email/token basic auth) are deprecated."
+ },
+ {
+  "id": 12,
+  "app": "Intercom",
+  "oauth_for_rest_api": true,
+  "new_primary_auth": "OAuth2",
+  "checked_by": "knowledge",
+  "url": "",
+  "why": "Vendor documents a third-party OAuth2 authorization flow whose tokens work on the main API: Private apps get a workspace access token; public apps accessing other workspaces must use OAuth."
+ },
+ {
+  "id": 14,
+  "app": "Front",
+  "oauth_for_rest_api": true,
+  "new_primary_auth": "OAuth2",
+  "checked_by": "knowledge",
+  "url": "",
+  "why": "Vendor documents a third-party OAuth2 authorization flow whose tokens work on the main API: Core API takes bearer tokens from settings-generated API tokens or OAuth; public App Store integrations must use OAuth."
+ },
+ {
+  "id": 18,
+  "app": "Help Scout",
+  "oauth_for_rest_api": true,
+  "new_primary_auth": "OAuth2",
+  "checked_by": "knowledge",
+  "url": "",
+  "why": "Vendor documents a third-party OAuth2 authorization flow whose tokens work on the main API: OAuth 2.0 authorization code for multi-user integrations, client credentials for internal ones; app created under Your Profile > My apps."
+ },
+ {
+  "id": 19,
+  "app": "Gorgias",
+  "oauth_for_rest_api": true,
+  "new_primary_auth": "OAuth2",
+  "checked_by": "knowledge",
+  "url": "",
+  "why": "Vendor documents a third-party OAuth2 authorization flow whose tokens work on the main API: Private apps use email + API key basic auth (Settings > REST API); public apps must use OAuth2 with client credentials from the partner account."
+ },
+ {
+  "id": 21,
+  "app": "Slack",
+  "oauth_for_rest_api": true,
+  "new_primary_auth": "OAuth2",
+  "checked_by": "knowledge",
+  "url": "",
+  "why": "Vendor documents a third-party OAuth2 authorization flow whose tokens work on the main API: OAuth 2.0 issues bot, user and app tokens governed by scopes; tokens can be rotated and expire."
+ },
+ {
+  "id": 23,
+  "app": "Zoho Cliq",
+  "oauth_for_rest_api": true,
+  "new_primary_auth": "OAuth2",
+  "checked_by": "knowledge",
+  "url": "",
+  "why": "Vendor documents a third-party OAuth2 authorization flow whose tokens work on the main API: Register client in Zoho API Console; scopes like ZohoCliq.Channels.READ; 1-hour access tokens with refresh tokens; data-center-specific domains."
+ },
+ {
+  "id": 24,
+  "app": "Lark (Larksuite)",
+  "oauth_for_rest_api": true,
+  "new_primary_auth": "OAuth2",
+  "checked_by": "knowledge",
+  "url": "",
+  "why": "Vendor documents a third-party OAuth2 authorization flow whose tokens work on the main API: App ID/Secret yield tenant_access_token (app identity) or user_access_token (user OAuth); scopes requested per app in Developer Console."
+ },
+ {
+  "id": 25,
+  "app": "Pumble",
+  "oauth_for_rest_api": true,
+  "new_primary_auth": "OAuth2",
+  "checked_by": "knowledge",
+  "url": "",
+  "why": "Pumble App SDK install flow is OAuth2 returning user and bot tokens used on the Pumble API (vendor page fetch failed)."
+ },
+ {
+  "id": 28,
+  "app": "WhatsApp Business",
+  "oauth_for_rest_api": true,
+  "new_primary_auth": "OAuth2",
+  "checked_by": "knowledge",
+  "url": "",
+  "why": "Vendor documents a third-party OAuth2 authorization flow whose tokens work on the main API: Bearer access tokens (system user tokens with whatsapp_business_messaging/management, business_management); tech providers onboard clients via Embedded Signup ("
+ },
+ {
+  "id": 31,
+  "app": "Google Ads",
+  "oauth_for_rest_api": true,
+  "new_primary_auth": "OAuth2",
+  "checked_by": "knowledge",
+  "url": "",
+  "why": "Vendor documents a third-party OAuth2 authorization flow whose tokens work on the main API: OAuth 2.0 user credentials or service account; API access level is now managed per Google Cloud project (developer tokens sunset 9 Sep 2026 per docs)."
+ },
+ {
+  "id": 32,
+  "app": "Meta Ads",
+  "oauth_for_rest_api": true,
+  "new_primary_auth": "OAuth2",
+  "checked_by": "knowledge",
+  "url": "",
+  "why": "Vendor documents a third-party OAuth2 authorization flow whose tokens work on the main API: Facebook Login OAuth dialog with scopes such as ads_management and ads_read; system users available for business integrations."
+ },
+ {
+  "id": 33,
+  "app": "LinkedIn Ads",
+  "oauth_for_rest_api": true,
+  "new_primary_auth": "OAuth2",
+  "checked_by": "knowledge",
+  "url": "",
+  "why": "Vendor documents a third-party OAuth2 authorization flow whose tokens work on the main API: 3-legged OAuth 2.0 authorization code flow; 60-day access tokens, programmatic refresh tokens only for a limited set of partners."
+ },
+ {
+  "id": 34,
+  "app": "GoHighLevel",
+  "oauth_for_rest_api": true,
+  "new_primary_auth": "OAuth2",
+  "checked_by": "knowledge",
+  "url": "",
+  "why": "Vendor documents a third-party OAuth2 authorization flow whose tokens work on the main API: Marketplace app OAuth 2.0 with Agency or Location (sub-account) tokens; private integration tokens for single accounts."
+ },
+ {
+  "id": 35,
+  "app": "Mailchimp",
+  "oauth_for_rest_api": true,
+  "new_primary_auth": "OAuth2",
+  "checked_by": "knowledge",
+  "url": "",
+  "why": "Vendor documents a third-party OAuth2 authorization flow whose tokens work on the main API: API key via HTTP basic auth (any username, key as password) or OAuth 2 authorization code flow via a Registered App."
+ },
+ {
+  "id": 36,
+  "app": "Klaviyo",
+  "oauth_for_rest_api": true,
+  "new_primary_auth": "OAuth2",
+  "checked_by": "knowledge",
+  "url": "",
+  "why": "Vendor documents a third-party OAuth2 authorization flow whose tokens work on the main API: Private API keys (pk_, scoped Read-Only/Full/Custom) or OAuth with scopes, recommended for tech partners; public key for client endpoints."
+ },
+ {
+  "id": 38,
+  "app": "Pinterest",
+  "oauth_for_rest_api": true,
+  "new_primary_auth": "OAuth2",
+  "checked_by": "knowledge",
+  "url": "",
+  "why": "Vendor documents a third-party OAuth2 authorization flow whose tokens work on the main API: OAuth 2 authorization code flow with exact-match redirect URIs; 24-hour product-limited test tokens during trial."
+ },
+ {
+  "id": 39,
+  "app": "Threads (Meta)",
+  "oauth_for_rest_api": true,
+  "new_primary_auth": "OAuth2",
+  "checked_by": "knowledge",
+  "url": "",
+  "why": "Vendor documents a third-party OAuth2 authorization flow whose tokens work on the main API: OAuth 2.0 via Threads Authorization Window; short-lived token exchanged for 60-day long-lived token, refreshable; scopes like threads_basic, threads_content_pub"
+ },
+ {
+  "id": 41,
+  "app": "Shopify",
+  "oauth_for_rest_api": true,
+  "new_primary_auth": "OAuth2",
+  "checked_by": "knowledge",
+  "url": "",
+  "why": "Vendor documents a third-party OAuth2 authorization flow whose tokens work on the main API: Authorization code grant (or token exchange/client credentials) yields an access token sent in X-Shopify-Access-Token; access scopes are requested at install; a"
+ },
+ {
+  "id": 43,
+  "app": "BigCommerce",
+  "oauth_for_rest_api": true,
+  "new_primary_auth": "OAuth2",
+  "checked_by": "knowledge",
+  "url": "",
+  "why": "Vendor documents a third-party OAuth2 authorization flow whose tokens work on the main API: App-level OAuth grant code flow issues a per-store access token used as X-Auth-Token; store-level API accounts give static tokens; Storefront GraphQL uses JWT b"
+ },
+ {
+  "id": 44,
+  "app": "Salesforce Commerce Cloud",
+  "oauth_for_rest_api": false,
+  "new_primary_auth": "Other",
+  "checked_by": "knowledge",
+  "url": "",
+  "why": "SCAPI Admin APIs use Account Manager client_credentials (own client ID/secret -> JWT); SLAS auth-code is shopper login only. No third-party delegated OAuth for the admin API."
+ },
+ {
+  "id": 46,
+  "app": "Squarespace",
+  "oauth_for_rest_api": true,
+  "new_primary_auth": "OAuth2",
+  "checked_by": "knowledge",
+  "url": "",
+  "why": "Vendor documents a third-party OAuth2 authorization flow whose tokens work on the main API: OAuth 2.0 clients must be reviewed and approved by Squarespace; per-site API keys are an alternative but need Commerce Advanced plan."
+ },
+ {
+  "id": 47,
+  "app": "Ecwid",
+  "oauth_for_rest_api": true,
+  "new_primary_auth": "OAuth2",
+  "checked_by": "fetched",
+  "url": "https://docs.ecwid.com/sitemap.md",
+  "why": "Ecwid docs include 'OAuth for public apps' changelog entries; public App Market apps obtain store tokens via OAuth, custom apps get tokens directly."
+ },
+ {
+  "id": 48,
+  "app": "Gumroad",
+  "oauth_for_rest_api": true,
+  "new_primary_auth": "OAuth2",
+  "checked_by": "knowledge",
+  "url": "",
+  "why": "Vendor documents a third-party OAuth2 authorization flow whose tokens work on the main API: Create an application in settings; OAuth2 authorization code flow with scopes (e.g. edit_products); tokens don't expire until revoked; self token via 'Generate "
+ },
+ {
+  "id": 49,
+  "app": "Amazon Selling Partner",
+  "oauth_for_rest_api": true,
+  "new_primary_auth": "OAuth2",
+  "checked_by": "knowledge",
+  "url": "",
+  "why": "Vendor documents a third-party OAuth2 authorization flow whose tokens work on the main API: Public apps use Login with Amazon OAuth 2.0 with refresh tokens renewed annually; private apps self-authorize in the SPP console (max 10 authorizations)."
+ },
+ {
+  "id": 61,
+  "app": "GitHub",
+  "oauth_for_rest_api": true,
+  "new_primary_auth": "OAuth2",
+  "checked_by": "knowledge",
+  "url": "",
+  "why": "Vendor documents a third-party OAuth2 authorization flow whose tokens work on the main API: Fine-grained PATs, GitHub App tokens (recommended for acting on behalf of users or orgs) and OAuth app tokens; username/password not supported."
+ },
+ {
+  "id": 62,
+  "app": "Vercel",
+  "oauth_for_rest_api": true,
+  "new_primary_auth": "OAuth2",
+  "checked_by": "knowledge",
+  "url": "",
+  "why": "Vercel Integrations use an OAuth code exchange (/v2/oauth/access_token) yielding tokens for the REST API, beyond the MCP OAuth. Primary in practice is Bearer access token; caller may prefer 'Bearer token'."
+ },
+ {
+  "id": 63,
+  "app": "Netlify",
+  "oauth_for_rest_api": true,
+  "new_primary_auth": "OAuth2",
+  "checked_by": "knowledge",
+  "url": "",
+  "why": "Vendor documents a third-party OAuth2 authorization flow whose tokens work on the main API: PATs for scripts; OAuth2 apps (client key/secret, authorize at app.netlify.com/authorize) required for public integrations; SAML SSO teams need opt-in."
+ },
+ {
+  "id": 64,
+  "app": "Cloudflare",
+  "oauth_for_rest_api": true,
+  "new_primary_auth": "OAuth2",
+  "checked_by": "fetched",
+  "url": "https://developers.cloudflare.com/fundamentals/oauth/",
+  "why": "Cloudflare documents OAuth applications (create OAuth client, authorize application) for third-party apps, available on all plans."
+ },
+ {
+  "id": 65,
+  "app": "Supabase",
+  "oauth_for_rest_api": true,
+  "new_primary_auth": "OAuth2",
+  "checked_by": "knowledge",
+  "url": "",
+  "why": "Vendor documents a third-party OAuth2 authorization flow whose tokens work on the main API: Management API uses scoped PATs or OAuth2 apps (short-lived, user-approved scopes); project data APIs use project keys."
+ },
+ {
+  "id": 66,
+  "app": "Neo4j",
+  "oauth_for_rest_api": false,
+  "new_primary_auth": "Other",
+  "checked_by": "knowledge",
+  "url": "",
+  "why": "Aura API 'OAuth2' is client-credentials only: own client ID/secret exchanged for a 1-hour bearer token; no third-party authorization flow. Effectively API-key-style credentials."
+ },
+ {
+  "id": 67,
+  "app": "Snowflake",
+  "oauth_for_rest_api": true,
+  "new_primary_auth": "OAuth2",
+  "checked_by": "knowledge",
+  "url": "",
+  "why": "Vendor documents a third-party OAuth2 authorization flow whose tokens work on the main API: REST APIs accept OAuth, key-pair JWT, programmatic access tokens and workload identity federation, all as Bearer; tokens are per account."
+ },
+ {
+  "id": 68,
+  "app": "MongoDB Atlas",
+  "oauth_for_rest_api": false,
+  "new_primary_auth": "API key",
+  "checked_by": "knowledge",
+  "url": "",
+  "why": "Atlas Admin API uses service-account client credentials (OAuth2 client_credentials) or API keys with Digest; no delegated third-party OAuth authorization flow."
+ },
+ {
+  "id": 70,
+  "app": "Sentry",
+  "oauth_for_rest_api": true,
+  "new_primary_auth": "OAuth2",
+  "checked_by": "knowledge",
+  "url": "",
+  "why": "Vendor documents a third-party OAuth2 authorization flow whose tokens work on the main API: User auth tokens with scopes, internal-integration tokens, OAuth2 auth code (PKCE, device flow); legacy API keys disabled for new accounts; DSN auth very limite"
+ },
+ {
+  "id": 71,
+  "app": "Notion",
+  "oauth_for_rest_api": true,
+  "new_primary_auth": "OAuth2",
+  "checked_by": "knowledge",
+  "url": "",
+  "why": "Vendor documents a third-party OAuth2 authorization flow whose tokens work on the main API: Public connections use OAuth 2.0 with refresh tokens; internal connection tokens and personal access tokens are static Bearer tokens; pages must be shared with "
+ },
+ {
+  "id": 72,
+  "app": "Airtable",
+  "oauth_for_rest_api": true,
+  "new_primary_auth": "OAuth2",
+  "checked_by": "knowledge",
+  "url": "",
+  "why": "Vendor documents a third-party OAuth2 authorization flow whose tokens work on the main API: Personal access tokens or OAuth access tokens sent as Bearer; scopes and base access chosen per token; legacy API keys ended Feb 2024."
+ },
+ {
+  "id": 73,
+  "app": "Linear",
+  "oauth_for_rest_api": true,
+  "new_primary_auth": "OAuth2",
+  "checked_by": "knowledge",
+  "url": "",
+  "why": "Vendor documents a third-party OAuth2 authorization flow whose tokens work on the main API: OAuth2 authorization code (PKCE supported) or client credentials; actor=user or actor=app; scopes like read, write, issues:create; personal API keys for own use"
+ },
+ {
+  "id": 74,
+  "app": "Jira",
+  "oauth_for_rest_api": true,
+  "new_primary_auth": "OAuth2",
+  "checked_by": "knowledge",
+  "url": "",
+  "why": "Vendor documents a third-party OAuth2 authorization flow whose tokens work on the main API: OAuth 2.0 (3LO) with granular scopes, offline_access for rotating refresh tokens, cloudid lookup; Basic auth with email+API token for scripts; Connect apps use "
+ },
+ {
+  "id": 75,
+  "app": "Asana",
+  "oauth_for_rest_api": true,
+  "new_primary_auth": "OAuth2",
+  "checked_by": "knowledge",
+  "url": "",
+  "why": "Vendor documents a third-party OAuth2 authorization flow whose tokens work on the main API: OAuth for multi-user apps (OIDC also available); PATs act as the creating user; service accounts are Enterprise-only."
+ },
+ {
+  "id": 76,
+  "app": "Monday.com",
+  "oauth_for_rest_api": true,
+  "new_primary_auth": "OAuth2",
+  "checked_by": "knowledge",
+  "url": "",
+  "why": "Vendor documents a third-party OAuth2 authorization flow whose tokens work on the main API: Personal V2 API tokens per user; OAuth apps with scopes (legacy non-expiring tokens, newer OAuth 2.1 flow with refresh tokens)."
+ },
+ {
+  "id": 77,
+  "app": "ClickUp",
+  "oauth_for_rest_api": true,
+  "new_primary_auth": "OAuth2",
+  "checked_by": "knowledge",
+  "url": "",
+  "why": "Vendor documents a third-party OAuth2 authorization flow whose tokens work on the main API: OAuth 2.0 authorization code (tokens currently non-expiring), user picks Workspaces; personal pk_ tokens for own use."
+ },
+ {
+  "id": 79,
+  "app": "Smartsheet",
+  "oauth_for_rest_api": true,
+  "new_primary_auth": "OAuth2",
+  "checked_by": "knowledge",
+  "url": "",
+  "why": "Vendor documents a third-party OAuth2 authorization flow whose tokens work on the main API: Three-legged OAuth 2.0 for user-consent apps; API access tokens as Bearer for machine-to-machine; separate tokens for Gov and EU regions."
+ },
+ {
+  "id": 80,
+  "app": "Harvest",
+  "oauth_for_rest_api": true,
+  "new_primary_auth": "OAuth2",
+  "checked_by": "knowledge",
+  "url": "",
+  "why": "Vendor documents a third-party OAuth2 authorization flow whose tokens work on the main API: OAuth2 authorization code (or implicit) with Harvest/Forecast product scopes; PATs require Harvest-Account-Id header."
+ },
+ {
+  "id": 86,
+  "app": "QuickBooks",
+  "oauth_for_rest_api": true,
+  "new_primary_auth": "OAuth2",
+  "checked_by": "knowledge",
+  "url": "",
+  "why": "Vendor documents a third-party OAuth2 authorization flow whose tokens work on the main API: OAuth 2.0 auth code with client ID/secret per app; rotating refresh tokens (~100 days); per-company realm ID; no per-user API keys."
+ },
+ {
+  "id": 87,
+  "app": "Xero",
+  "oauth_for_rest_api": true,
+  "new_primary_auth": "OAuth2",
+  "checked_by": "knowledge",
+  "url": "",
+  "why": "Vendor documents a third-party OAuth2 authorization flow whose tokens work on the main API: OAuth 2.0 authorization code (incl. PKCE) per tenant; custom connections (client credentials) for a single org."
+ },
+ {
+  "id": 88,
+  "app": "Brex",
+  "oauth_for_rest_api": true,
+  "new_primary_auth": "OAuth2",
+  "checked_by": "knowledge",
+  "url": "",
+  "why": "Vendor documents a third-party OAuth2 authorization flow whose tokens work on the main API: Admin-created scoped user tokens (Bearer, expire after 90 days unused); partner OAuth client ID/secret issued by Brex developer support."
+ },
+ {
+  "id": 89,
+  "app": "Ramp",
+  "oauth_for_rest_api": true,
+  "new_primary_auth": "OAuth2",
+  "checked_by": "knowledge",
+  "url": "",
+  "why": "Vendor documents a third-party OAuth2 authorization flow whose tokens work on the main API: OAuth 2.0 developer apps with scopes; client credentials grant for own business, authorization code for connected apps."
+ },
+ {
+  "id": 91,
+  "app": "NotebookLM",
+  "oauth_for_rest_api": true,
+  "new_primary_auth": "OAuth2",
+  "checked_by": "knowledge",
+  "url": "",
+  "why": "Vendor documents a third-party OAuth2 authorization flow whose tokens work on the main API: Google Cloud OAuth Bearer token (e.g. gcloud auth print-access-token); user needs an assigned NotebookLM Enterprise license and the Cloud NotebookLM User IAM ro"
+ },
+ {
+  "id": 92,
+  "app": "Otter AI",
+  "oauth_for_rest_api": false,
+  "new_primary_auth": "API key",
+  "checked_by": "knowledge",
+  "url": "",
+  "why": "Otter's OAuth 2.1 is only for its hosted MCP server (mcp.otter.ai); the Public API takes a workspace Bearer API key and has no OAuth flow."
+ },
+ {
+  "id": 93,
+  "app": "Fathom",
+  "oauth_for_rest_api": true,
+  "new_primary_auth": "OAuth2",
+  "checked_by": "fetched",
+  "url": "https://developers.fathom.ai/sdks/oauth.md",
+  "why": "OAuth apps installable by other users; docs say use the access_token in API requests (e.g. listMeetings)."
+ },
+ {
+  "id": 100,
+  "app": "Grain",
+  "oauth_for_rest_api": true,
+  "new_primary_auth": "OAuth2",
+  "checked_by": "fetched",
+  "url": "https://developers.grain.com/",
+  "why": "Overview documents PAT and points to other auth methods; OAuth page itself not retrievable. Prior notes say OAuth2 per-user tokens for integrations. Medium confidence."
+ }
+]

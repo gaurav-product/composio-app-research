@@ -1,0 +1,92 @@
+[
+ {
+  "id": 62,
+  "app": "Vercel",
+  "checks": {
+   "primary_auth": {"claimed": "Bearer token", "correct": true, "should_be": "Bearer token", "url": "https://vercel.com/docs/rest-api", "why": "REST API is called with access tokens (Authentication section: create/list auth tokens) sent as Bearer; OAuth exists for integrations/MCP but tokens are the documented REST path."},
+   "access": {"claimed": "self-serve-free", "correct": true, "should_be": "self-serve-free", "url": "https://vercel.com/docs/rest-api", "why": "Tokens can be created by any account incl. free Hobby; no approval needed for own-account use."},
+   "api_type": {"claimed": "[\"REST\",\"SDK/CLI only\"]", "correct": false, "should_be": "[\"REST\"]", "url": "https://vercel.com/docs/rest-api", "why": "A full REST API exists; an SDK and CLI wrap it, so 'SDK/CLI only' contradicts the REST entry and does not apply."},
+   "api_breadth": {"claimed": "broad", "correct": true, "should_be": "broad", "url": "https://vercel.com/docs/rest-api", "why": "Reference covers projects, deployments, domains, DNS, env vars, teams, access groups, edge config, logs, etc. with read/write."},
+   "official_mcp": {"claimed": "official", "correct": true, "should_be": "official", "url": "https://vercel.com/docs/mcp/vercel-mcp", "why": "Docs: 'Vercel MCP is Vercel's official MCP server', remote OAuth at https://mcp.vercel.com, all plans."},
+   "verdict": {"claimed": "ready", "correct": true, "should_be": "ready", "url": "https://vercel.com/docs/rest-api", "why": "Free self-serve tokens plus broad documented API."},
+   "main_blocker": {"claimed": "none", "correct": true, "should_be": "none", "url": "https://vercel.com/docs/rest-api", "why": "No gating found. (Note: Vercel MCP itself only admits CIMD or reviewed clients, but the REST API is unaffected.)"}
+  },
+  "evidence_urls_ok": true,
+  "notes": "Only error is the spurious 'SDK/CLI only' api_type entry."
+ },
+ {
+  "id": 64,
+  "app": "Cloudflare",
+  "checks": {
+   "primary_auth": {"claimed": "OAuth2", "correct": true, "should_be": "OAuth2", "url": "https://developers.cloudflare.com/fundamentals/oauth/create-an-oauth-client/", "why": "Self-managed OAuth clients launched 2026-06-03; public clients (after DNS domain verification) can be authorized by any Cloudflare user, which fits a third-party agent integration. API tokens (Bearer) remain the main alternative."},
+   "access": {"claimed": "self-serve-free", "correct": true, "should_be": "self-serve-free", "url": "https://developers.cloudflare.com/fundamentals/api/get-started/", "why": "Free-plan accounts can create API tokens and OAuth clients in the dashboard; no vendor review, only domain verification for public OAuth clients."},
+   "api_type": {"claimed": "[\"REST\"]", "correct": false, "should_be": "[\"REST\",\"GraphQL\"]", "url": "https://developers.cloudflare.com/analytics/graphql-api/", "why": "Cloudflare officially offers the GraphQL Analytics API in addition to the REST API; set comparison makes REST-only wrong."},
+   "api_breadth": {"claimed": "broad", "correct": true, "should_be": "broad", "url": "https://developers.cloudflare.com/api/", "why": "API covers zones, DNS, Workers, R2, KV, WAF, IAM etc., read and write."},
+   "official_mcp": {"claimed": "official", "correct": true, "should_be": "official", "url": "https://developers.cloudflare.com/agents/model-context-protocol/mcp-servers-for-cloudflare/", "why": "Cloudflare hosts the Cloudflare API MCP server at https://mcp.cloudflare.com/mcp (OAuth or API token) plus product-specific servers."},
+   "verdict": {"claimed": "ready", "correct": true, "should_be": "ready", "url": "https://developers.cloudflare.com/fundamentals/oauth/create-an-oauth-client/", "why": "Free self-serve credentials and broad API."},
+   "main_blocker": {"claimed": "none", "correct": true, "should_be": "none", "url": "https://developers.cloudflare.com/fundamentals/oauth/create-an-oauth-client/", "why": "Public OAuth needs only DNS TXT domain verification, not a vendor review."}
+  },
+  "evidence_urls_ok": true,
+  "notes": "Missing GraphQL in api_type."
+ },
+ {
+  "id": 67,
+  "app": "Snowflake",
+  "checks": {
+   "primary_auth": {"claimed": "OAuth2", "correct": true, "should_be": "OAuth2", "url": "https://docs.snowflake.com/en/developer-guide/sql-api/authenticating", "why": "SQL API accepts Snowflake OAuth / External OAuth bearer tokens, key-pair JWT, PAT; OAuth is the natural multi-user third-party method (also the managed MCP default). Key-pair JWT is a common alternative."},
+   "access": {"claimed": "self-serve-trial", "correct": true, "should_be": "self-serve-trial", "url": "https://docs.snowflake.com/en/user-guide/admin-trial-account", "why": "Self-serve trial lasting 30 days or until the free usage balance runs out; account is then suspended until upgraded to paid. No permanent free tier."},
+   "api_type": {"claimed": "[\"REST\",\"SDK/CLI only\"]", "correct": false, "should_be": "[\"REST\"]", "url": "https://docs.snowflake.com/en/developer-guide/sql-api/authenticating", "why": "SQL API and REST resource APIs exist; drivers/SDKs/CLI are additional, so 'SDK/CLI only' does not apply."},
+   "api_breadth": {"claimed": "broad", "correct": true, "should_be": "broad", "url": "https://docs.snowflake.com/en/developer-guide/sql-api/authenticating", "why": "SQL API can execute arbitrary SQL, so effectively all objects readable/writable."},
+   "official_mcp": {"claimed": "official", "correct": true, "should_be": "official", "url": "https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-mcp", "why": "Snowflake documents a 'Snowflake-managed MCP server' (OAuth/PAT). Release status not labelled on the page; link contains LIMITEDACCESS, so availability may be restricted."},
+   "verdict": {"claimed": "ready", "correct": true, "should_be": "ready", "url": "https://docs.snowflake.com/en/user-guide/admin-trial-account", "why": "Definition allows trial credentials for 'ready'. Borderline: ongoing use needs a paid account after 30 days, which a stricter read would call ready-with-friction."},
+   "main_blocker": {"claimed": "none", "correct": true, "should_be": "none", "url": "https://docs.snowflake.com/en/user-guide/admin-trial-account", "why": "Consistent with 'ready'; note post-trial paid requirement as a soft blocker."}
+  },
+  "evidence_urls_ok": true,
+  "notes": "api_type wrong. Verdict/main_blocker accepted under the literal definition but are arguable (paid after trial). Could not confirm managed MCP GA status (search budget exhausted)."
+ },
+ {
+  "id": 71,
+  "app": "Notion",
+  "checks": {
+   "primary_auth": {"claimed": "OAuth2", "correct": true, "should_be": "OAuth2", "url": "https://developers.notion.com/docs/authorization", "why": "Public connections use OAuth 2.0; internal tokens and PATs are for own-workspace use."},
+   "access": {"claimed": "self-serve-free", "correct": true, "should_be": "self-serve-free", "url": "https://developers.notion.com/docs/authorization", "why": "Free internal connection tokens are created instantly in the Developer portal. Caveat: docs caption says the public OAuth Authorization URL 'populates after a public connection is submitted for review'; whether staff approval gates OAuth is not stated."},
+   "api_type": {"claimed": "[\"REST\"]", "correct": true, "should_be": "[\"REST\"]", "url": "https://developers.notion.com/docs/authorization", "why": "Notion API is REST only."},
+   "api_breadth": {"claimed": "broad", "correct": true, "should_be": "broad", "url": "https://developers.notion.com/docs/authorization", "why": "Pages, databases/data sources, blocks, comments, users, search with read/write."},
+   "official_mcp": {"claimed": "official", "correct": true, "should_be": "official", "url": "https://developers.notion.com/guides/mcp/get-started-with-mcp", "why": "Notion's 'hosted, actively maintained server' at https://mcp.notion.com/mcp with OAuth."},
+   "verdict": {"claimed": "ready", "correct": true, "should_be": "ready", "url": "https://developers.notion.com/docs/authorization", "why": "Free self-serve credentials and broad API."},
+   "main_blocker": {"claimed": "none", "correct": true, "should_be": "none", "url": "https://developers.notion.com/docs/authorization", "why": "No hard blocker confirmed; possible public-connection review step should be checked by a human."}
+  },
+  "evidence_urls_ok": true,
+  "notes": "All fields hold. Flag: public OAuth connections appear to be 'submitted for review' before the Authorization URL is issued; if that is a vendor approval, access would become admin-approval and verdict ready-with-friction."
+ },
+ {
+  "id": 74,
+  "app": "Jira",
+  "checks": {
+   "primary_auth": {"claimed": "OAuth2", "correct": true, "should_be": "OAuth2", "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/", "why": "OAuth 2.0 (3LO) is the documented method for third-party apps; API tokens (Basic) for own scripts."},
+   "access": {"claimed": "self-serve-free", "correct": true, "should_be": "self-serve-free", "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/", "why": "OAuth apps are created self-serve in the developer console and sharing can be enabled without mandatory review (users see an 'not yet reviewed' warning); Jira has a free plan."},
+   "api_type": {"claimed": "[\"REST\"]", "correct": true, "should_be": "[\"REST\"]", "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/", "why": "Jira Cloud platform REST API v2/v3 (Atlassian GraphQL gateway is a separate cross-product API, not Jira's primary documented API)."},
+   "api_breadth": {"claimed": "broad", "correct": true, "should_be": "broad", "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/", "why": "Issues, projects, workflows, users, boards, sprints, comments etc. read/write."},
+   "official_mcp": {"claimed": "official", "correct": true, "should_be": "official", "url": "https://support.atlassian.com/atlassian-rovo-mcp-server/docs/getting-started-with-the-atlassian-remote-mcp-server/", "why": "Atlassian Rovo MCP server hosted at https://mcp.atlassian.com/v2/mcp (OAuth 2.1), covers Jira."},
+   "verdict": {"claimed": "ready", "correct": true, "should_be": "ready", "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/", "why": "Free self-serve OAuth and broad API."},
+   "main_blocker": {"claimed": "none", "correct": true, "should_be": "none", "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/", "why": "Review is optional; only an unreviewed-app warning is shown."}
+  },
+  "evidence_urls_ok": true,
+  "notes": "Arguable point: Atlassian GraphQL Gateway exists, but it is not Jira's primary API; kept REST."
+ },
+ {
+  "id": 80,
+  "app": "Harvest",
+  "checks": {
+   "primary_auth": {"claimed": "OAuth2", "correct": true, "should_be": "OAuth2", "url": "https://help.getharvest.com/api-v2/authentication-api/authentication/authentication/", "why": "OAuth2 (authorization code / implicit) is for integrations used by other users; PATs for own scripts."},
+   "access": {"claimed": "self-serve-free", "correct": true, "should_be": "self-serve-free", "url": "https://www.getharvest.com/pricing", "why": "Permanent free plan (1 seat, 2 projects); OAuth apps and PATs are created self-serve in Harvest ID Developers section with no approval step. Pricing page does not explicitly state API on free plan."},
+   "api_type": {"claimed": "[\"REST\"]", "correct": true, "should_be": "[\"REST\"]", "url": "https://help.getharvest.com/api-v2/authentication-api/authentication/authentication/", "why": "Harvest API v2 is REST/JSON."},
+   "api_breadth": {"claimed": "broad", "correct": true, "should_be": "broad", "url": "https://help.getharvest.com/api-v2/authentication-api/authentication/authentication/", "why": "Time entries, projects, tasks, clients, invoices, estimates, expenses, users, reports."},
+   "official_mcp": {"claimed": "official", "correct": true, "should_be": "official", "url": "https://support.getharvest.com/hc/en-us/articles/46293697226381-Harvest-MCP", "why": "Harvest help center documents a remote MCP server at https://api.harvestapp.com/mcp with OAuth, on Harvest's own domain."},
+   "verdict": {"claimed": "ready", "correct": true, "should_be": "ready", "url": "https://help.getharvest.com/api-v2/authentication-api/authentication/authentication/", "why": "Free self-serve credentials and broad API."},
+   "main_blocker": {"claimed": "none", "correct": true, "should_be": "none", "url": "https://help.getharvest.com/api-v2/authentication-api/authentication/authentication/", "why": "No gating found."}
+  },
+  "evidence_urls_ok": true,
+  "notes": "All fields confirmed."
+ }
+]

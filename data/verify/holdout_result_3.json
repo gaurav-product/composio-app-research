@@ -1,0 +1,77 @@
+[
+  {
+    "id": 70,
+    "app": "Sentry",
+    "checks": {
+      "primary_auth": {"claimed": "OAuth2", "correct": true, "should_be": "OAuth2", "url": "https://docs.sentry.io/api/auth/", "why": "Docs list OAuth2 (auth code + PKCE, refresh tokens, device flow) for third-party apps acting on behalf of users; auth tokens are for internal integrations."},
+      "access": {"claimed": "self-serve-trial", "correct": true, "should_be": "self-serve-trial", "url": "https://sentry.io/pricing/", "why": "Pricing page lists API as 'No' on the free Developer plan (from Team up); new orgs get a 14-day Business trial (docs.sentry.io/pricing/), so the only free path to the API is the trial."},
+      "api_type": {"claimed": ["REST"], "correct": true, "should_be": ["REST"], "url": "https://docs.sentry.io/api/", "why": "Public web API is REST."},
+      "api_breadth": {"claimed": "broad", "correct": true, "should_be": "broad", "url": "https://docs.sentry.io/api/", "why": "Organizations, projects, issues, events, releases, teams, alerts, monitors etc. are readable/writable."},
+      "official_mcp": {"claimed": "official", "correct": true, "should_be": "official", "url": "https://mcp.sentry.dev/", "why": "docs.sentry.io/product/sentry-mcp redirects to Sentry-hosted mcp.sentry.dev (OAuth) with local mode via Sentry CLI."},
+      "verdict": {"claimed": "ready", "correct": true, "should_be": "ready", "url": "https://sentry.io/pricing/", "why": "Matches strict definition (trial credentials + broad API), though persistent use needs a paid plan."},
+      "main_blocker": {"claimed": "none", "correct": false, "should_be": "paid plan", "url": "https://sentry.io/pricing/", "why": "API is excluded from the free Developer plan; after the 14-day trial a Team plan or higher is needed for API access."}
+    },
+    "evidence_urls_ok": true,
+    "notes": "Key finding: Sentry pricing page marks API as not available on the free Developer plan."
+  },
+  {
+    "id": 78,
+    "app": "Coda",
+    "checks": {
+      "primary_auth": {"claimed": "API key", "correct": true, "should_be": "API key", "url": "https://coda.io/developers/apis/v1", "why": "Only per-user API tokens from My account (sent as Bearer); no OAuth documented for the REST API."},
+      "access": {"claimed": "self-serve-free", "correct": true, "should_be": "self-serve-free", "url": "https://coda.io/developers/apis/v1", "why": "Docs state the API is free in free and paid workspaces."},
+      "api_type": {"claimed": ["REST"], "correct": true, "should_be": ["REST"], "url": "https://coda.io/developers/apis/v1", "why": "REST API v1."},
+      "api_breadth": {"claimed": "broad", "correct": true, "should_be": "broad", "url": "https://coda.io/developers/apis/v1", "why": "Docs (create/copy/share/publish), pages, tables, formulas, controls, rows CRUD/upsert."},
+      "official_mcp": {"claimed": "official", "correct": null, "should_be": "", "url": "https://coda.io/developers/apis/v1", "why": "API docs do not mention MCP; coda.io/mcp and help-center pages were blocked or failed to load and web search quota was exhausted, so unconfirmable."},
+      "verdict": {"claimed": "ready-with-friction", "correct": false, "should_be": "ready", "url": "https://coda.io/developers/apis/v1", "why": "Free self-serve credentials plus broad API meets 'ready'; lack of OAuth is not one of the listed friction categories (paid plan, approval, narrow API, strict quotas). Arguable, since per-user tokens are awkward for multi-customer agents."},
+      "main_blocker": {"claimed": "other: no OAuth for REST API (per-user tokens only); rebrand to Superhuman Docs in progress", "correct": false, "should_be": "none", "url": "https://coda.io/developers/apis/v1", "why": "No-OAuth is confirmed but is a design note rather than a blocker; the Superhuman rebrand is not mentioned on the API docs page. Arguable."}
+    },
+    "evidence_urls_ok": true,
+    "notes": "Several coda.io pages are robots-disallowed for the fetcher; MCP claim needs a human check."
+  },
+  {
+    "id": 88,
+    "app": "Brex",
+    "checks": {
+      "primary_auth": {"claimed": "OAuth2", "correct": true, "should_be": "OAuth2", "url": "https://developer.brex.com/docs/partner_authentication/", "why": "Multi-customer integrations use partner OAuth (client ID/secret); single-company use is admin-created user tokens. Brex MCP also supports OAuth with DCR."},
+      "access": {"claimed": "partner-gated", "correct": true, "should_be": "partner-gated", "url": "https://developer.brex.com/docs/partner_authentication/", "why": "Partner OAuth client credentials are issued only by contacting Brex developer support; self-serve tokens require being a Brex customer admin."},
+      "api_type": {"claimed": ["REST"], "correct": true, "should_be": ["REST"], "url": "https://developer.brex.com/", "why": "REST APIs plus webhooks."},
+      "api_breadth": {"claimed": "moderate", "correct": false, "should_be": "broad", "url": "https://developer.brex.com/", "why": "Accounting, budgets, expenses (incl. receipts), fields, onboarding, payments (vendors, ACH/wires/checks), team (users, cards, departments, locations), transactions, travel, webhooks: most core objects readable and writable. Arguable."},
+      "official_mcp": {"claimed": "official", "correct": true, "should_be": "official", "url": "https://developer.brex.com/docs/mcp", "why": "Brex-hosted MCP at https://api.brex.com/mcp (beta), OAuth or API token."},
+      "verdict": {"claimed": "ready-with-friction", "correct": false, "should_be": "needs-outreach", "url": "https://developer.brex.com/docs/partner_authentication/", "why": "With access partner-gated and blocker 'partnership', the definitions map to needs-outreach; claim is internally inconsistent. (The MCP's OAuth+DCR may offer a non-partner path, worth a human check.)"},
+      "main_blocker": {"claimed": "partnership", "correct": true, "should_be": "partnership", "url": "https://developer.brex.com/docs/partner_authentication/", "why": "Partner credentials require contacting Brex."}
+    },
+    "evidence_urls_ok": true,
+    "notes": ""
+  },
+  {
+    "id": 95,
+    "app": "Reducto",
+    "checks": {
+      "primary_auth": {"claimed": "API key", "correct": true, "should_be": "API key", "url": "https://docs.reducto.ai/quickstart", "why": "API keys created in Studio, sent as Bearer; no OAuth for the API."},
+      "access": {"claimed": "self-serve-free", "correct": true, "should_be": "self-serve-free", "url": "https://reducto.ai/pricing", "why": "Standard plan listed as Free with $150 free usage, then pay-as-you-go."},
+      "api_type": {"claimed": ["REST"], "correct": true, "should_be": ["REST"], "url": "https://docs.reducto.ai/", "why": "REST endpoints with SDKs."},
+      "api_breadth": {"claimed": "moderate", "correct": true, "should_be": "moderate", "url": "https://docs.reducto.ai/", "why": "Parse, extract, split, classify, edit, upload: few endpoints but they cover the whole product; moderate is a reasonable middle."},
+      "official_mcp": {"claimed": "official", "correct": true, "should_be": "official", "url": "https://docs.reducto.ai/mcp-server", "why": "Reducto hosts https://mcp.reducto.ai/mcp and publishes mcp-server-reducto."},
+      "verdict": {"claimed": "ready", "correct": true, "should_be": "ready", "url": "https://reducto.ai/pricing", "why": "Free credits plus documented API."},
+      "main_blocker": {"claimed": "none", "correct": true, "should_be": "none", "url": "https://reducto.ai/pricing", "why": "No gating found."}
+    },
+    "evidence_urls_ok": true,
+    "notes": "Free usage is a one-time credit, not a recurring free tier."
+  },
+  {
+    "id": 98,
+    "app": "Mermaid CLI",
+    "checks": {
+      "primary_auth": {"claimed": "None", "correct": true, "should_be": "None", "url": "https://github.com/mermaid-js/mermaid-cli", "why": "Local npm/Docker CLI, no credentials."},
+      "access": {"claimed": "self-serve-free", "correct": true, "should_be": "self-serve-free", "url": "https://github.com/mermaid-js/mermaid-cli", "why": "Open source, free install."},
+      "api_type": {"claimed": ["SDK/CLI only"], "correct": true, "should_be": ["SDK/CLI only"], "url": "https://github.com/mermaid-js/mermaid-cli", "why": "mmdc CLI (plus Node run function); no web API."},
+      "api_breadth": {"claimed": "narrow", "correct": true, "should_be": "narrow", "url": "https://github.com/mermaid-js/mermaid-cli", "why": "Renders diagrams to SVG/PNG/PDF and transforms Markdown."},
+      "official_mcp": {"claimed": "official", "correct": false, "should_be": "none-found", "url": "https://mermaid.ai/docs/ai/mcp-server", "why": "mermaid-cli repo mentions no MCP. The official Mermaid MCP (mcp.mermaid.ai) is published by Mermaid Chart for its account service (OAuth 2.1/token login), not for mermaid-cli. Arguable: 'official' holds only if Mermaid Chart counts as the vendor."},
+      "verdict": {"claimed": "ready", "correct": true, "should_be": "ready", "url": "https://github.com/mermaid-js/mermaid-cli", "why": "Free, no auth, a usable local tool, though narrow."},
+      "main_blocker": {"claimed": "none", "correct": true, "should_be": "none", "url": "https://github.com/mermaid-js/mermaid-cli", "why": "No blocker."}
+    },
+    "evidence_urls_ok": true,
+    "notes": "Narrow scope might argue for ready-with-friction, but a local CLI with no auth is trivially buildable."
+  }
+]

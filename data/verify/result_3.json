@@ -1,0 +1,92 @@
+[
+ {
+  "id": 42,
+  "app": "WooCommerce",
+  "checks": {
+   "primary_auth": {"claimed": "API key", "correct": true, "should_be": "API key", "url": "https://woocommerce.github.io/woocommerce-rest-api-docs/", "why": "REST API uses consumer key/secret pairs generated in WooCommerce > Settings > Advanced > REST API (Basic over HTTPS, OAuth 1.0a one-legged over HTTP)."},
+   "access": {"claimed": "self-serve-free", "correct": true, "should_be": "self-serve-free", "url": "https://woocommerce.github.io/woocommerce-rest-api-docs/", "why": "Free open-source plugin; any developer can install it on a WordPress site and generate read/write keys with no vendor involvement."},
+   "api_type": {"claimed": "REST", "correct": true, "should_be": "REST", "url": "https://woocommerce.github.io/woocommerce-rest-api-docs/", "why": "Documented API is REST only; no official GraphQL API in the docs."},
+   "api_breadth": {"claimed": "broad", "correct": true, "should_be": "broad", "url": "https://woocommerce.github.io/woocommerce-rest-api-docs/", "why": "CRUD on products, variations, orders, refunds, customers, coupons, taxes, shipping zones, settings, webhooks, payment gateways, plus reports."},
+   "official_mcp": {"claimed": "official", "correct": true, "should_be": "official", "url": "https://developer.woocommerce.com/docs/features/mcp/", "why": "WooCommerce's own developer docs document its MCP integration (abilities for products and orders) served via the WordPress MCP Adapter plugin; labelled Developer Preview and uses WordPress Application Passwords, not REST keys."},
+   "verdict": {"claimed": "ready", "correct": true, "should_be": "ready", "url": "https://woocommerce.github.io/woocommerce-rest-api-docs/", "why": "Free self-serve credentials and a broad documented API."},
+   "main_blocker": {"claimed": "none", "correct": true, "should_be": "none", "url": "https://woocommerce.github.io/woocommerce-rest-api-docs/", "why": "No paywall or approval step. Practical friction is only per-store self-hosted base URLs."}
+  },
+  "evidence_urls_ok": true,
+  "notes": "The MCP is a Developer Preview; the old /wp-json/woocommerce/mcp endpoint was removed in WooCommerce 11.3 in favour of the MCP Adapter endpoint."
+ },
+ {
+  "id": 47,
+  "app": "Ecwid",
+  "checks": {
+   "primary_auth": {"claimed": "Bearer token", "correct": false, "should_be": "OAuth2", "url": "https://docs.ecwid.com/get-started/api-glossary", "why": "Arguable. Requests carry the access token as a Bearer header, and a single-store custom app gets a secret_token directly. But a third-party integration connecting many merchants' stores uses a public app whose per-store tokens come from Ecwid's OAuth flow (client_id/client_secret, scopes). Bearer is the transport, OAuth2 is the integration auth."},
+   "access": {"claimed": "paid-plan", "correct": false, "should_be": "admin-approval", "url": "https://docs.ecwid.com/get-started/set-up-your-dev-environment-in-ecwid", "why": "Arguable. The docs say only stores on paid plans can access the API, but Ecwid offers developers a free upgrade to a paid plan for a test store on request to support (for integrations, public apps, client customizations). So there is a free path, gated by a manual vendor step, not strictly 'no free path'."},
+   "api_type": {"claimed": "REST", "correct": true, "should_be": "REST", "url": "https://docs.ecwid.com/llms.txt", "why": "REST API (plus a storefront JS API, which is not a server API for agents)."},
+   "api_breadth": {"claimed": "moderate", "correct": false, "should_be": "broad", "url": "https://docs.ecwid.com/llms.txt", "why": "The REST reference covers the store profile, orders (statuses, abandoned carts, subscriptions), products (variations, attributes, reviews, media), categories, customers and groups, discounts and coupons, shipping and payment options, staff, domains and batch requests. Most core objects are readable and writable."},
+   "official_mcp": {"claimed": "community-only", "correct": true, "should_be": "community-only", "url": "https://docs.ecwid.com/llms.txt", "why": "Ecwid's docs index shows no MCP server; available MCPs are third-party (Zapier, Pipedream, viaSocket, Vinkius, etc.)."},
+   "verdict": {"claimed": "ready-with-friction", "correct": true, "should_be": "ready-with-friction", "url": "https://docs.ecwid.com/get-started/set-up-your-dev-environment-in-ecwid", "why": "Buildable today; the hurdle is a paid plan or a support-granted free dev upgrade, and public apps need App Market listing."},
+   "main_blocker": {"claimed": "paid plan", "correct": false, "should_be": "app review/approval", "url": "https://docs.ecwid.com/get-started/set-up-your-dev-environment-in-ecwid", "why": "Arguable. Developers can get a free plan upgrade from support, so the real gate is a manual vendor step, plus App Market review for a multi-store public app. 'paid plan' is defensible for an ordinary merchant."}
+  },
+  "evidence_urls_ok": true,
+  "notes": "The api-docs.ecwid.com URLs now 302-redirect to docs.ecwid.com. The Bearer header is confirmed at docs.ecwid.com/get-started/make-your-first-api-request."
+ },
+ {
+  "id": 49,
+  "app": "Amazon Selling Partner",
+  "checks": {
+   "primary_auth": {"claimed": "OAuth2", "correct": true, "should_be": "OAuth2", "url": "https://developer-docs.amazon/sp-api/docs/register-as-a-public-developer.md", "why": "Public developers must get each seller's authorization through OAuth (Login with Amazon); private apps self-authorize to get a refresh token."},
+   "access": {"claimed": "admin-approval", "correct": true, "should_be": "admin-approval", "url": "https://developer-docs.amazon/sp-api/docs/register-as-a-public-developer.md", "why": "Amazon reviews every developer profile (AUP/DPP compliance, security); restricted PII roles add business verification and a security assessment."},
+   "api_type": {"claimed": "REST", "correct": true, "should_be": "REST", "url": "https://developer-docs.amazon/llms.txt", "why": "SP-API is a REST API family."},
+   "api_breadth": {"claimed": "broad", "correct": true, "should_be": "broad", "url": "https://developer-docs.amazon/llms.txt", "why": "Covers orders, listings, catalog, pricing, FBA inbound/inventory, reports, feeds, notifications, finances and more, with read and write."},
+   "official_mcp": {"claimed": "official", "correct": true, "should_be": "official", "url": "https://github.com/amzn/selling-partner-api-samples", "why": "Amazon publishes the @amazon-sp-api-release/sp-api-dev-mcp package (Dev Assistant and Workflow Builder) under the amzn GitHub org; a third-party roundup also reports it can make live SP-API calls, and that Amazon has a Selling Partner connector in beta. Caveat: the repo calls the samples 'not supported products'."},
+   "verdict": {"claimed": "ready-with-friction", "correct": true, "should_be": "ready-with-friction", "url": "https://developer-docs.amazon/sp-api/docs/register-as-a-public-developer.md", "why": "Buildable, but gated by Amazon's developer registration and review."},
+   "main_blocker": {"claimed": "app review/approval", "correct": true, "should_be": "app review/approval", "url": "https://developer-docs.amazon/sp-api/docs/register-as-a-public-developer.md", "why": "Developer profile review, plus a public website and an Appstore listing for public apps."}
+  },
+  "evidence_urls_ok": true,
+  "notes": "developer-docs.amazon.com now redirects to developer-docs.amazon. Whether the MCP makes live API calls and the Selling Partner connector beta come from a third-party roundup (novadata.io), not an Amazon page. Couldn't read the Medium article on this."
+ },
+ {
+  "id": 51,
+  "app": "DataForSEO",
+  "checks": {
+   "primary_auth": {"claimed": "Basic", "correct": true, "should_be": "Basic", "url": "https://docs.dataforseo.com/v3/auth/", "why": "Docs: 'Basic authentication is the only way to access DataForSEO API' (API login + password)."},
+   "access": {"claimed": "self-serve-free", "correct": true, "should_be": "self-serve-free", "url": "https://dataforseo.com/pricing", "why": "Free account gives credentials, a $1 trial credit (non-expiring balance) and a free Sandbox returning sample responses."},
+   "api_type": {"claimed": "REST", "correct": true, "should_be": "REST", "url": "https://docs.dataforseo.com/v3/auth/", "why": "REST/JSON v3 API."},
+   "api_breadth": {"claimed": "broad", "correct": true, "should_be": "broad", "url": "https://dataforseo.com/pricing", "why": "Many API families (SERP, Keywords Data, Labs, Backlinks, OnPage, Domain Analytics, Content, Merchant, Business Data, AI Optimization); it is a data/read API by nature, with task-posting endpoints."},
+   "official_mcp": {"claimed": "official", "correct": true, "should_be": "official", "url": "https://github.com/dataforseo/mcp-server-typescript", "why": "Published under the dataforseo GitHub org, with a hosted remote endpoint at mcp.dataforseo.com/v3/mcp; the pricing FAQ refers to using credit via MCP."},
+   "verdict": {"claimed": "ready", "correct": true, "should_be": "ready", "url": "https://dataforseo.com/pricing", "why": "Free self-serve credentials and sandbox with a broad API."},
+   "main_blocker": {"claimed": "none", "correct": true, "should_be": "none", "url": "https://dataforseo.com/pricing", "why": "No approval step. Real use is pay-as-you-go with a $50 minimum top-up, but sandbox and trial credit allow building without paying."}
+  },
+  "evidence_urls_ok": true,
+  "notes": ""
+ },
+ {
+  "id": 52,
+  "app": "SE Ranking",
+  "checks": {
+   "primary_auth": {"claimed": "API key", "correct": true, "should_be": "API key", "url": "https://seranking.com/api.html", "why": "API key copied from Settings > API in the account."},
+   "access": {"claimed": "self-serve-trial", "correct": true, "should_be": "self-serve-trial", "url": "https://seranking.com/api.html", "why": "Free trial with no credit card, and the API is testable in the trial account; after that a paid plan, API add-on or pay-as-you-go deposit ($50 minimum) is required."},
+   "api_type": {"claimed": "REST", "correct": true, "should_be": "REST", "url": "https://seranking.com/api.html", "why": "REST Data API and Project API."},
+   "api_breadth": {"claimed": "broad", "correct": true, "should_be": "broad", "url": "https://seranking.com/api.html", "why": "The Data API covers keywords, backlinks, domains, SERP, audits and AI visibility; the Project API manages projects, rank tracking, keyword groups and competitors."},
+   "official_mcp": {"claimed": "official", "correct": true, "should_be": "official", "url": "https://seranking.com/api.html", "why": "SE Ranking's own API page advertises its MCP server, included in every plan, for Claude, Codex, Gemini and Cursor."},
+   "verdict": {"claimed": "ready", "correct": true, "should_be": "ready", "url": "https://seranking.com/api.html", "why": "By definition, trial credentials plus a broad API count as ready."},
+   "main_blocker": {"claimed": "none", "correct": true, "should_be": "none", "url": "https://seranking.com/api.html", "why": "Consistent with the 'ready' definition; note that ongoing use after the trial is paid."}
+  },
+  "evidence_urls_ok": true,
+  "notes": "Couldn't fetch the GitHub repo seranking/seo-data-api-mcp-server; official status rests on the vendor's API page. Borderline: once the trial ends, access is paid-only."
+ },
+ {
+  "id": 57,
+  "app": "Bright Data",
+  "checks": {
+   "primary_auth": {"claimed": "Bearer token", "correct": true, "should_be": "Bearer token", "url": "https://docs.brightdata.com/api-reference/authentication", "why": "'Authorization: Bearer <token>' where the token is the account API key."},
+   "access": {"claimed": "self-serve-free", "correct": true, "should_be": "self-serve-free", "url": "https://github.com/brightdata/brightdata-mcp", "why": "5,000 free requests per month, renewing monthly, with no credit card; the API token comes from account settings."},
+   "api_type": {"claimed": "REST", "correct": true, "should_be": "REST", "url": "https://docs.brightdata.com/api-reference/authentication", "why": "REST API (proxy endpoints aside)."},
+   "api_breadth": {"claimed": "broad", "correct": true, "should_be": "broad", "url": "https://docs.brightdata.com/api-reference/authentication", "why": "Web Unlocker, SERP API, Scraper/Datasets APIs, browser, plus account and zone management."},
+   "official_mcp": {"claimed": "official", "correct": true, "should_be": "official", "url": "https://github.com/brightdata/brightdata-mcp", "why": "Published under the brightdata org, with a hosted endpoint at mcp.brightdata.com/mcp."},
+   "verdict": {"claimed": "ready", "correct": true, "should_be": "ready", "url": "https://github.com/brightdata/brightdata-mcp", "why": "Free self-serve tier and a broad API."},
+   "main_blocker": {"claimed": "none", "correct": true, "should_be": "none", "url": "https://github.com/brightdata/brightdata-mcp", "why": "No approval step; usage beyond the free tier is paid."}
+  },
+  "evidence_urls_ok": true,
+  "notes": "The free tier is documented in the MCP repo README; the auth page itself doesn't mention a free tier."
+ }
+]

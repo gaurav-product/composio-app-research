@@ -1,0 +1,87 @@
+[
+ {
+  "id": 81,
+  "app": "Stripe",
+  "category": "Finance and Fintech",
+  "primary_auth": "API key",
+  "access": "self-serve-free",
+  "api_type": [
+   "REST"
+  ],
+  "api_breadth": "broad",
+  "official_mcp": "official",
+  "verdict": "ready",
+  "main_blocker": "none"
+ },
+ {
+  "id": 82,
+  "app": "Plaid",
+  "category": "Finance and Fintech",
+  "primary_auth": "API key",
+  "access": "self-serve-free",
+  "api_type": [
+   "REST"
+  ],
+  "api_breadth": "broad",
+  "official_mcp": "official",
+  "verdict": "ready-with-friction",
+  "main_blocker": "app review/approval"
+ },
+ {
+  "id": 84,
+  "app": "Paygent Connect",
+  "category": "Finance and Fintech",
+  "primary_auth": "API key",
+  "access": "partner-gated",
+  "api_type": [
+   "REST"
+  ],
+  "api_breadth": "unknown",
+  "official_mcp": "none-found",
+  "verdict": "needs-outreach",
+  "main_blocker": "partnership"
+ },
+ {
+  "id": 93,
+  "app": "Fathom",
+  "category": "AI, Research and Media-native",
+  "primary_auth": "OAuth2",
+  "access": "self-serve-free",
+  "api_type": [
+   "REST"
+  ],
+  "api_breadth": "narrow",
+  "official_mcp": "official",
+  "verdict": "ready-with-friction",
+  "main_blocker": "other: API is mostly read-only (meetings, transcripts, summaries, teams, webhooks)"
+ },
+ {
+  "id": 96,
+  "app": "Devin",
+  "category": "AI, Research and Media-native",
+  "primary_auth": "Bearer token",
+  "access": "paid-plan",
+  "api_type": [
+   "REST"
+  ],
+  "api_breadth": "broad",
+  "official_mcp": "official",
+  "verdict": "ready-with-friction",
+  "main_blocker": "paid plan"
+ },
+ {
+  "id": 97,
+  "app": "higgsfield",
+  "category": "AI, Research and Media-native",
+  "primary_auth": "API key",
+  "access": "paid-plan",
+  "api_type": [
+   "REST",
+   "SDK/CLI only"
+  ],
+  "api_breadth": "moderate",
+  "official_mcp": "official",
+  "verdict": "ready-with-friction",
+  "main_blocker": "paid plan"
+ }
+]

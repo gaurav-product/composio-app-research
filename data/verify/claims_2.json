@@ -1,0 +1,90 @@
+[
+ {
+  "id": 21,
+  "app": "Slack",
+  "category": "Communications and Messaging",
+  "primary_auth": "OAuth2",
+  "access": "self-serve-free",
+  "api_type": [
+   "REST",
+   "WebSocket"
+  ],
+  "api_breadth": "broad",
+  "official_mcp": "official",
+  "verdict": "ready-with-friction",
+  "main_blocker": "rate limits/quotas"
+ },
+ {
+  "id": 24,
+  "app": "Lark (Larksuite)",
+  "category": "Communications and Messaging",
+  "primary_auth": "OAuth2",
+  "access": "admin-approval",
+  "api_type": [
+   "REST",
+   "WebSocket"
+  ],
+  "api_breadth": "broad",
+  "official_mcp": "official",
+  "verdict": "ready-with-friction",
+  "main_blocker": "app review/approval"
+ },
+ {
+  "id": 26,
+  "app": "Discord",
+  "category": "Communications and Messaging",
+  "primary_auth": "OAuth2",
+  "access": "self-serve-free",
+  "api_type": [
+   "REST",
+   "WebSocket"
+  ],
+  "api_breadth": "broad",
+  "official_mcp": "community-only",
+  "verdict": "ready-with-friction",
+  "main_blocker": "app review/approval"
+ },
+ {
+  "id": 31,
+  "app": "Google Ads",
+  "category": "Marketing, Ads, Email and Social",
+  "primary_auth": "OAuth2",
+  "access": "admin-approval",
+  "api_type": [
+   "REST",
+   "gRPC"
+  ],
+  "api_breadth": "broad",
+  "official_mcp": "official",
+  "verdict": "ready-with-friction",
+  "main_blocker": "app review/approval"
+ },
+ {
+  "id": 37,
+  "app": "systeme.io",
+  "category": "Marketing, Ads, Email and Social",
+  "primary_auth": "API key",
+  "access": "self-serve-free",
+  "api_type": [
+   "REST"
+  ],
+  "api_breadth": "broad",
+  "official_mcp": "official",
+  "verdict": "ready",
+  "main_blocker": "none"
+ },
+ {
+  "id": 40,
+  "app": "SendGrid",
+  "category": "Marketing, Ads, Email and Social",
+  "primary_auth": "API key",
+  "access": "self-serve-trial",
+  "api_type": [
+   "REST"
+  ],
+  "api_breadth": "broad",
+  "official_mcp": "community-only",
+  "verdict": "ready",
+  "main_blocker": "none"
+ }
+]

@@ -1,0 +1,87 @@
+[
+ {
+  "id": 1,
+  "app": "Salesforce",
+  "category": "CRM and Sales",
+  "primary_auth": "OAuth2",
+  "access": "self-serve-free",
+  "api_type": [
+   "REST",
+   "SOAP"
+  ],
+  "api_breadth": "broad",
+  "official_mcp": "official",
+  "verdict": "ready",
+  "main_blocker": "none"
+ },
+ {
+  "id": 2,
+  "app": "HubSpot",
+  "category": "CRM and Sales",
+  "primary_auth": "OAuth2",
+  "access": "self-serve-free",
+  "api_type": [
+   "REST"
+  ],
+  "api_breadth": "broad",
+  "official_mcp": "official",
+  "verdict": "ready",
+  "main_blocker": "none"
+ },
+ {
+  "id": 9,
+  "app": "Copper",
+  "category": "CRM and Sales",
+  "primary_auth": "OAuth2",
+  "access": "admin-approval",
+  "api_type": [
+   "REST"
+  ],
+  "api_breadth": "moderate",
+  "official_mcp": "none-found",
+  "verdict": "ready-with-friction",
+  "main_blocker": "app review/approval"
+ },
+ {
+  "id": 13,
+  "app": "Freshdesk",
+  "category": "Support and Helpdesk",
+  "primary_auth": "API key",
+  "access": "self-serve-trial",
+  "api_type": [
+   "REST"
+  ],
+  "api_breadth": "broad",
+  "official_mcp": "official",
+  "verdict": "ready",
+  "main_blocker": "none"
+ },
+ {
+  "id": 15,
+  "app": "Pylon",
+  "category": "Support and Helpdesk",
+  "primary_auth": "Bearer token",
+  "access": "partner-gated",
+  "api_type": [
+   "REST"
+  ],
+  "api_breadth": "unknown",
+  "official_mcp": "official",
+  "verdict": "needs-outreach",
+  "main_blocker": "other: sales-led signup, no self-serve account or trial"
+ },
+ {
+  "id": 19,
+  "app": "Gorgias",
+  "category": "Support and Helpdesk",
+  "primary_auth": "OAuth2",
+  "access": "admin-approval",
+  "api_type": [
+   "REST"
+  ],
+  "api_breadth": "broad",
+  "official_mcp": "official",
+  "verdict": "ready-with-friction",
+  "main_blocker": "app review/approval"
+ }
+]

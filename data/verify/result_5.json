@@ -1,0 +1,92 @@
+[
+ {
+  "id": 81,
+  "app": "Stripe",
+  "checks": {
+   "primary_auth": {"claimed": "API key", "correct": true, "should_be": "API key", "url": "https://docs.stripe.com/mcp", "why": "Stripe API authenticates with secret/restricted (now agent) API keys as bearer; OAuth exists for MCP/Stripe Apps but API key is the standard integration credential."},
+   "access": {"claimed": "self-serve-free", "correct": true, "should_be": "self-serve-free", "url": "https://docs.stripe.com/mcp", "why": "Any developer can sign up and use free sandboxes/test mode with keys; docs reference sandboxes for MCP and API keys."},
+   "api_type": {"claimed": ["REST"], "correct": true, "should_be": ["REST"], "url": "https://docs.stripe.com/mcp", "why": "Stripe API (v1 and v2) is REST; no official GraphQL/gRPC public API."},
+   "api_breadth": {"claimed": "broad", "correct": true, "should_be": "broad", "url": "https://docs.stripe.com/mcp", "why": "Customers, charges, invoices, subscriptions, products, prices, refunds, disputes, payouts, etc. all readable/writable."},
+   "official_mcp": {"claimed": "official", "correct": true, "should_be": "official", "url": "https://docs.stripe.com/mcp", "why": "Stripe hosts https://mcp.stripe.com with OAuth or agent API key auth."},
+   "verdict": {"claimed": "ready", "correct": true, "should_be": "ready", "url": "https://docs.stripe.com/mcp", "why": "Free self-serve sandbox credentials plus broad API."},
+   "main_blocker": {"claimed": "none", "correct": true, "should_be": "none", "url": "https://docs.stripe.com/mcp", "why": "No gating; note MCP will reject non-agent restricted/full secret keys from 11 Jan 2027 (migration, not a blocker)."}
+  },
+  "evidence_urls_ok": true,
+  "notes": "Stripe MCP to stop accepting full-access secret keys and non-agent restricted keys from 2027-01-11; use agent API keys or OAuth."
+ },
+ {
+  "id": 82,
+  "app": "Plaid",
+  "checks": {
+   "primary_auth": {"claimed": "API key", "correct": true, "should_be": "API key", "url": "https://plaid.com/docs/quickstart/glossary/", "why": "Plaid API uses client_id + secret (API key style) per environment; Link tokens are per end user."},
+   "access": {"claimed": "self-serve-free", "correct": true, "should_be": "self-serve-free", "url": "https://support.plaid.com/hc/en-us/articles/16110110883479-How-are-Sandbox-Production-Trial-plan-and-Limited-Production-different", "why": "Sandbox is free with full API and no approval; Trial plan (real data, 10 Items) is free and auto-approved for most US/CA developers. Full Production needs approval and is paid."},
+   "api_type": {"claimed": ["REST"], "correct": true, "should_be": ["REST"], "url": "https://plaid.com/docs/", "why": "JSON-over-HTTPS POST REST API."},
+   "api_breadth": {"claimed": "broad", "correct": true, "should_be": "broad", "url": "https://plaid.com/docs/", "why": "Wide product coverage (Auth, Transactions, Identity, Balance, Investments, Liabilities, Transfer, etc.)."},
+   "official_mcp": {"claimed": "official", "correct": true, "should_be": "official", "url": "https://plaid.com/docs/resources/mcp/", "why": "Plaid-hosted Dashboard MCP at https://api.dashboard.plaid.com/mcp/ (Production diagnostics/analytics only; needs Production approval)."},
+   "verdict": {"claimed": "ready-with-friction", "correct": true, "should_be": "ready-with-friction", "url": "https://support.plaid.com/hc/en-us/articles/16110110883479-How-are-Sandbox-Production-Trial-plan-and-Limited-Production-different", "why": "Buildable today on Sandbox/Trial, but full Production requires company/use-case approval review (a definition-listed friction)."},
+   "main_blocker": {"claimed": "app review/approval", "correct": true, "should_be": "app review/approval", "url": "https://support.plaid.com/hc/en-us/articles/16110110883479-How-are-Sandbox-Production-Trial-plan-and-Limited-Production-different", "why": "Full Production approval takes a few business days and is paid; Trial is capped at 10 Items."}
+  },
+  "evidence_urls_ok": true,
+  "notes": "Limited Production closed to new US/CA signups since 15 Apr 2026, replaced by auto-approved free Trial plan. Plaid MCP is a Dashboard diagnostics server, not a general data-access server."
+ },
+ {
+  "id": 84,
+  "app": "Paygent Connect",
+  "checks": {
+   "primary_auth": {"claimed": "API key", "correct": null, "should_be": "unknown", "url": "https://www.paygent.co.jp/", "why": "Could not identify an official product named 'Paygent Connect'. PAYGENT (Japan) site has no public developer docs (merchant-contract resources only); withpaygent.com (AI agent billing) has self-serve API keys but no 'Connect' product. Identity ambiguous."},
+   "access": {"claimed": "partner-gated", "correct": null, "should_be": "unknown", "url": "https://www.paygent.co.jp/", "why": "If PAYGENT Japan: merchant contract via inquiry (plausibly partner-gated) but not confirmed by docs. If withpaygent.com: self-serve (sign up, key from dashboard). Cannot tell which app is meant."},
+   "api_type": {"claimed": ["REST"], "correct": null, "should_be": "unknown", "url": "https://www.paygent.co.jp/", "why": "No public API reference found for PAYGENT Japan."},
+   "api_breadth": {"claimed": "unknown", "correct": false, "should_be": "unknown (not a valid enum value; leave for human)", "url": "https://www.paygent.co.jp/", "why": "'unknown' is not one of broad|moderate|narrow|none; breadth could not be determined."},
+   "official_mcp": {"claimed": "none-found", "correct": null, "should_be": "none-found", "url": "https://www.paygent.co.jp/", "why": "None found on either candidate site, but identity is unresolved."},
+   "verdict": {"claimed": "needs-outreach", "correct": null, "should_be": "unknown", "url": "https://www.paygent.co.jp/", "why": "Depends on which product is meant."},
+   "main_blocker": {"claimed": "partnership", "correct": null, "should_be": "unknown", "url": "https://www.paygent.co.jp/", "why": "Depends on which product is meant."}
+  },
+  "evidence_urls_ok": false,
+  "notes": "Needs human: confirm which vendor 'Paygent Connect' refers to (PAYGENT Co., Ltd. Japan PSP vs withpaygent.com). Web search budget ran out before further disambiguation."
+ },
+ {
+  "id": 93,
+  "app": "Fathom",
+  "checks": {
+   "primary_auth": {"claimed": "OAuth2", "correct": true, "should_be": "OAuth2", "url": "https://developers.fathom.ai/oauth", "why": "Fathom states public apps integrating with Fathom should use OAuth; API keys exist for personal use."},
+   "access": {"claimed": "self-serve-free", "correct": true, "should_be": "self-serve-free", "url": "https://developers.fathom.ai/faq", "why": "API access, keys and webhooks are included on all plans including free. Note OAuth apps are 'subject to review' (listing/promotion), a minor friction."},
+   "api_type": {"claimed": ["REST"], "correct": true, "should_be": ["REST"], "url": "https://developers.fathom.ai/api-overview", "why": "REST API at api.fathom.ai/external/v1 with OpenAPI spec; SDKs wrap it."},
+   "api_breadth": {"claimed": "narrow", "correct": true, "should_be": "narrow", "url": "https://developers.fathom.ai/llms.txt", "why": "About 9 endpoints: list meetings/meeting types, summary, transcript, download request/status, teams, team members, users, create/delete webhook."},
+   "official_mcp": {"claimed": "official", "correct": true, "should_be": "official", "url": "https://developers.fathom.ai/mcp-docs", "why": "'Fathom now offers an official MCP server' at https://api.fathom.ai/mcp."},
+   "verdict": {"claimed": "ready-with-friction", "correct": true, "should_be": "ready-with-friction", "url": "https://developers.fathom.ai/llms.txt", "why": "Free self-serve, but narrow/mostly read-only API is a definition-listed friction."},
+   "main_blocker": {"claimed": "other: API is mostly read-only (meetings, transcripts, summaries, teams, webhooks)", "correct": true, "should_be": "other: narrow, mostly read-only API", "url": "https://developers.fathom.ai/llms.txt", "why": "Only writes are webhook create/delete and download request."}
+  },
+  "evidence_urls_ok": true,
+  "notes": "Developer docs moved to developers.fathom.ai (api.fathom.ai). OAuth apps registered via marketplace page and subject to review."
+ },
+ {
+  "id": 96,
+  "app": "Devin",
+  "checks": {
+   "primary_auth": {"claimed": "Bearer token", "correct": false, "should_be": "API key", "url": "https://docs.devin.ai/api-reference/authentication", "why": "Docs recommend a service user API key (cog_ prefix) sent as 'Authorization: Bearer'; Bearer is just the header format. PATs also exist. Arguable, so marked false."},
+   "access": {"claimed": "paid-plan", "correct": true, "should_be": "paid-plan", "url": "https://devin.ai/pricing", "why": "Free plan exists but cloud agents (Devin Cloud, what the API drives) start at Pro $20/mo; API docs and PAT docs reference only Teams and Enterprise accounts. Exact per-plan API row not extractable from pricing table."},
+   "api_type": {"claimed": ["REST"], "correct": true, "should_be": ["REST"], "url": "https://docs.devin.ai/llms.txt", "why": "v3 REST API with OpenAPI spec."},
+   "api_breadth": {"claimed": "broad", "correct": true, "should_be": "broad", "url": "https://docs.devin.ai/_llms/en/api.txt", "why": "Sessions, knowledge, playbooks, secrets, schedules, automations, repos, users, service users etc. with CRUD."},
+   "official_mcp": {"claimed": "official", "correct": true, "should_be": "official", "url": "https://docs.devin.ai/work-with-devin/devin-mcp", "why": "'The official Devin MCP server' at https://mcp.devin.ai/mcp with sessions, playbooks, knowledge, schedules tools."},
+   "verdict": {"claimed": "ready-with-friction", "correct": true, "should_be": "ready-with-friction", "url": "https://devin.ai/pricing", "why": "Buildable with paid plan."},
+   "main_blocker": {"claimed": "paid plan", "correct": true, "should_be": "paid plan", "url": "https://devin.ai/pricing", "why": "Cloud agents/API require a paid tier."}
+  },
+  "evidence_urls_ok": true,
+  "notes": "Pricing: Free $0, Pro $20, Max $200, Teams $80, Enterprise custom. Which tiers tick 'Devin API' in the comparison table could not be extracted; medium confidence on access."
+ },
+ {
+  "id": 97,
+  "app": "higgsfield",
+  "checks": {
+   "primary_auth": {"claimed": "API key", "correct": true, "should_be": "API key", "url": "https://docs.higgsfield.ai/", "why": "API key ID + secret pair in Authorization header, created in Higgsfield Console."},
+   "access": {"claimed": "paid-plan", "correct": null, "should_be": "paid usage (pay-per-unit credits); free credits unconfirmed", "url": "https://open.higgsfield.ai/", "why": "API is priced per image/second (e.g. Kling 4.0 from 0.126/s); billing page behind login; no free credits mentioned. Unclear if it is a subscription or prepaid credits, and whether any free path exists."},
+   "api_type": {"claimed": ["REST", "SDK/CLI only"], "correct": false, "should_be": ["REST"], "url": "https://docs.higgsfield.ai/", "why": "REST endpoints on api.higgsfield.ai with Python/TS SDKs as wrappers; 'SDK/CLI only' contradicts having a REST API."},
+   "api_breadth": {"claimed": "moderate", "correct": true, "should_be": "moderate", "url": "https://docs.higgsfield.ai/", "why": "Per-model async generation endpoints for many image/video models, plus status, cancel, uploads and webhooks; no account/asset management objects."},
+   "official_mcp": {"claimed": "official", "correct": true, "should_be": "official", "url": "https://higgsfield.ai/mcp", "why": "Higgsfield's own MCP page, server at https://mcp.higgsfield.ai/mcp."},
+   "verdict": {"claimed": "ready-with-friction", "correct": true, "should_be": "ready-with-friction", "url": "https://open.higgsfield.ai/", "why": "Self-serve API keys but every call costs money; no free tier found."},
+   "main_blocker": {"claimed": "paid plan", "correct": null, "should_be": "paid plan (usage-based)", "url": "https://open.higgsfield.ai/", "why": "Cost is the hurdle, but whether it is a plan or pay-as-you-go credits is unconfirmed."}
+  },
+  "evidence_urls_ok": true,
+  "notes": "API portal is open.higgsfield.ai; docs at docs.higgsfield.ai. FAQ: rate limits vary by subscription plan."
+ }
+]

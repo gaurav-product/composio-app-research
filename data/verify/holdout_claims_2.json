@@ -1,0 +1,72 @@
+[
+ {
+  "id": 35,
+  "app": "Mailchimp",
+  "category": "Marketing, Ads, Email and Social",
+  "primary_auth": "OAuth2",
+  "access": "self-serve-free",
+  "api_type": [
+   "REST"
+  ],
+  "api_breadth": "broad",
+  "official_mcp": "official",
+  "verdict": "ready",
+  "main_blocker": "none"
+ },
+ {
+  "id": 50,
+  "app": "fanbasis",
+  "category": "Ecommerce",
+  "primary_auth": "API key",
+  "access": "partner-gated",
+  "api_type": [
+   "REST"
+  ],
+  "api_breadth": "unknown",
+  "official_mcp": "none-found",
+  "verdict": "needs-outreach",
+  "main_blocker": "partnership"
+ },
+ {
+  "id": 58,
+  "app": "Sherlock",
+  "category": "Data, SEO and Scraping",
+  "primary_auth": "None",
+  "access": "no-public-api",
+  "api_type": [
+   "SDK/CLI only"
+  ],
+  "api_breadth": "narrow",
+  "official_mcp": "community-only",
+  "verdict": "not-buildable",
+  "main_blocker": "no public API"
+ },
+ {
+  "id": 60,
+  "app": "Clay",
+  "category": "Data, SEO and Scraping",
+  "primary_auth": "OAuth2",
+  "access": "self-serve-free",
+  "api_type": [
+   "REST"
+  ],
+  "api_breadth": "moderate",
+  "official_mcp": "official",
+  "verdict": "ready",
+  "main_blocker": "none"
+ },
+ {
+  "id": 63,
+  "app": "Netlify",
+  "category": "Developer, Infra and Data platforms",
+  "primary_auth": "OAuth2",
+  "access": "self-serve-free",
+  "api_type": [
+   "REST"
+  ],
+  "api_breadth": "broad",
+  "official_mcp": "official",
+  "verdict": "ready",
+  "main_blocker": "none"
+ }
+]

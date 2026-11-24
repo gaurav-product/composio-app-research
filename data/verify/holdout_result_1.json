@@ -1,0 +1,77 @@
+[
+ {
+  "id": 6,
+  "app": "Podio",
+  "checks": {
+   "primary_auth": {"claimed": "OAuth2", "correct": true, "should_be": "OAuth2", "url": "https://developers.podio.com/authentication", "why": "Server-side (authorization code) and client-side OAuth flows; server-side is the preferred flow for web apps. Username/password and app-auth flows also exist."},
+   "access": {"claimed": "self-serve-free", "correct": true, "should_be": "self-serve-free", "url": "https://www.progress.com/podio/pricing", "why": "Free plan ($0, up to 5 users, 100 items/org) includes 1,000 API calls/hour; API key (client id/secret) is self-registered."},
+   "api_type": {"claimed": ["REST"], "correct": true, "should_be": ["REST"], "url": "https://developers.podio.com/doc", "why": "JSON REST API only."},
+   "api_breadth": {"claimed": "broad", "correct": true, "should_be": "broad", "url": "https://developers.podio.com/doc", "why": "API reference covers items, apps, spaces, orgs, tasks, comments, files, contacts, hooks, etc. with read and write."},
+   "official_mcp": {"claimed": "none-found", "correct": true, "should_be": "none-found", "url": "https://developers.podio.com/", "why": "No MCP mention on Podio developer site or Progress Podio product page (only an unrelated OpenEdge MCP in Progress nav). Web search unavailable, so not exhaustively confirmed."},
+   "verdict": {"claimed": "ready-with-friction", "correct": true, "should_be": "ready-with-friction", "url": "https://developers.podio.com/index/limits", "why": "Buildable on free plan, but limits are tight: 1,000/hr standard and 250/hr resource-intensive per user per key, add-ons only on paid plans; free plan also capped at 100 items/org. Friction is defensible; 'ready' would also be arguable."},
+   "main_blocker": {"claimed": "rate limits/quotas", "correct": true, "should_be": "rate limits/quotas", "url": "https://developers.podio.com/index/limits", "why": "Rate limits (Limit A 250/hr, Limit B 1,000/hr, 420 errors when exceeded) are the main hurdle."}
+  },
+  "evidence_urls_ok": true,
+  "notes": "Pricing moved to progress.com/podio/pricing. Free plan cannot buy API rate-limit add-ons."
+ },
+ {
+  "id": 10,
+  "app": "DealCloud",
+  "checks": {
+   "primary_auth": {"claimed": "OAuth2", "correct": false, "should_be": "API key (per-user client_id + apiKey exchanged via OAuth2 client-credentials for a 15-min bearer token)", "url": "https://api.docs.dealcloud.com/docs/token", "why": "REST API has no user-consent OAuth flow: each user enables an API key in their profile and the integration posts client_id + apiKey with grant_type=client_credentials. A multi-customer integration would collect each customer's API key. User OAuth exists only for the hosted MCP server (https://api.docs.dealcloud.com/mcp/authentication), not for third-party REST apps."},
+   "access": {"claimed": "partner-gated", "correct": true, "should_be": "partner-gated", "url": "https://api.docs.dealcloud.com/docs/apikeys", "why": "API key requires an existing DealCloud tenant with an admin enabling the API capability for a user group (or via CSM); no public sign-up, free tier or sandbox; product site only offers 'Schedule a demo'."},
+   "api_type": {"claimed": ["REST"], "correct": true, "should_be": ["REST"], "url": "https://api.docs.dealcloud.com/", "why": "REST endpoints under /api/rest/v1 and /v4; SDKs (Python, C#, Intapp REST Client) wrap the REST API."},
+   "api_breadth": {"claimed": "broad", "correct": true, "should_be": "broad", "url": "https://api.docs.dealcloud.com/", "why": "Schema, data rows/cells CRUD, query, files, merge, reports, user management, publications (events), backups, relationship intelligence."},
+   "official_mcp": {"claimed": "official", "correct": true, "should_be": "official", "url": "https://api.docs.dealcloud.com/mcp/getting-started", "why": "Intapp hosts a default DealCloud MCP server at https://[tenant].my.intapp.com/mcp/celeste/DealCloud with OAuth; requires the Celeste license."},
+   "verdict": {"claimed": "needs-outreach", "correct": true, "should_be": "needs-outreach", "url": "https://www.dealcloud.com/", "why": "Cannot obtain credentials without a customer tenant or vendor partnership."},
+   "main_blocker": {"claimed": "partnership", "correct": true, "should_be": "partnership", "url": "https://api.docs.dealcloud.com/docs/apikeys", "why": "Need a DealCloud tenant via sales or a partner arrangement; 'enterprise-only' would be a near-equivalent description."}
+  },
+  "evidence_urls_ok": true,
+  "notes": "Docs are a Next.js site; WebFetch failed on subpages, so content was retrieved with curl. MCP needs the extra Celeste license."
+ },
+ {
+  "id": 17,
+  "app": "Plain",
+  "checks": {
+   "primary_auth": {"claimed": "API key", "correct": true, "should_be": "API key", "url": "https://www.plain.com/docs/graphql/authentication.md", "why": "Machine-user API keys with fine-grained permissions are the standard integration credential. OAuth apps exist, but 'the app only works in the workspace you created it in' (https://www.plain.com/docs/graphql/oauth.md), so they cannot serve multiple customers; per-workspace API keys are the practical choice."},
+   "access": {"claimed": "self-serve-trial", "correct": true, "should_be": "self-serve-trial", "url": "https://www.plain.com/pricing", "why": "No free plan; Foundation from $45/user/mo with a 7-day free trial, no card required; API keys are created self-serve in Settings."},
+   "api_type": {"claimed": ["GraphQL"], "correct": true, "should_be": ["GraphQL"], "url": "https://www.plain.com/docs/api-reference/graphql", "why": "Single GraphQL endpoint (core-api.uk.plain.com/graphql/v1); no REST API documented."},
+   "api_breadth": {"claimed": "broad", "correct": true, "should_be": "broad", "url": "https://www.plain.com/docs/integrations/mcp-server.md", "why": "Threads, replies, customers, companies/tenants, labels, tiers, SLAs, help center, workflows etc.; the MCP alone exposes ~400 tools built on the API."},
+   "official_mcp": {"claimed": "official", "correct": true, "should_be": "official", "url": "https://www.plain.com/docs/integrations/mcp-server.md", "why": "Plain runs a remote MCP server at https://mcp.plain.com/mcp with OAuth."},
+   "verdict": {"claimed": "ready", "correct": true, "should_be": "ready", "url": "https://www.plain.com/pricing", "why": "Under the definitions, trial credentials plus a broad API count as 'ready'. The trial is short (7 days) and the product is otherwise paid, so 'ready-with-friction' would also be defensible."},
+   "main_blocker": {"claimed": "none", "correct": true, "should_be": "none", "url": "https://www.plain.com/pricing", "why": "Consistent with 'ready'; the only caveat is the paid plan after the 7-day trial."}
+  },
+  "evidence_urls_ok": true,
+  "notes": "Several plain.com/docs HTML pages failed to fetch; their .md versions (listed in /docs/_llms/developer.txt) worked."
+ },
+ {
+  "id": 27,
+  "app": "Telegram",
+  "checks": {
+   "primary_auth": {"claimed": "Bearer token", "correct": false, "should_be": "API key (bot token from @BotFather)", "url": "https://core.telegram.org/bots/api", "why": "The Bot API credential is a static bot token embedded in the URL path (https://api.telegram.org/bot<token>/METHOD); it is not sent as an Authorization: Bearer header and there is no OAuth. It is a long-lived, API-key-style bot token."},
+   "access": {"claimed": "self-serve-free", "correct": true, "should_be": "self-serve-free", "url": "https://core.telegram.org/bots/api", "why": "Anyone can create a bot and token for free via @BotFather."},
+   "api_type": {"claimed": ["REST"], "correct": true, "should_be": ["REST"], "url": "https://core.telegram.org/bots/api", "why": "The Bot API is an HTTPS GET/POST interface, recorded as REST. The separate MTProto/TDLib user API is not REST, but the Bot API is what an agent toolkit would use."},
+   "api_breadth": {"claimed": "broad", "correct": true, "should_be": "broad", "url": "https://core.telegram.org/bots/api", "why": "Large method set: messages, media, chats, members/admin, polls, inline, payments, stickers, webhooks/getUpdates. It is bot-scoped, so a bot cannot read arbitrary user chat history."},
+   "official_mcp": {"claimed": "community-only", "correct": true, "should_be": "community-only", "url": "https://core.telegram.org/bots/api", "why": "Telegram's official docs show no MCP server; community servers exist. Web search was unavailable to re-confirm the community ones."},
+   "verdict": {"claimed": "ready", "correct": true, "should_be": "ready", "url": "https://core.telegram.org/bots/api", "why": "Free self-serve token and a broad documented API."},
+   "main_blocker": {"claimed": "none", "correct": true, "should_be": "none", "url": "https://core.telegram.org/bots/api", "why": "No gating."}
+  },
+  "evidence_urls_ok": true,
+  "notes": "Only primary_auth is wrong: it is a header-format label, not the credential type."
+ },
+ {
+  "id": 28,
+  "app": "WhatsApp Business",
+  "checks": {
+   "primary_auth": {"claimed": "OAuth2", "correct": true, "should_be": "OAuth2", "url": "https://developers.facebook.com/docs/whatsapp/cloud-api/get-started", "why": "Single-business integrations use system-user access tokens. A multi-customer agent integration (Tech Provider) onboards customers through Embedded Signup / Facebook Login for Business (OAuth) and receives per-customer business tokens. OAuth2 fits the multi-customer case."},
+   "access": {"claimed": "admin-approval", "correct": true, "should_be": "admin-approval", "url": "https://developers.facebook.com/docs/whatsapp/cloud-api/get-started", "why": "A free Meta app, test number and temporary token are self-serve, but real use with other businesses needs App Review for advanced access to whatsapp_business_messaging/management and business verification."},
+   "api_type": {"claimed": ["REST"], "correct": true, "should_be": ["REST"], "url": "https://developers.facebook.com/docs/whatsapp/cloud-api/get-started", "why": "Cloud API and Business Management API sit on the Graph API over HTTPS (REST-style)."},
+   "api_breadth": {"claimed": "broad", "correct": true, "should_be": "broad", "url": "https://developers.facebook.com/documentation/mcp", "why": "Messages (all types), templates, phone numbers/registration, media, WABA management, webhooks, flows."},
+   "official_mcp": {"claimed": "official", "correct": true, "should_be": "official", "url": "https://developers.facebook.com/documentation/mcp", "why": "Meta runs official remote MCP servers, including the WhatsApp Business Tools MCP at https://mcp.facebook.com/whatsapp_business_tools."},
+   "verdict": {"claimed": "ready-with-friction", "correct": true, "should_be": "ready-with-friction", "url": "https://developers.facebook.com/docs/whatsapp/cloud-api/get-started", "why": "Buildable today on a test number; production needs App Review and business verification. Meta also charges per message."},
+   "main_blocker": {"claimed": "app review/approval", "correct": true, "should_be": "app review/approval", "url": "https://developers.facebook.com/docs/whatsapp/cloud-api/get-started", "why": "App Review and business verification for advanced permissions."}
+  },
+  "evidence_urls_ok": true,
+  "notes": "The get-started page says only that App Review applies 'if applicable'; the requirement for advanced access is standard Meta policy but was not spelled out on the fetched page. Meta MCP page fetched via curl."
+ }
+]

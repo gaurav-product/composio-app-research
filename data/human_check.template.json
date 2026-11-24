@@ -1,0 +1,218 @@
+[
+ {
+  "id": 41,
+  "app": "Shopify",
+  "field": "primary_auth",
+  "agent_value": "OAuth2",
+  "agent_correct": null,
+  "note": "",
+  "url": ""
+ },
+ {
+  "id": 41,
+  "app": "Shopify",
+  "field": "access",
+  "agent_value": "self-serve-free",
+  "agent_correct": null,
+  "note": "",
+  "url": ""
+ },
+ {
+  "id": 41,
+  "app": "Shopify",
+  "field": "verdict",
+  "agent_value": "ready",
+  "agent_correct": null,
+  "note": "",
+  "url": ""
+ },
+ {
+  "id": 11,
+  "app": "Zendesk",
+  "field": "primary_auth",
+  "agent_value": "OAuth2",
+  "agent_correct": null,
+  "note": "",
+  "url": ""
+ },
+ {
+  "id": 11,
+  "app": "Zendesk",
+  "field": "access",
+  "agent_value": "self-serve-trial",
+  "agent_correct": null,
+  "note": "",
+  "url": ""
+ },
+ {
+  "id": 11,
+  "app": "Zendesk",
+  "field": "verdict",
+  "agent_value": "ready",
+  "agent_correct": null,
+  "note": "",
+  "url": ""
+ },
+ {
+  "id": 21,
+  "app": "Slack",
+  "field": "primary_auth",
+  "agent_value": "OAuth2",
+  "agent_correct": null,
+  "note": "",
+  "url": ""
+ },
+ {
+  "id": 21,
+  "app": "Slack",
+  "field": "access",
+  "agent_value": "self-serve-free",
+  "agent_correct": null,
+  "note": "",
+  "url": ""
+ },
+ {
+  "id": 21,
+  "app": "Slack",
+  "field": "verdict",
+  "agent_value": "ready-with-friction",
+  "agent_correct": null,
+  "note": "",
+  "url": ""
+ },
+ {
+  "id": 31,
+  "app": "Google Ads",
+  "field": "primary_auth",
+  "agent_value": "OAuth2",
+  "agent_correct": null,
+  "note": "",
+  "url": ""
+ },
+ {
+  "id": 31,
+  "app": "Google Ads",
+  "field": "access",
+  "agent_value": "admin-approval",
+  "agent_correct": null,
+  "note": "",
+  "url": ""
+ },
+ {
+  "id": 31,
+  "app": "Google Ads",
+  "field": "verdict",
+  "agent_value": "ready-with-friction",
+  "agent_correct": null,
+  "note": "",
+  "url": ""
+ },
+ {
+  "id": 71,
+  "app": "Notion",
+  "field": "primary_auth",
+  "agent_value": "OAuth2",
+  "agent_correct": null,
+  "note": "",
+  "url": ""
+ },
+ {
+  "id": 71,
+  "app": "Notion",
+  "field": "access",
+  "agent_value": "self-serve-free",
+  "agent_correct": null,
+  "note": "",
+  "url": ""
+ },
+ {
+  "id": 71,
+  "app": "Notion",
+  "field": "verdict",
+  "agent_value": "ready",
+  "agent_correct": null,
+  "note": "",
+  "url": ""
+ },
+ {
+  "id": 81,
+  "app": "Stripe",
+  "field": "primary_auth",
+  "agent_value": "API key",
+  "agent_correct": null,
+  "note": "",
+  "url": ""
+ },
+ {
+  "id": 81,
+  "app": "Stripe",
+  "field": "access",
+  "agent_value": "self-serve-free",
+  "agent_correct": null,
+  "note": "",
+  "url": ""
+ },
+ {
+  "id": 81,
+  "app": "Stripe",
+  "field": "verdict",
+  "agent_value": "ready",
+  "agent_correct": null,
+  "note": "",
+  "url": ""
+ },
+ {
+  "id": 36,
+  "app": "Klaviyo",
+  "field": "primary_auth",
+  "agent_value": "OAuth2",
+  "agent_correct": null,
+  "note": "",
+  "url": ""
+ },
+ {
+  "id": 36,
+  "app": "Klaviyo",
+  "field": "access",
+  "agent_value": "self-serve-free",
+  "agent_correct": null,
+  "note": "",
+  "url": ""
+ },
+ {
+  "id": 36,
+  "app": "Klaviyo",
+  "field": "verdict",
+  "agent_value": "ready",
+  "agent_correct": null,
+  "note": "",
+  "url": ""
+ },
+ {
+  "id": 92,
+  "app": "Otter AI",
+  "field": "primary_auth",
+  "agent_value": "OAuth2",
+  "agent_correct": null,
+  "note": "",
+  "url": ""
+ },
+ {
+  "id": 92,
+  "app": "Otter AI",
+  "field": "access",
+  "agent_value": "partner-gated",
+  "agent_correct": null,
+  "note": "",
+  "url": ""
+ },
+ {
+  "id": 92,
+  "app": "Otter AI",
+  "field": "verdict",
+  "agent_value": "ready-with-friction",
+  "agent_correct": null,
+  "note": "",
+  "url": ""
+ }
+]
